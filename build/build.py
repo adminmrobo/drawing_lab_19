@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("x2_male.png", "X2")]
 REFKO = {"out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
 GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th></tr></thead><tbody>
@@ -49,11 +49,18 @@ def judge(J):
     return f"""<section class="room" id="judge"><div class="wrap"><div class="roomno">쉬는 시간 · 채점</div><h2>{E(J['title'])}</h2>{talk(J['setup'])}
 <div class="tbl"><table><thead><tr><th>항목</th><th>{E(J['a'][0])}</th><th>{E(J['b'][0])}</th></tr></thead><tbody>{rows}<tr><th>합계</th><th>{sum(J['a'][1])}</th><th>{sum(J['b'][1])}</th></tr></tbody></table></div>
 {talk(J['comments'])}{talk(J['result'])}<p class="hint">점수는 이야기 속 예시입니다.</p></div></section>"""
-MF = """<section id="mf"><div class="wrap"><h2>남녀의 근육, 무엇이 같고 무엇이 다를까</h2>
-<div class="box"><p>근육의 <b>이름과 하는 일은 남녀가 같습니다</b>. 그래서 이 편에서는 하루의 허벅지 앞도 X2의 허벅지 앞도 같은 자리에 같은 순서로 그립니다.</p>
-<p>양과 분포는 평균에서 차이가 납니다. 468명을 잰 연구에서 근육량은 남성 평균 33.0kg, 여성 평균 21.0kg이었습니다. 여성이 적은 정도는 윗몸에서 약 40%, 아랫몸에서 약 33%였습니다.</p>
-<div class="tbl"><table><thead><tr><th>그릴 때</th><th>하루·시아·모아</th><th>X2</th></tr></thead><tbody><tr><td>근육의 자리</td><td colspan="2">같다</td></tr><tr><td>차이를 줄 곳</td><td>어깨와 팔은 완만하게</td><td>어깨와 팔을 넓고 굵게</td></tr><tr><td>차이가 작은 곳</td><td colspan="2">허벅지와 종아리. 둘 다 또렷하게 그려도 자연스럽다</td></tr></tbody></table></div>
-<p class="hint">평균값입니다. 사람마다 차이가 커서 운동한 여성이 운동하지 않은 남성보다 근육이 많을 수 있습니다. 표의 그리는 요령은 이 숫자에서 이 편이 고른 방법입니다.</p></div></div></section>"""
+MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1장 · 더 알아보기</div><h2>근육 100인데 왜 같은 사람처럼 보일까</h2><p class="muted">남녀의 근육은 이름과 하는 일이 같습니다. 그런데 근육이 붙는 뼈대의 비율이 다릅니다.</p>
+{talk(MFTALK)}
+{panel(1, 4, dict(key="mf", note="처음 그림은 한 몸에 색만 다르게 칠한 잘못된 예입니다. '색 지우기'부터 눌러 보세요", ctrl=MFCTRL))}
+{talk(MFTALK2)}
+<div class="box"><h4>숫자로 보면</h4><div class="tbl"><table><thead><tr><th>잰 곳(평균)</th><th>여성</th><th>남성</th></tr></thead><tbody><tr><td>어깨 폭(팔 바깥까지)</td><td>45.0cm</td><td>51.0cm</td></tr><tr><td>허리 폭(배꼽 높이)</td><td>30.0cm</td><td>32.6cm</td></tr><tr><td>골반 폭</td><td>35.4cm</td><td>34.6cm</td></tr><tr><td><b>어깨 ÷ 골반</b></td><td><b>1.27</b></td><td><b>1.47</b></td></tr></tbody></table></div>
+<p>골반 폭은 1cm도 차이 나지 않습니다. 어깨가 6cm 벌어져 뒷모습이 달라집니다.</p>
+<p>근육도 같은 비율로 늘지 않습니다. 단련한 운동선수를 잰 연구에서 여성의 근육 두께는 남성에 견주어 <b>윗몸 68~78%, 아랫몸 85~92%</b>였습니다. 그래서 '근육 100'은 남녀가 함께 쓰는 자가 아니라, <b>그 사람의 몸이 단련으로 닿는 끝</b>으로 정합니다.</p></div>
+<div class="muscle"><b>그리는 차례</b><p>① 성별과 사람에 맞는 뼈대의 폭 → ② 목·어깨·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 가장 잘록한 허리, 목, 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
+{quiz("여성의 근육 100과 남성의 근육 50을 나란히 그렸습니다. 알맞은 그림은?", ["여성은 근육의 선이 더 많고, 남성은 어깨가 여전히 더 넓다", "여성의 어깨가 남성의 두 배로 넓다", "두 사람의 윤곽이 똑같다"], 0, "근육의 정도는 선과 굴곡을 바꾸고, 뼈대의 폭은 거의 바꾸지 않습니다.", "실험에서 '두 사람의 체형대로'를 고르고 폭 재기를 켜 보세요.")}
+<p class="hint">이 이야기의 그림(뒷모습 견주기, 근육 0~100)은 준비 중입니다.</p></div></section>"""
 def flow(cur=None):
     c = ""
     for n, t, w, q in FLOW:
@@ -118,7 +125,7 @@ CSS = """
 if __name__ == "__main__":
     base = open(os.path.join(ROOT, "assets", "lab.css"), encoding="utf-8").read().split("\n/* 19편 추가 */")[0]
     open(os.path.join(ROOT, "assets", "lab.css"), "w", encoding="utf-8").write(base + CSS)
-    write("assets/panels.js", "\n".join(open(os.path.join(ROOT, "build", f + ".js"), encoding="utf-8").read() for f in ("js_base", "js_tools", "js_fig", "js_xbody", "js_duel", "js_tail", "js_fit")))
+    write("assets/panels.js", "\n".join(open(os.path.join(ROOT, "build", f + ".js"), encoding="utf-8").read() for f in ("js_base", "js_tools", "js_fig", "js_xbody", "js_duel", "js_body", "js_tail", "js_fit")))
     for P in PARTS: build_part(P)
     build_index()
     from PIL import Image
