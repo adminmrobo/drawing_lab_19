@@ -11,7 +11,7 @@ function duelist(s,o){var H=o.H||36,d=o.dir,F=d>0?'r':'l',R=d>0?'l':'r',male=o.w
   var p0=fpts(q),S={r:'sR',l:'sL'},Hh={r:'hR',l:'hL'};
   function legTo(k,t){q[k+'l']=ik(p0[Hh[k]],t,1.72*H,1.68*H,d*(o.kn||1));}
   function armTo(k,t){var a=p0[S[k]],D=dist(a,t),u=[(t[0]-a[0])/D,(t[1]-a[1])/D],w=[t[0]-u[0]*.25*H,t[1]-u[1]*.25*H];q[k+'a']=ik(a,w,1.25*H,1.1*H,-d);}
-  var gd=function(k,x,y){var a=p0[S[k]];return [a[0]+d*x*H/36,a[1]+y*H/36];};legTo(F,o.ff);legTo(R,o.rf);armTo(F,o.fh||gd(F,30,o.gy_||0));armTo(R,o.rh||gd(R,36,-4));
+  var gd=function(k,x,y){var a=p0[S[k]];return [a[0]+d*x*H/36,a[1]+y*H/36];};legTo(F,o.ff);legTo(R,o.rf);if(o.fa)q[F+'a']=d>0?o.fa:[-o.fa[0],-o.fa[1]];else armTo(F,o.fh||gd(F,30,o.gy_||0));armTo(R,o.rh||gd(R,36,-4));
   var p=fighter(s,q);p.F=F;p.R=R;p.fs=p0[S[F]];p.rs=p0[S[R]];p.fhp=p0[Hh[F]];p.H=H;return p;}
 function floorOf(s,W){ln(s,8,GY,W-8,GY,{stroke:'#b9c3cf',w:2});}
 /* 일하는 근육: 팔다리 마디 위에 주황 살결을 얹는다 */
@@ -96,3 +96,31 @@ P.p2_3=function(h){panelOf(h,440,300,function(s,v){var H=35,D=hold(s,H),m=v.w,px
   if(k)arrow(s,[px+62,30],[px+62-20-F*k*.22,30],C.red,5);
   if(m==='parry')arrow(s,[T[0]+8,T[1]-14],[T[0]+8,T[1]-46],C.blue,3);
   return '밀어 넘기려는 세기 '+f2(F*k,0)+' × '+f2(hh,2)+'m = <b>'+f2(push,0)+'</b> · 버티는 세기 '+f2(W,0)+' × '+f2(b,2)+'m = <b>'+f2(keep,0)+'</b><br>'+verdict(ok,m==='slip'?'주먹이 지나간 자리에 몸이 없습니다. 받는 힘이 0입니다.':ok?(m==='parry'?'옆으로 밀어 냈으니 몸에 남는 힘이 적습니다.':'디딘 폭이 넓어 버팁니다.'):'막았지만 뒤로 밀려납니다. 뒷발을 더 멀리 디뎌 보세요.');});};
+
+/* ---------- 3장 1단계: 이어지는 동작에서 한 장면 뽑기 ---------- */
+var K31=[[0,0,3,30,2],[25,-10,-8,13,0],[60,14,14,97,2],[72,14,13,95,2],[100,0,3,30,2]];
+function at31(t){for(var i=0;i<4;i++){var a=K31[i],b=K31[i+1];if(t<=b[0]){var u=(t-a[0])/(b[0]-a[0]);u=i===1?u*u:u*u*(3-2*u);return a.map(function(z,j){return lerp(z,b[j],u);});}}return K31[4];}
+function fist31(t){var k=at31(t);return 118+k[1]+Math.sin(rad(k[2]))*74+.55*36+k[3];}
+P.p3_1=function(h){panelOf(h,440,330,function(s,v){var H=36,D=hold(s,H),t=v.t,k=at31(t),px=118+k[1],tip=fist31(60);floorOf(s,440);
+  x2At(D,tip+58,{open:{la:180}});var p=D('moa',{dir:1,px:px,py:177,lean:k[2],sw:.55,ff:[118+58,GY-7],rf:[118-46,GY-(t>25&&t<80?13:7)],fh:[px+Math.sin(rad(k[2]))*74+.55*36+k[3],177-Math.cos(rad(k[2]))*74+k[4]]});
+  if(v.m){if(t<32){musT(s,p,md(p.pel,p.ch,.15),md(p.pel,p.ch,.7),.15);}else{mus(s,p,p.F+'a',0,.2,.95,.09,0);mus(s,p,p.R+'l',1,.1,.55,.1,0);}}
+  var sp=function(z){return Math.abs(fist31(Math.min(100,z+1))-fist31(Math.max(0,z-1)));},mx=0,i;for(i=0;i<=100;i++)mx=Math.max(mx,sp(i));
+  var d='';for(i=0;i<=100;i+=2)d+=(i?' L':'M')+P2(20+i*4,326-sp(i)/mx*28);pth(s,d,{stroke:C.teal,w:2.4});ln(s,20+t*4,296,20+t*4,327,{stroke:C.orange,w:2.4});el('circle',{cx:20+t*4,cy:326-sp(t)/mx*28,r:5,fill:C.orange,stroke:'#fff','stroke-width':1.5},s);
+  var r=sp(t)/mx*100,n=t<12?'겨눔':t<21?'주먹을 당기는 중':t<31?'힘을 다 모은 순간':t<57?'주먹이 날아가는 중':t<74?'끝까지 뻗어 닿은 순간':'거두는 중',ok=(t>=21&&t<31)||(t>=57&&t<74);
+  return '지금은 <b>'+n+'</b> · 주먹의 빠르기는 가장 빠를 때의 <b>'+f2(r,0)+'%</b> (아래 초록 곡선)<br>'+verdict(ok,ok?'주먹이 거의 멈춘 순간이라 자세가 또렷하게 읽힙니다.':(r>45?'한창 움직이는 중입니다. 이 장면만 그리면 어디로 가는 주먹인지 헷갈립니다.':'아직 무엇을 하려는지 보이지 않습니다. 앞뒤로 더 움직여 보세요.'));});};
+
+/* ---------- 3장 2단계: 힘을 모으는 장면 ---------- */
+P.p3_2=function(h){panelOf(h,440,300,function(s,v){var H=36,D=hold(s,H),w=v.w/100,px=132-w*16;floorOf(s,440);
+  x2At(D,356);var p=D('moa',{dir:1,px:px,py:176+w*5,lean:3-w*13,sw:.56+w*.14,ff:[184,GY-7],rf:[92-w*18,GY-7],fa:[22-w*102,150+w*98],face:w>.55?'anger':'calm',hf:-6-w*22,rh:[px+Math.sin(rad(3-w*13))*74+14,100]});
+  if(v.m&&w>.25){musT(s,p,md(p.pel,p.ch,.15),md(p.pel,p.ch,.7),.15);mus(s,p,p.F+'a',0,-.1,.35,.13,0);mus(s,p,p.R+'l',0,.15,.85,.13,0);}
+  var f=md(p[p.F+'a'][2],p[p.F+'a'][3],.6),d=Math.max(0,300-f[0])/H*CM/100,E0=200*d,b=200*.5;arrow(s,[f[0]+10,f[1]-(w>.5?12:0)],[292,100],C.red,2.6);
+  var ok=v.w>=70;
+  return '주먹이 밀고 갈 거리 <b>'+f2(d,2)+'m</b> · 200 × '+f2(d,2)+' = 실리는 세기 <b>'+f2(E0,0)+'</b><br>'+verdict(ok,ok?'온몸이 활처럼 젖혀져 큰 주먹이 올 것이 보입니다.':v.w>=30?'힘을 모으는 것은 보이지만 아직 가볍습니다.':'주먹만 들고 있습니다. 다음에 무슨 일이 생길지 알 수 없습니다.');});};
+
+/* ---------- 3장 3단계: 실린 주먹과 헛손질 ---------- */
+P.p3_3=function(h){panelOf(h,440,300,function(s,v){var H=34,D=hold(s,H),px=92,x2=px+v.d/CM*H,T=[x2-53,112],lean=6,py=180,bxf=function(l){return px+(l-6)*1.8;},sx=function(l){return bxf(l)+Math.sin(rad(l))*70+.5*H+92;};floorOf(s,440);while(lean<36&&sx(lean)<T[0])lean+=1;
+  var hit=sx(lean)>=T[0]-1;if(!hit)lean=44;x2At(D,x2,hit?{}:{lean:-10,fh:[x2-46,138],rh:[x2-24,140]});var bx=bxf(lean),sh=[bx+Math.sin(rad(lean))*70+.5*H,py-Math.cos(rad(lean))*70],ff=px+v.s/CM*H;
+  var p=D('moa',{dir:1,px:bx,py:py,lean:lean,head:-lean*.4,sw:.5,ff:[ff,GY-7],rf:[Math.max(px-44,bx-86),GY-7-(lean>14?(lean-14)*.7:0)-(hit?0:16)],fh:hit?T:[sh[0]+92,sh[1]+8],rh:hit?null:[sh[0]-52,sh[1]-34],face:hit?'anger':'surprise',hf:-12-lean*.8});
+  var toe=ff+H*.45,g=(toe-p.com[0])/H*CM,ok=hit&&g>=6;comMark(s,p,GY,g>=6);
+  if(v.m){mus(s,p,p.F+'l',0,.15,.85,.13,.05);mus(s,p,p.R+'l',1,.1,.55,.1,0);}
+  return '윗몸이 기운 각도 <b>'+lean+'°</b> · 무게중심 선은 앞발 끝보다 <b>'+f2(Math.abs(g),0)+'cm '+(g>=0?'안쪽':'바깥')+'</b><br>'+verdict(ok,ok?'앞발 위에 몸이 실린 채 닿았습니다. 묵직한 주먹입니다.':!hit?'닿지 않은 헛손질입니다. 몸이 주먹을 따라 앞으로 쏟아집니다.':'닿았지만 몸이 앞으로 쏟아집니다. 앞발을 더 디디거나 가까이 서 보세요.');});};

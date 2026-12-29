@@ -391,5 +391,6 @@ nav.top .i18n-pick select{max-width:34vw}
 .fl19{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px}.fl19 .soon{display:block;border:1px dashed #cfd7e0;border-radius:10px;padding:8px 10px;color:#5b6874;font-size:14px}.fl19 .soon b,.fl19 .soon small{display:block}
 .c19 img,.c19 .redraw{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;display:block;object-fit:cover;margin-bottom:8px}.c19 .redraw{background:#f3f6fa;color:#5b6874;display:grid;place-items:center;font-size:14px}.c19.soon{border-style:dashed}.c19.soon small{color:#5b6874}
 .box+.box{margin-top:14px}.pair .box+.box{margin-top:0}
+.lvs{position:relative;aspect-ratio:16/9}.lvs img{position:absolute;inset:0;width:100%;height:100%}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}

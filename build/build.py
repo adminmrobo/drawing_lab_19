@@ -3,8 +3,8 @@
 from parts19 import *
 from parts19 import _K
 from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2
-REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("x2_male.png", "X2")]
-REFKO = {"out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
+REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
+REFKO = {"refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
 GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th></tr></thead><tbody>
 <tr><td>Art style: …</td><td>연필선 화풍. 힘이 실린 곳은 진하게, 끝은 옅게</td></tr>
 <tr><td>Match the attached …</td><td>붙인 참고 그림과 얼굴·머리·옷을 똑같이</td></tr>
@@ -33,7 +33,7 @@ def step(P, i, s):
 {quiz(*s['quiz'])}</div></section>
 """
 def make(P):
-    dl = " · ".join(f'<a href="assets/refs/{f}" download>{n} 참고 그림</a>' for f, n in REFDL if n == "X2" or n == {1: "하루", 2: "시아"}[P["no"]])
+    dl = " · ".join(f'<a href="assets/refs/{f}" download>{n} 참고 그림</a>' for f, n in REFDL if n == "X2" or n == {1: "하루", 2: "시아", 3: "모아"}[P["no"]] or (P["no"] > 2 and f == "style_front.png"))
     o = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p><b>A</b>는 위 단계의 그림을 실제로 만든 프롬프트이고, <b>B</b>는 원리 하나만 바꾼 비교용입니다.</p><ol><li>새 대화에 참고 그림을 올리고 A를 넣습니다.</li><li>나온 A 그림을 맨 앞에 붙이고 B를 넣습니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol><p class="hint">내려받기: {dl}</p></div>{GUIDE19}"""
     for i, s in enumerate(P["steps"], 1):
@@ -51,6 +51,8 @@ def judge(J):
 {talk(J['comments'])}{talk(J['result'])}<p class="hint">점수는 이야기 속 예시입니다.</p></div></section>"""
 MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1장 · 더 알아보기</div><h2>근육 100인데 왜 같은 사람처럼 보일까</h2><p class="muted">남녀의 근육은 이름과 하는 일이 같습니다. 그런데 근육이 붙는 뼈대의 비율이 다릅니다.</p>
 {talk(MFTALK)}
+<h3>실제로 이렇게 나왔습니다</h3><div class="pair"><div>{art("z_back", "줄을 당기는 여성과 X2의 등과 어깨 확대", "16/9", "처음 받은 그림 — 왼쪽 여성, 오른쪽 X2")}</div><div>{art("z_back_sil", "두 뒷모습을 검은색으로 채운 윤곽. 머리 모양 말고는 거의 같다", "16/9", "같은 그림의 색을 지운 윤곽")}</div></div>
+<p class="res"><b>실제 결과</b> — 어깨 아래의 두 윤곽을 겹쳐 재니 <b>93%</b>가 같았습니다. 어깨 폭도 허리의 곡선도 닮았습니다. "두 사람을 같은 자세, 같은 크기로"라고만 적고 체형은 적지 않은 탓입니다.</p>
 {panel(1, 4, dict(key="mf", note="처음 그림은 한 몸에 색만 다르게 칠한 잘못된 예입니다. '색 지우기'부터 눌러 보세요", ctrl=MFCTRL))}
 {talk(MFTALK2)}
 <div class="box"><h4>숫자로 보면</h4><div class="tbl"><table><thead><tr><th>잰 곳(평균)</th><th>여성</th><th>남성</th></tr></thead><tbody><tr><td>어깨 폭(팔 바깥까지)</td><td>45.0cm</td><td>51.0cm</td></tr><tr><td>허리 폭(배꼽 높이)</td><td>30.0cm</td><td>32.6cm</td></tr><tr><td>골반 폭</td><td>35.4cm</td><td>34.6cm</td></tr><tr><td><b>어깨 ÷ 골반</b></td><td><b>1.27</b></td><td><b>1.47</b></td></tr></tbody></table></div>
@@ -58,9 +60,10 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <p>근육도 같은 비율로 늘지 않습니다. 단련한 운동선수를 잰 연구에서 여성의 근육 두께는 남성에 견주어 <b>윗몸 68~78%, 아랫몸 85~92%</b>였습니다. 그래서 '근육 100'은 남녀가 함께 쓰는 자가 아니라, <b>그 사람의 몸이 단련으로 닿는 끝</b>으로 정합니다.</p></div>
 <div class="muscle"><b>그리는 차례</b><p>① 성별과 사람에 맞는 뼈대의 폭 → ② 목·어깨·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
+<p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
 <div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 가장 잘록한 허리, 목, 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
 {quiz("여성의 근육 100과 남성의 근육 50을 나란히 그렸습니다. 알맞은 그림은?", ["여성은 근육의 선이 더 많고, 남성은 어깨가 여전히 더 넓다", "여성의 어깨가 남성의 두 배로 넓다", "두 사람의 윤곽이 똑같다"], 0, "근육의 정도는 선과 굴곡을 바꾸고, 뼈대의 폭은 거의 바꾸지 않습니다.", "실험에서 '두 사람의 체형대로'를 고르고 폭 재기를 켜 보세요.")}
-<p class="hint">이 이야기의 그림(뒷모습 견주기, 근육 0~100)은 준비 중입니다.</p></div></section>"""
+</div></section>"""
 def flow(cur=None):
     c = ""
     for n, t, w, q in FLOW:
@@ -100,18 +103,49 @@ def build_index():
     s += cover("cover_index", "연구소 식구들의 단체전 — 80년대 열혈 격투 극화를 흉내 낸 픽셀아트 표지")
     cards = ""
     for n, t, w, q in FLOW:
-        im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">' if n not in (5, 12) else '<div class="redraw">표지를 다시 그리는 중</div>'
+        im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">'
         inn = f'{im}<span class="n">{n}장 · {E(w)}</span><h3>{E(t)}</h3><p>{E(q)}</p>'
         cards += f'<a class="card c19" href="{FILES[n]}">{inn}</a>' if n in FILES else f'<div class="card c19 soon">{inn}<small>준비 중</small></div>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1·2장 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~3장과 특별편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>
-<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}</div></div></section>
+<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1장부터 12장까지 이어지는 순서</h2>{flow()}</div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div><p class="muted">등장인물은 모두 성인입니다. 친선 경기라 다치는 장면은 없습니다.</p></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2><p>격투 동작의 원리는 하야마 준이치(羽山淳一)의 『アニメーターズ・スケッチ 動きのある人物スケッチ集 ―筋肉キャラクター編―』(玄光社, 2018)를 참고했습니다. 우리말로는 "애니메이터의 스케치, 움직임이 있는 인물 스케치집, 근육 캐릭터 편"이라는 뜻입니다. 책의 그림과 문장은 옮기지 않고, 연구실 식구와 직접 움직이는 실험으로 새로 만들었습니다.</p><p>배우는 그림은 연필선으로, 표지는 픽셀아트로 만들었습니다.</p></div></section>"""
     write("index.html", s + kg_block("index", list(FILES.values())) + footer())
+LVKO = {0: ("근육의 경계 없음", "팔이 매끈한 관 하나로 보인다", "바깥선은 부드러운 곡선 하나, 안쪽 선은 팔꿈치 주름뿐"), 25: ("살짝 단련", "어깨 아래와 위팔에 옅은 그늘이 하나씩", "빗금을 한 방향으로 옅게"), 50: ("꾸준히 단련", "어깨, 위팔 앞, 위팔 뒤가 구분된다", "그늘을 세 면으로 나누고 바깥선이 완만하게 휜다"), 75: ("뚜렷이 단련", "근육 사이에 골이 생기고 아래팔이 두세 갈래로 보인다", "면마다 빗금의 방향을 바꾸고 바깥선이 울퉁불퉁하다"), 100: ("대회 선수 수준", "근육 다발과 핏줄까지 보인다", "모든 면에 촘촘한 빗금, 깊은 골")}
+ZOOM = [("z_arm", "어깨와 위팔", "팔을 옆으로 뻗어 어깨에서 손목까지 한 줄로", "어깨, 위팔 앞과 뒤, 아래팔이 차례로 이어진다", "남성의 바깥선에 굴곡이 더 많다. 여성은 빗금이 옅다", "deltoid, biceps, triceps and forearm muscles"), ("z_side", "옆구리", "몸을 비틀고 한 팔을 들어 옆구리가 보이게", "갈비 위의 손가락 모양 근육과 비스듬한 배바깥빗근", "비스듬한 빗금으로 비트는 방향을 보인다", "external obliques, the finger-shaped serratus muscle over the ribs"), ("z_thigh", "허벅지와 무릎", "굽힌 앞다리를 옆에서", "무릎 안쪽 위의 물방울 모양과 무릎뼈", "무릎뼈는 비우고 그 위를 진하게", "the quadriceps with the drop shape above the inner knee"), ("z_calf", "종아리와 발목", "발꿈치를 든 다리를 뒤에서 비스듬히", "두 갈래 종아리와 발꿈치로 내려가는 힘줄", "두 갈래의 경계를 길게, 힘줄은 곧은 선으로", "the two heads of the calf muscle, the Achilles tendon")]
+def build_muscle():
+    lines = {}
+    for v in (0, 25, 75, 100):
+        t = JOBS[f"lv_f_{v:03d}"]["prompt"]; lines[v] = t.split(f"to {v} out of 100: ")[1].split(". Bone length")[0]
+    lines[50] = JOBS["lv_f_050"]["prompt"].split("Muscle level 50 out of 100: ")[1].split(".\n")[0]
+    data = E(json.dumps({v: dict(ko=LVKO[v], en=lines[v]) for v in LVKO}, ensure_ascii=False))
+    imgs = lambda s, n: f'<figure class="art lvbox"><div class="lvs" data-s="{s}">' + "".join(f'<img src="assets/img/lv_{s}_{v:03d}.webp" data-v="{v}" alt="{n}의 팔 — 근육의 정도 {v}" width="1200" height="675" decoding="async"{" style=opacity:0" if v else ""}>' for v in LVKO) + f'</div><figcaption>{n}</figcaption></figure>'
+    zs = "".join(f'<div class="failcard"><h3>{E(n)}</h3>{art(k, JOBS[k]["alt"], "16/9", JOBS[k]["alt"])}<div class="tbl"><table><tbody><tr><th>구도</th><td>{E(a)}</td></tr><tr><th>묘사</th><td>{E(b)}</td></tr><tr><th>선</th><td>{E(c)}</td></tr><tr><th>프롬프트</th><td><code>{E(d)}</code></td></tr></tbody></table></div></div>' for k, n, a, b, c, d in ZOOM)
+    s = head(f"{SERIES} 특별편 — 근육의 정도 0부터 100까지", "막대를 움직이면 팔의 근육과 프롬프트 문장이 함께 바뀝니다. 숫자만 적은 결과와도 견줍니다.", "og_index.jpg", "muscle.html")
+    s += nav([("#level", "0~100"), ("#num", "숫자만 적으면"), ("#zoom", "부위 확대"), ("01_distance.html#mf", "체형 이야기"), ("index.html", "목차")])
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">특별편 · 남녀의 근육</span><h1>근육의 정도 0부터 100까지</h1><p class="lead">"근육을 더 넣어 줘"라는 말은 사람마다 다르게 듣습니다. 0에서 100까지 숫자를 정하고, 숫자마다 눈에 보이는 것을 적어 봅니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section><div class="wrap">{three("근육의 정도를 숫자로 정하고, 숫자마다 보이는 결과를 문장으로 적습니다.", "정도를 말로만 부탁하면 그릴 때마다 달라집니다.", "같은 인물을 여러 장 그릴 때, 성장하는 인물을 그릴 때, AI 그림의 정도를 맞출 때 씁니다.", ABBR)}</div></section>
+<section class="room" id="level"><div class="wrap"><h2>막대로 움직여 보기</h2>{talk(T("작화|0은 매끈한 팔, 100은 대회 선수. 그 사이를 눈으로 봐 둬.\n주판|100이 제일 좋은 그림입니다!\n초파리|이야기에 맞는 숫자가 좋은 그림입니다. 1~3장의 식구들은 50쯤이죠."))}
+<div class="panel" id="lvp" data-lv="{data}"><div class="ph"><b>실험 특-1</b><small>막대를 0에서 100까지 천천히 밀어 보세요</small></div><div class="pair">{imgs("f", "여성")}{imgs("m", "남성(X2)")}</div>
+<div class="ctrl"><label>근육의 정도 <input type="range" id="lvr" min="0" max="100" step="1" value="0"></label></div><div class="readout" aria-live="polite"><b id="lvn"></b><p id="lvd"></p></div>
+<div class="promptbox"><b>이 정도를 적는 문장</b><pre id="lvt"></pre><button type="button" class="btn copy">복사하기</button></div></div>
+<div class="limit"><b>주의할 점</b> — 실제로 만든 그림은 0, 25, 50, 75, 100의 다섯 장입니다. 사이의 값은 이웃한 두 장을 겹쳐 보인 것입니다. 또 이 열 장은 <b>남녀의 팔 윤곽이 91~97% 같은, 체형을 잊은 묶음</b>입니다. 단계마다 선이 어떻게 늘어나는지만 보시고, 남녀의 차이는 <a href="01_distance.html#mf">체형 이야기</a>를 먼저 보세요. 체형을 나눠 다시 그리는 중입니다.</div>
+{quiz("50에서 75로 올릴 때 가장 먼저 달라지는 것은?", ["팔의 길이", "근육 사이의 골과 빗금의 방향", "손의 크기"], 1, "뼈의 길이는 그대로 두고 경계와 빗금이 달라집니다.", "막대를 50과 75 사이에서 천천히 움직여 보세요.")}</div></section>
+<section class="room" id="num"><div class="wrap"><h2>숫자만 적으면 어떻게 될까</h2><p>설명을 모두 빼고 '근육의 정도를 25(또는 75)로'라고만 적은 결과입니다.</p>
+<h3>25</h3><div class="pair">{art("num_f_025", JOBS["num_f_025"]["alt"], "16/9", "숫자만 적은 25")}{art("lv_f_025", JOBS["lv_f_025"]["alt"], "16/9", "보이는 결과까지 적은 25")}</div>
+<h3>75</h3><div class="pair">{art("num_f_075", JOBS["num_f_075"]["alt"], "16/9", "숫자만 적은 75")}{art("lv_f_075", JOBS["lv_f_075"]["alt"], "16/9", "보이는 결과까지 적은 75")}</div>
+<p class="res"><b>실제 결과</b> — 숫자만 적어도 방향은 맞았습니다. 25는 약해지고 75는 강해졌습니다. 그런데 25에서는 빗금만 줄어든 것이 아니라 <b>팔 자체가 가늘어졌고</b>, 75에서는 팔이 더 굵어졌습니다. 무엇을 그대로 둘지 적지 않으면 AI가 스스로 정합니다. 이번 한 번의 결과이고, 다시 만들면 달라질 수 있습니다.</p>
+<div class="pair">{art("num_m_025", JOBS["num_m_025"]["alt"], "16/9", "X2 — 숫자만 적은 25")}{art("num_m_075", JOBS["num_m_075"]["alt"], "16/9", "X2 — 숫자만 적은 75")}</div>
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>근육을 100으로 올렸더니 팔이 해부도처럼 보입니다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>골과 핏줄이 피부 위로 다 드러난 상태입니다. 'a thin soft layer of skin covers the muscle, grooves stay shallow'를 더하거나 숫자를 85쯤으로 낮추고 보이는 결과를 다시 적습니다.</p></details></div></div></section>
+<section class="room" id="zoom"><div class="wrap"><h2>부위를 확대해 네 가지로 나눠 보기</h2><p>한 그림을 구도, 묘사, 선, 프롬프트로 나눠 적으면 마음에 안 드는 하나만 고칠 수 있습니다. 등은 <a href="01_distance.html#mf">체형 이야기</a>에 있습니다.</p>{zs}
+<p class="res"><b>실제 결과</b> — 네 부위 모두 근육의 자리는 남녀가 같게, 빗금은 남성이 더 진하게 나왔습니다. 그런데 몸의 폭과 윤곽은 거의 같습니다. 색과 빗금을 바꾸기 전에 체형부터 적어야 한다는 것을 이 그림들에서 배웠습니다.</p></div></section>"""
+    js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;document.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();})();</script>"""
+    write("muscle.html", s + kg_block("muscle", [FILES[1]]) + footer().replace("</body>", js + "</body>"))
 CSS = """
 /* 19편 추가 */
 .muscle{margin:18px 0;padding:14px 18px;border-radius:12px;background:#fff5ea;border:1px solid #f3cfa6}.muscle>b{color:#a84f08}.muscle p{margin:4px 0 0}
@@ -119,6 +153,7 @@ CSS = """
 .fl19{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px}.fl19 .soon{display:block;border:1px dashed #cfd7e0;border-radius:10px;padding:8px 10px;color:#5b6874;font-size:14px}.fl19 .soon b,.fl19 .soon small{display:block}
 .c19 img,.c19 .redraw{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;display:block;object-fit:cover;margin-bottom:8px}.c19 .redraw{background:#f3f6fa;color:#5b6874;display:grid;place-items:center;font-size:14px}.c19.soon{border-style:dashed}.c19.soon small{color:#5b6874}
 .box+.box{margin-top:14px}.pair .box+.box{margin-top:0}
+.lvs{position:relative;aspect-ratio:16/9}.lvs img{position:absolute;inset:0;width:100%;height:100%}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}
 """
@@ -128,8 +163,9 @@ if __name__ == "__main__":
     write("assets/panels.js", "\n".join(open(os.path.join(ROOT, "build", f + ".js"), encoding="utf-8").read() for f in ("js_base", "js_tools", "js_fig", "js_xbody", "js_duel", "js_body", "js_tail", "js_fit")))
     for P in PARTS: build_part(P)
     build_index()
+    build_muscle()
     from PIL import Image
-    for k, c in (("og_index", "cover_index"), ("og_01", "cover_01"), ("og_02", "cover_02")):
+    for k, c in (("og_index", "cover_index"), ("og_01", "cover_01"), ("og_02", "cover_02"), ("og_03", "cover_03")):
         im = Image.open(os.path.join(ROOT, "assets", "img", c + ".webp")).convert("RGB"); w, h = im.size; nh = int(w * 630 / 1200)
         im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh)).resize((1200, 630)).save(os.path.join(ROOT, "assets", "og", k + ".jpg"), quality=82)
     print("ok")
