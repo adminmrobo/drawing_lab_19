@@ -7,7 +7,7 @@ function dega(a,b){return Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI;}
 function ik(a,t,L1,L2,sg){var d=clamp(dist(a,t),Math.abs(L1-L2)+1,L1+L2-.01),b=dega(a,t),A=Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1))*180/Math.PI,a1=b+sg*A,e=pol(a,L1,a1),w=pol(a,d,b);return [a1,dega(e,w)];}
 /* o: who dir(1=오른쪽을 봄) px py(골반) lean sw hw ff rf(앞발·뒷발 발목 [x,y]) fh rh(앞손·뒷손 주먹 자리) */
 function duelist(s,o){var H=o.H||36,d=o.dir,F=d>0?'r':'l',R=d>0?'l':'r',male=o.who==='x2',q={who:o.who,light:!male,H:H,x:o.px,y:o.py,lean:o.lean||0,sh:o.sh||0,hp:o.hp||0,head:o.head||0,sw:o.sw==null?(male?.62:.6):o.sw,hw:o.hw==null?(male?.34:.4):o.hw,look:d*(o.look==null?1.6:o.look),face:o.face||'calm',fd:{ll:o.fdr&&d<0?o.fdr:d,rl:d},back:o.back||[R+'a',R+'l'],open:o.open||null,curve:o.curve||0};
-  if(!male){q.hf=o.hf==null?-6*d:o.hf;q.hl=2.3;}
+  if(!male){q.hf=o.hf==null?-6*d:o.hf;q.hl=o.hl||2.3;}
   var p0=fpts(q),S={r:'sR',l:'sL'},Hh={r:'hR',l:'hL'};
   function legTo(k,t){q[k+'l']=ik(p0[Hh[k]],t,1.72*H,1.68*H,d*(o.kn||1));}
   function armTo(k,t){var a=p0[S[k]],D=dist(a,t),u=[(t[0]-a[0])/D,(t[1]-a[1])/D],w=[t[0]-u[0]*.25*H,t[1]-u[1]*.25*H];q[k+'a']=ik(a,w,1.25*H,1.1*H,-d);}
@@ -124,3 +124,34 @@ P.p3_3=function(h){panelOf(h,440,300,function(s,v){var H=34,D=hold(s,H),px=92,x2
   var toe=ff+H*.45,g=(toe-p.com[0])/H*CM,ok=hit&&g>=6;comMark(s,p,GY,g>=6);
   if(v.m){mus(s,p,p.F+'l',0,.15,.85,.13,.05);mus(s,p,p.R+'l',1,.1,.55,.1,0);}
   return '윗몸이 기운 각도 <b>'+lean+'°</b> · 무게중심 선은 앞발 끝보다 <b>'+f2(Math.abs(g),0)+'cm '+(g>=0?'안쪽':'바깥')+'</b><br>'+verdict(ok,ok?'앞발 위에 몸이 실린 채 닿았습니다. 묵직한 주먹입니다.':!hit?'닿지 않은 헛손질입니다. 몸이 주먹을 따라 앞으로 쏟아집니다.':'닿았지만 몸이 앞으로 쏟아집니다. 앞발을 더 디디거나 가까이 서 보세요.');});};
+
+/* ---------- 4장 1단계: 맞은 몸이 꺾이는 방향 ---------- */
+P.p4_1=function(h){panelOf(h,440,300,function(s,v){var H=36,D=hold(s,H),k=v.k/100,belly=v.p==='belly',x0=300,xp=belly?x0+k*24:x0+k*8,py=176+(belly?k*8:k*3),lean=belly?-4-k*38:-4+k*24;floorOf(s,440);
+  var ch=[xp+Math.sin(rad(lean))*74,py-Math.cos(rad(lean))*74],T=belly?[md(ch,[xp,py],.55)[0]-19,md(ch,[xp,py],.55)[1]]:[ch[0]-.62*36*Math.cos(rad(lean))-9,ch[1]+6];
+  var o={dir:-1,px:xp,py:py,lean:lean,head:belly?-k*14:-k*20,ff:[x0-44,GY-7],rf:[x0+42+k*10,GY-7],face:k>.4?'surprise':'calm'};
+  if(belly&&k>.25){o.fh=[ch[0]-34,ch[1]+62];o.rh=[ch[0]-8,ch[1]+66];}else if(!belly&&k>.25){o.fh=[ch[0]-58,ch[1]+40];o.rh=[ch[0]+64,ch[1]+44];}
+  if(belly)o.curve=k*.28;var q=D('x2',o);
+  var px=T[0]-122,p=D('haru',{dir:1,px:px,py:belly?188:180,lean:12,sw:.42,ff:[px+52,GY-7],rf:[px-54,GY-11],fh:T});
+  if(v.m){if(belly){musT(s,q,md(q.pel,q.ch,.15),md(q.pel,q.ch,.8),.14);}else mus(s,q,q.R+'l',0,.1,.8,.13,0);mus(s,p,p.F+'a',0,.2,.95,.09,0);}
+  el('circle',{cx:T[0]+5,cy:T[1],r:8,fill:'none',stroke:C.red,'stroke-width':3},s);
+  var hd=(x0-5-q.hd[0])/H*CM,pl=(xp-x0)/H*CM,ok=v.k>=60;
+  return '맞은 곳에서 골반은 뒤로 <b>'+f2(pl,0)+'cm</b>, 머리는 '+(hd>=0?'앞으로':'뒤로')+' <b>'+f2(Math.abs(hd),0)+'cm</b><br>'+verdict(ok,ok?(belly?'맞은 점을 가운데 두고 등이 둥글게 말렸습니다. 배를 맞은 몸입니다.':'어깨가 먼저 밀리고 윗몸이 뒤로 젖혀졌습니다. 어깨를 맞은 몸입니다.'):(v.k>=25?'조금 움직였지만 아직 스친 것처럼 보입니다.':'닿았는데 몸이 그대로입니다. 때리는 척하는 그림입니다.'));});};
+
+/* ---------- 4장 2단계: 밀려난 거리 ---------- */
+P.p4_2=function(h){panelOf(h,440,300,function(s,v){var H=34,D=hold(s,H),mu={mat:.8,wood:.4,sand:.6}[v.g],vel=v.j/55,d=vel*vel/(2*mu*9.8),dp=Math.min(d/CM*100*H,112),hx=176-dp;floorOf(s,440);
+  var hip=[318,170],F=[230,118],L=3.4*H*.99,sole=[hip[0]-Math.sqrt(L*L-Math.pow(hip[1]-F[1],2)),F[1]];
+  D('x2',{dir:-1,px:332,py:170,lean:20,sw:.5,head:-8,ff:[sole[0]+4,sole[1]],rf:[340,GY-7]});
+  var bk=Math.min(24,d*38),p=D('haru',{dir:1,px:hx,py:178+Math.min(6,d*8),lean:-bk,sw:.5,ff:[hx+34+bk*.6,GY-7],rf:[hx+4+bk*.6,GY-7],gy_:-4,rh:[hx-Math.sin(rad(bk))*70+38,104],face:d>.3?'surprise':'calm',hf:10+bk*1.6});
+  if(d>.03){[0,1].forEach(function(i){var a=p[['ll','rl'][i]][2][0];ln(s,a+10,GY-1-i*2,a+10+dp,GY-1-i*2,{stroke:C.orange,w:3.4});});if(v.g!=='mat')for(var i=0;i<6;i++)el('circle',{cx:hx+30+i*dp/7,cy:GY-8-(i*7)%16,r:2+i%3,fill:'#c9b79a',opacity:.8},s);}
+  if(v.m){mus(s,p,p.F+'l',0,.15,.85,.13,.05);mus(s,p,p.R+'l',0,.15,.85,.13,.05);}
+  var cm=d*100,ok=cm>=12;
+  return '막은 순간의 빠르기 '+f2(v.j,0)+' ÷ 55 = <b>'+f2(vel,1)+'</b> · 미끄러진 거리 <b>'+f2(cm,0)+'cm</b> (주황 자국)<br>'+verdict(ok,ok?(cm>50?'아주 센 공격으로 보입니다. 자국이 길수록 힘이 크게 읽힙니다.':'막았지만 밀려난 자국이 힘을 말해 줍니다.'):'거의 제자리입니다. 가벼운 공격이거나 아주 잘 버틴 그림입니다.');});};
+
+/* ---------- 4장 3단계: 머리카락은 늦게 따라온다 ---------- */
+function hair43(L){var g=9.8,dt=.005,th=0,w=0,A=[],t,x,k=2*Math.PI/.3;for(var i=0;i<=240;i++){t=i*dt;var a=(t>.1&&t<.4)?.5/.3*k*Math.sin(k*(t-.1)):0;x=t<.1?0:t>.4?.5:.5*((t-.1)/.3-Math.sin(k*(t-.1))/(2*Math.PI));A.push([x,th]);for(var j=0;j<2;j++){w+=(-g/L*Math.sin(th)-a/L*Math.cos(th)-1.2*w)*dt/2;th+=w*dt/2;}}return A;}
+P.p4_3=function(h){panelOf(h,440,300,function(s,v){var H=36,D=hold(s,H),A=hair43(v.l/100),i=Math.round(v.t*2.4),x=A[i][0],an=A[i][1]*180/Math.PI,px=70+x/CM*100*H,u=x/.5,hit=[70+80+Math.sin(rad(12))*74+.45*H+97,110];floorOf(s,440);
+  var aft=Math.max(0,Math.min(1,(v.t-34)/24));x2At(D,hit[0]+34+aft*12,{lean:-4+aft*16,face:aft>.3?'surprise':'calm',head:-aft*10});
+  var tx=px+Math.sin(rad(4+u*8))*74+.45*H;D('haru',{dir:1,px:px,py:178,lean:4+u*8,hl:v.l/CM,sw:.45,ff:[px+30+u*26,GY-7],rf:[px-34-u*8,GY-7-(u>.1&&u<.9?5:0)],fh:[tx+30+u*67,104+u*6],hf:clamp(an,-88,88)});
+  /* 긴 머리카락의 길이를 다시 그린다 */
+  var mv=i>0&&i<240?(A[i+1][0]-A[i-1][0])/.01:0,ok=Math.abs(an)>=16;
+  return '몸의 빠르기 <b>'+f2(mv,1)+'m/s</b> · 머리카락이 기운 각도 <b>'+f2(Math.abs(an),0)+'° '+(Math.abs(an)<2?'':an<0?'뒤쪽':'앞쪽')+'</b><br>'+verdict(ok,ok?(an<0?(mv>.3?'몸이 먼저 나가고 머리카락이 뒤에 남았습니다. 달려드는 순간입니다.':'몸은 멈췄는데 머리카락은 아직 뒤에 있습니다. 막 닿은 순간입니다.'):'머리카락이 뒤늦게 앞으로 쏠립니다. 닿은 바로 뒤의 순간입니다.'):(v.t<12?'아직 움직이지 않았습니다.':'머리카락이 거의 곧습니다. 이 장면만 그리면 멈춰 선 그림처럼 보입니다.'));});};
