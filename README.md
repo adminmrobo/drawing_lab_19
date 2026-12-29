@@ -8,6 +8,8 @@
 
 - 페르소나 검토: [docs/persona_review.md](docs/persona_review.md)
 - 그림 요청문 첫 묶음 30장(X2 시트 1, 남녀 근육 비교 2, 던지기 1, 화풍 비교 1, 표지 13, 1·2장 본문과 비교 12): [docs/gpt_jobs/jobs_01.jsonl](docs/gpt_jobs/jobs_01.jsonl)
+- 둘째 묶음 30장(부위 확대 5, 근육의 정도 0~100 열네 장, 3·4장 본문 8, 무기 시트 1, 표지 고치기 2): [docs/gpt_jobs/jobs_02.jsonl](docs/gpt_jobs/jobs_02.jsonl)
+- 그림 검수: [docs/img_check_01.md](docs/img_check_01.md)
 - 참고 도서: 羽山淳一, 『アニメーターズ・スケッチ 動きのある人物スケッチ集 筋肉キャラクター編』, 玄光社, 2018. 원리만 참고했으며 책의 그림과 문장은 싣지 않습니다.
 
 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 저작권자 안상선
