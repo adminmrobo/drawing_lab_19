@@ -5,7 +5,7 @@
 18편이 한 사람의 자세를 다뤘다면, 19편은 부딪치는 두 사람과 단체전을 다룹니다.
 
 - 페르소나 검토: [docs/persona_review.md](docs/persona_review.md)
-- 시험 그림 요청문: [docs/gpt_jobs/jobs_test.jsonl](docs/gpt_jobs/jobs_test.jsonl)
+- 시험 그림 5장과 표지 13장 요청문: [docs/gpt_jobs/jobs_test_cover.jsonl](docs/gpt_jobs/jobs_test_cover.jsonl)
 - 참고 도서: 羽山淳一, 『アニメーターズ・スケッチ 動きのある人物スケッチ集 筋肉キャラクター編』, 玄光社, 2018. 원리만 참고했으며 책의 그림과 문장은 싣지 않습니다.
 
 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 저작권자 안상선
