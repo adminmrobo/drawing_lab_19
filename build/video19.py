@@ -54,6 +54,18 @@ PB = [("neck", "01_모아_목과어깨"), ("arm", "02_시아_팔"), ("triceps", 
 PC = [("4_세_사람_10초", "세 사람 · 10초", ["b1_1_a", "b1_2_a", "b1_3_a", "b2_1_a", "b3_2_a", "b3_3_a"]), ("1_하루_연속동작", "하루 · 8초", ["b1_1_b", "b1_1_a", "b1_2_a", "b1_3_a"]), ("2_모아_연속동작", "모아 · 8초", ["b3_2_b", "b3_2_a", "b3_3_a"]), ("3_시아_연속동작", "시아 · 8초", ["b2_1_a", "b2_3_a"])]
 def pics(ks, lab):
     return '<div class="four">' + "".join(f'<figure class="art"><a href="assets/img/{k}.webp" download><img src="assets/img/{k}.webp" alt="{E(l)}" width="1672" height="941" loading="lazy"></a><figcaption>{E(l)}</figcaption></figure>' for k, l in zip(ks, lab)) + '</div>'
+def oneshot():
+    ps = "".join(pbx(n, rd("video_jobs_02", "플로우_10초_그림3장", f)) for n, f in (("세 사람 요청문 · 그림 3장", "A_세사람_요청문.txt"), ("네 장면 요청문 · 그림 3장", "B_네장면_요청문.txt")))
+    return f"""<section class="room" id="oneshot"><div class="wrap"><h2>한 번에 만든 10초</h2><p>지금까지는 영상을 따로 만들어 이어 붙였습니다. 이번에는 그림 석 장과 시간표 하나로, 장면이 바뀌는 10초를 한 번에 부탁했습니다. 구글 플로우로 만들었습니다.</p>
+{talk(T("주판|자르고 붙일 필요가 없습니다! 이제 편집은 끝났습니다!\n초파리|부탁한 시각에 장면이 바뀌었는지부터 재 봅시다.\n모아|네 장면은 정확해요. 2초, 4초, 7초!\n하루|저는… 머리가 짧아졌어요."))}
+<div class="failcard"><h3>네 장면 — 모아와 X2의 한 판</h3>{vid("one_four", "마주 섬, 당긴 주먹, 닿은 순간, 내민 손이 10초 안에 이어진다")}
+<ul><li><b>잘된 곳</b> — 장면이 부탁한 2초, 4초, 7초에 바뀝니다. 그림을 주지 않고 글로만 부탁한 첫 장면도 같은 인물과 연필선으로 나왔습니다.</li><li><b>더 좋아진 곳</b> — 주먹이 닿은 채로 시작하라고 적었는데, 모아가 한 발 내디디며 때립니다. 부탁과 다르지만 때린 느낌은 더 잘 납니다.</li><li><b>어긋난 곳</b> — X2의 두 발은 이번에도 제자리입니다. 마지막에는 손끝이 살짝 닿았다가 다시 떨어지고, 두 손을 맞잡지 않습니다.</li></ul></div>
+<div class="failcard"><h3>세 사람 — 하루, 시아, 모아</h3>{vid("one_three", "세 사람이 차례로 X2와 겨룬다. 발과 주먹은 한 번씩만 닿는다")}
+<ul><li><b>잘된 곳</b> — 발과 주먹이 X2의 팔과 손바닥에 한 번씩만 닿습니다. 세 사람의 얼굴이 서로 섞이지 않고, 팔다리의 밝기도 바뀌지 않습니다.</li><li><b>어긋난 곳</b> — 거리를 한 번만 재라고 했는데 하루가 두 주먹을 번갈아 뻗습니다. 하루의 긴 머리가 사라지고 번만 남았습니다. 모아는 부탁한 6초보다 조금 늦게 나옵니다.</li><li><b>눈여겨볼 곳</b> — X2의 어깨가 참고 그림보다 넓고, 모두 정강이에서 화면이 잘려 발이 보이지 않습니다. 발 디딤을 보여 줄 영상이라면 'full body, both feet visible'을 더합니다.</li></ul></div>
+<p class="res"><b>실제 결과</b> — 장면을 바꾸는 시각과 닿는 횟수는 잘 지켰습니다. 몸이 밀려나거나 손을 맞잡는 것처럼 <b>자세의 끝이 달라지는 일</b>은 두 영상 모두에서 약했습니다. 참고 그림에 있는 자세까지만 가고 멈춘 것으로 보입니다.</p>
+<div class="box"><h4>따로 만들까, 한 번에 만들까</h4><div class="tbl"><table><thead><tr><th></th><th>따로 만들어 잇기</th><th>한 번에 만들기</th></tr></thead><tbody><tr><th>좋은 점</th><td>끝 그림을 줄 수 있어 밀려나는 자리까지 정할 수 있습니다. 나쁜 장면만 다시 만듭니다.</td><td>자르고 붙이지 않아도 됩니다. 장면마다 종이 색과 선 굵기가 비슷합니다.</td></tr><tr><th>아쉬운 점</th><td>장면마다 만들고 이어야 합니다.</td><td>한 장면이 틀려도 10초를 모두 다시 만들어야 합니다.</td></tr><tr><th>알맞은 때</th><td>때리고 밀려나는 큰 동작</td><td>장면이 빠르게 바뀌는 짧은 이야기</td></tr></tbody></table></div></div>
+<details class="code"><summary>두 영상의 요청문 펼치기</summary>{ps}</details>
+<div class="limit"><b>주의할 점</b> — 한 번씩만 만든 결과입니다. 앞의 네 영상과는 만든 도구와 준 그림이 달라서, 어느 방법이 낫다고 단정하기는 이릅니다.</div></div></section>"""
 def warp():
     im = lambda k, a: f'<figure class="art"><img src="assets/img/{k}.webp" alt="{E(a)}" width="1280" height="720" loading="lazy"><figcaption>{E(a)}</figcaption></figure>'
     return f"""<section class="room" id="warp"><div class="wrap"><h2>손을 흔들었더니 빌딩이 휘었다</h2><p>GPT에 하루가 8초 동안 인사하는 영상을 부탁해 받은 파일입니다. 연필선이 아니라 채색 그림이고, 하루의 손 둘레를 보면 됩니다.</p>{vid("warp_wave", "GPT에서 받은 8초 인사 영상 — 손 뒤의 빌딩과 창가 선반이 물결친다", True)}
@@ -77,8 +89,8 @@ def build_video(write, kg, footer, AUTHOR):
     cs = "".join(f'<div class="failcard"><h3>{i}. {E(t)}</h3>{art(k, t, "16/9", "영상에서 멈춘 장면")}<p>{E(w)}</p><div class="tbl"><table><tbody><tr><th>처음 문장</th><td><code>{E(a)}</code></td></tr><tr><th>고친 문장</th><td><code>{E(b)}</code></td></tr></tbody></table></div></div>' for i, (k, t, w, a, b) in enumerate(CAUSE, 1))
     seg = [(0, "하루 겨눔"), (3.0, "옆차기"), (4.45, "시아 주먹"), (6.15, "모아 힘 모으기"), (7.6, "내지르기"), (8.6, "모두 모임")]
     s = head(f"{SERIES} 동영상편 — 움직이면 드러나는 실수", "멈춘 그림에서는 안 보이던 실수를 영상 열 개에서 찾고, 요청문을 고쳐 다시 만듭니다.", "og_index.jpg", "video.html")
-    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 틀"), ("#after", "다시 만들기"), ("#fourv", "네 장면"), ("#seqv", "연속 동작"), ("#warp", "휘어진 빌딩"), ("#prompts", "요청문 모음"), ("index.html", "목차")])
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">동영상편 · 영상 서른세 개</span><h1>움직이면 드러나는 실수</h1><p class="lead">처음 그림과 끝 그림은 완벽한데, 그 사이에 활이 나타나고 글자가 떠오릅니다. 어디서 왜 그랬는지 찾아봅니다.</p>
+    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 틀"), ("#after", "다시 만들기"), ("#fourv", "네 장면"), ("#seqv", "연속 동작"), ("#oneshot", "한 번에 10초"), ("#warp", "휘어진 빌딩"), ("#prompts", "요청문 모음"), ("index.html", "목차")])
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">동영상편 · 영상 서른다섯 개</span><h1>움직이면 드러나는 실수</h1><p class="lead">처음 그림과 끝 그림은 완벽한데, 그 사이에 활이 나타나고 글자가 떠오릅니다. 어디서 왜 그랬는지 찾아봅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 그림 사이를 AI가 이은 영상에서 이상한 순간을 찾고, 그 까닭을 요청문에서 찾습니다.", "시작과 끝이 맞아도 가운데는 AI가 지어냅니다. 재생만 해서는 놓치기 쉽습니다.", "짧은 영상 만들기, 게임 동작의 초안, AI 영상을 쓰기 전 검사에 씁니다.", ABBR)}
 {talk(T("작화|드디어 움직인다! 재생해 봐!\\n모아:e15|제가 힘을 모으고… 어? 저 왜 활을 들고 있어요?\\n주판|신무기입니다! 공격력이 올랐습니다!\\nX2|제 가슴에 제 이름이 적혔습니다.\\n초파리|주문에 없던 물건입니다. 주문서를 봅시다."))}</div></section>
@@ -108,7 +120,7 @@ His arms and legs stay solid dark in every frame; hers stay white paper in every
 She never turns her back to the camera and never kneels.
 Locked camera, no cuts. Pencil drawing on white paper from start to end.</pre><button type="button" class="btn copy">복사하기</button></div>
 <ol class="solve"><li>동작은 하나, 시간은 짧게, 남은 시간은 '멈춤'이라고 적습니다.</li><li>비유와 이름을 지우고 손, 팔꿈치, 발의 자리로 바꿉니다.</li><li>한 번 나온 실수는 '하지 않는다'로 한 줄 더합니다.</li></ol>
-{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>{after()}{seq()}{warp()}{prompts()}"""
+{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>{after()}{seq()}{oneshot()}{warp()}{prompts()}"""
     js = """<script>(function(){var q=function(i){return document.getElementById(i);},p=q('vf'),D=JSON.parse(p.dataset.v),v=q('vv'),got=[],marks=[];
 document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var c=q('cbv');var go=function(){c.currentTime=+b.dataset.t;c.play();};if(c.readyState>0)go();else{c.addEventListener('loadedmetadata',go,{once:true});c.preload='auto';c.load();}};});
 function cur(){return D[+q('vs').value];}
