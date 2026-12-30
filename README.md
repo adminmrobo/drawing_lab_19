@@ -6,7 +6,7 @@
 
 또 하나의 주제는 **남녀의 근육**입니다. 같은 동작에서 어느 근육이 일하는지, 여성과 남성의 몸에서 어떻게 보이는지 견줍니다.
 
-- 페이지: [목차](https://adminmrobo.github.io/drawing_lab_19/) · 1장 거리(`01_distance.html`) · 2장 공격의 길(`02_attack_line.html`) · 3장 순간(`03_moment.html`) · 4장 맞은 몸(`04_reaction.html`) · 5장 잡기(`05_grab.html`) · 6장 무기(`06_weapon.html`) · 7장 맞부딪힘(`07_clash.html`) · 8장 배경의 힘(`08_background.html`) · 9장 여럿(`09_team.html`) · 특별편 근육의 정도 0~100(`muscle.html`). 10~12장은 준비 중
+- 페이지: [목차](https://adminmrobo.github.io/drawing_lab_19/) · 1장 거리(`01_distance.html`) · 2장 공격의 길(`02_attack_line.html`) · 3장 순간(`03_moment.html`) · 4장 맞은 몸(`04_reaction.html`) · 5장 잡기(`05_grab.html`) · 6장 무기(`06_weapon.html`) · 7장 맞부딪힘(`07_clash.html`) · 8장 배경의 힘(`08_background.html`) · 9장 여럿(`09_team.html`) · 특별편 근육의 정도 0~100(`muscle.html`) · 촬영편 한 동작 일곱 카메라(`camera.html`). 10~12장은 준비 중
 - 빌드와 점검: `python3 build/build.py` → `python3 build/check_numbers.py` → 로컬 서버(8765)를 켜고 `python3 build/check_pages.py`
 - 페르소나 검토: [docs/persona_review.md](docs/persona_review.md)
 - 그림 요청문 첫 묶음 30장(X2 시트 1, 남녀 근육 비교 2, 던지기 1, 화풍 비교 1, 표지 13, 1·2장 본문과 비교 12): [docs/gpt_jobs/jobs_01.jsonl](docs/gpt_jobs/jobs_01.jsonl)
@@ -20,3 +20,4 @@
 - 참고 도서: 羽山淳一, 『アニメーターズ・スケッチ 動きのある人物スケッチ集 筋肉キャラクター編』, 玄光社, 2018. 원리만 참고했으며 책의 그림과 문장은 싣지 않습니다.
 
 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 저작권자 안상선
+- 일곱째·여덟째 묶음 각 30장(촬영편 동작 8 × 카메라 7, 옆모습 다시, 5장 메치기 다시): [07](docs/gpt_jobs/jobs_07.jsonl) · [08](docs/gpt_jobs/jobs_08.jsonl)

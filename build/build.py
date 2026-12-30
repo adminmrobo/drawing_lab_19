@@ -141,11 +141,11 @@ def build_index():
         im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">'
         inn = f'{im}<span class="n">{n}장 · {E(w)}</span><h3>{E(t)}</h3><p>{E(q)}</p>'
         cards += f'<a class="card c19" href="{FILES[n]}">{inn}</a>' if n in FILES else f'<div class="card c19 soon">{inn}<small>준비 중</small></div>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~9장과 특별편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~9장, 특별편, 촬영편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>
-<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a></div></div></section>
+<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a><a class="card c19" href="camera.html"><img src="assets/img/b9_1_a.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">촬영편 · 한 사람씩</span><h3>한 동작, 일곱 대의 카메라</h3><p>주먹과 표정을 확대하고 네 장면을 이어 봅니다(그림 준비 중)</p></a></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1장부터 12장까지 이어지는 순서</h2>{flow()}</div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div><p class="muted">등장인물은 모두 성인입니다. 친선 경기라 다치는 장면은 없습니다.</p></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2><p>격투 동작의 원리는 하야마 준이치(羽山淳一)의 『アニメーターズ・スケッチ 動きのある人物スケッチ集 ―筋肉キャラクター編―』(玄光社, 2018)를 참고했습니다. 우리말로는 "애니메이터의 스케치, 움직임이 있는 인물 스케치집, 근육 캐릭터 편"이라는 뜻입니다. 책의 그림과 문장은 옮기지 않고, 연구실 식구와 직접 움직이는 실험으로 새로 만들었습니다.</p><p>배우는 그림은 연필선으로, 표지는 픽셀아트로 만들었습니다.</p></div></section>"""
@@ -213,7 +213,7 @@ def build_muscle():
 <div class="pair">{art("num_m_025", JOBS["num_m_025"]["alt"], "16/9", "X2 — 숫자만 적은 25")}{art("num_m_075", JOBS["num_m_075"]["alt"], "16/9", "X2 — 숫자만 적은 75")}</div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>근육을 100으로 올렸더니 팔이 해부도처럼 보입니다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>골과 핏줄이 피부 위로 다 드러난 상태입니다. 'a thin soft layer of skin covers the muscle, grooves stay shallow'를 더하거나 숫자를 85쯤으로 낮추고 보이는 결과를 다시 적습니다.</p></details></div></div></section>
 <section class="room" id="zoom"><div class="wrap"><h2>부위를 확대해 네 가지로 나눠 보기</h2><p>한 그림을 구도, 묘사, 선, 프롬프트로 나눠 적으면 마음에 안 드는 하나만 고칠 수 있습니다. 등은 <a href="01_distance.html#mf">체형 이야기</a>에 있습니다.</p>{zs}
-<p class="res"><b>실제 결과</b> — 네 부위 모두 근육의 자리는 남녀가 같게, 빗금은 남성이 더 진하게 나왔습니다. 그런데 몸의 폭과 윤곽은 거의 같습니다. 색과 빗금을 바꾸기 전에 체형부터 적어야 한다는 것을 이 그림들에서 배웠습니다.</p></div></section>"""
+<p class="res"><b>실제 결과</b> — 네 부위 모두 근육의 자리는 남녀가 같게, 빗금은 남성이 더 진하게 나왔습니다. 그런데 몸의 폭과 윤곽은 거의 같습니다. 색과 빗금을 바꾸기 전에 체형부터 적어야 한다는 것을 이 그림들에서 배웠습니다. 옆구리의 윤곽을 고치는 방법은 <a href="01_distance.html#mf">체형 이야기의 네 번째 문제</a>에 있습니다.</p></div></section>"""
     js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;p.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();var q=document.getElementById('bkp'),z=document.getElementById('bkr'),F=[426,427,428,432,430],M=[539,534,543,548,589],G=[349,348,349,349,348];function gb(){var v=+z.value,a=Math.floor(v/25),t=(v-a*25)/25,n=Math.round(v/25);q.querySelectorAll('.bks img').forEach(function(i){var k=+i.dataset.v/25;i.style.opacity=k===a?1:k===a+1?t:0;});var f=function(A){var d=(A[n]/A[0]-1)*100;return Math.abs(d)<.5?'그대로':(d>0?'+':'−')+Math.abs(d).toFixed(0)+'%';};document.getElementById('bkd').innerHTML='<b>'+v+'</b>'+(t?' — 두 그림을 겹친 모습':' — 실제로 만든 그림')+'<br>근육 0과 견준 어깨 폭(가까운 그림에서 잰 값): 시아(고치기 전) <b>'+f(F)+'</b> · 시아(고친 뒤) <b>'+f(G)+'</b> · X2 <b>'+f(M)+'</b>';}z.addEventListener('input',gb);gb();document.querySelectorAll('.pt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pt').forEach(function(c){c.setAttribute('aria-pressed',c===b);});document.querySelectorAll('.ptb').forEach(function(x){x.hidden=x.dataset.k!==b.dataset.k;});});});})();</script>"""
     write("muscle.html", s + kg_block("muscle", [FILES[1]]) + footer().replace("</body>", js + "</body>"))
 CSS = """
@@ -237,6 +237,8 @@ if __name__ == "__main__":
     for P in PARTS: build_part(P)
     build_index()
     build_muscle()
+    from camera19 import build_camera
+    build_camera(write, kg_block, footer, AUTHOR_URL)
     from PIL import Image
     for k, c in (("og_index", "cover_index"), ("og_01", "cover_01"), ("og_02", "cover_02"), ("og_03", "cover_03"), ("og_04", "cover_04")):
         im = Image.open(os.path.join(ROOT, "assets", "img", c + ".webp")).convert("RGB"); w, h = im.size; nh = int(w * 630 / 1200)
