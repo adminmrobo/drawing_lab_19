@@ -324,4 +324,6 @@ if __name__ == "__main__":
     for k, c in (("og_index", "cover_index"), ("og_01", "cover_01"), ("og_02", "cover_02"), ("og_03", "cover_03"), ("og_04", "cover_04")):
         im = Image.open(os.path.join(ROOT, "assets", "img", c + ".webp")).convert("RGB"); w, h = im.size; nh = int(w * 630 / 1200)
         im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh)).resize((1200, 630)).save(os.path.join(ROOT, "assets", "og", k + ".jpg"), quality=82)
+    import structure_page  # 구조 분해 페이지와 첫 화면의 움직이는 메뉴
+    open(os.path.join(ROOT, "structure.html"), "w", encoding="utf-8").write(structure_page.page()); structure_page.link()
     print("ok")
