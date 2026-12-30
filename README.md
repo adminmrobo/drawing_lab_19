@@ -15,7 +15,7 @@
 - 넷째 묶음 30장(시아 구하기: 원인 가리기 4, 고친 체형과 근육 0~100, 식구마다 다른 체형, 이야기 장면 3): [docs/gpt_jobs/jobs_04.jsonl](docs/gpt_jobs/jobs_04.jsonl)
 - 다섯째 묶음 30장(이야기 장면 다시, 5~9장 본문): [docs/gpt_jobs/jobs_05.jsonl](docs/gpt_jobs/jobs_05.jsonl)
 - 여섯째 묶음 30장(근육과 부드러움. 모델은 여성 식구 전원, 짧은 탱크톱과 반바지): [docs/gpt_jobs/jobs_06.jsonl](docs/gpt_jobs/jobs_06.jsonl)
-- 동영상 작업 요청문(젠스파크·구글 플로우): [docs/video_jobs](docs/video_jobs)
+- 동영상 작업 요청문(젠스파크·구글 플로우): [docs/video_jobs](docs/video_jobs) · 02번 24개(네 장면 5개 포함) [docs/video_jobs_02](docs/video_jobs_02)
 - 그림 검수: [01번](docs/img_check_01.md) · [02번](docs/img_check_02.md) · [03번](docs/img_check_03.md) · [04번](docs/img_check_04.md)
 - 참고 도서: 羽山淳一, 『アニメーターズ・スケッチ 動きのある人物スケッチ集 筋肉キャラクター編』, 玄光社, 2018. 원리만 참고했으며 책의 그림과 문장은 싣지 않습니다.
 

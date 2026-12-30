@@ -1,0 +1,16 @@
+첨부한 start.jpg를 첫 장면으로 해서 동영상 1개를 만들어 줘. 끝 장면 그림은 없어.
+- 길이 4초(4초가 없으면 5초), 가로 16:9
+- 그림을 고치지 말고 그대로 쓸 것
+- 아래 영어 문장을 바꾸지 말고 프롬프트로 넣을 것
+
+Start exactly on the first frame. 4 seconds.
+0.0-1.5s: ONE movement only. Her fist beside the ear closes harder and the elbow moves back a little; her smile disappears and her eyes narrow.
+1.5-4.0s: she holds the pose and looks at the right edge of the picture. Only her hair moves. She does NOT punch.
+Locked camera, no zoom, no cuts.
+Moa looks to the RIGHT edge of the picture the whole time.
+Moa: long loose wavy hair hanging down in every frame, never tied up. Light-gray sleeveless top, dark-gray shorts, barefoot, empty hands.
+Her arms stay pale paper color in every frame.
+No new objects, no letters, no effect lines, no sparks, no smoke.
+Clean graphite pencil drawing on white paper from start to end, same line thickness.
+Exactly one adult woman with two arms; the man is not visible. No blood, no injury.
+Sound: one short breath, cloth rustle. No music, no speech.
