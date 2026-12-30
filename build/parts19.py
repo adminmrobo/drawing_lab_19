@@ -15,7 +15,7 @@ SERIES = "구조 먼저 그리기 연구실 19 · 격투·전투 편"
 E = html.escape
 KG = [(i, t, ko, en, FILES[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
 JOBS = {}
-for _f in ("jobs_01.jsonl", "jobs_02.jsonl", "jobs_03.jsonl", "jobs_04.jsonl", "jobs_05.jsonl", "jobs_06.jsonl", "jobs_07.jsonl", "jobs_08.jsonl", "jobs_09.jsonl"):
+for _f in ("jobs_01.jsonl", "jobs_02.jsonl", "jobs_03.jsonl", "jobs_04.jsonl", "jobs_05.jsonl", "jobs_06.jsonl", "jobs_07.jsonl", "jobs_08.jsonl", "jobs_09.jsonl", "jobs_10.jsonl"):
     for _l in open(os.path.join(ROOT, "docs", "gpt_jobs", _f), encoding="utf-8"):
         if _l.strip():
             _j = json.loads(_l); JOBS.setdefault(_j["key"], _j)

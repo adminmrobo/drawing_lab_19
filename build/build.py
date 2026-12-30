@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, MFTALK6, MFTALK7, MF2CTRL, TEASE1, TEASE2, TEASE3
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, MFTALK6, MFTALK7, MFTALK8, MF2CTRL, TEASE1, TEASE2, TEASE3
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
 REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트", "refs/x2_shape_front.png": "X2 체형 그림", "refs/weapons.png": "연습용 무기 그림", "refs/style_color.png": "채색 화풍 그림", "out:b7_2_a": "7장 2단계 A 그림", "refs/group_women.png": "하루·시아·모아 전신", "out:ref_team_b": "X1·X2·작화선생 전신"}
 EXTRA = {6: [("weapons.webp", "연습용 무기")], 7: [("weapons.webp", "연습용 무기"), ("style_color.webp", "채색 화풍")], 9: [("group_women.webp", "하루·시아·모아 전신"), ("team_b.webp", "상대 팀 전신")]}
@@ -81,7 +81,7 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <div class="box"><h4>고친 문장</h4><p>"최고 수준의 선수, 튼튼한 허벅지" 대신 이렇게 적었습니다.</p><div class="promptbox"><pre>More LINES, not more SIZE: her outer contour, shoulder width, arm thickness and neck stay almost the same as at level 0. She is never heavy, broad, thick or bulky.</pre><button type="button" class="btn copy">복사하기</button></div><p>무엇을 늘릴지와 <b>무엇을 그대로 둘지</b>를 함께 적은 것이 핵심입니다.</p></div>
 <h3>세 번째 문제 — 이번엔 친구들이 똑같다</h3>{art("lineup_back_r", "나란히 선 하루, 시아, 모아, X2의 뒷모습", "16/9", "하루, 시아, 모아, X2")}
 {talk(MFTALK5)}
-<p class="res"><b>실제 결과</b> — 목 아래의 윤곽을 겹치면 하루와 시아, 모아와 시아가 모두 <b>99%</b> 같습니다. 시아 그림을 자세의 본보기로 붙이면서 "자세만 따라 하라"고 적었지만 몸까지 따라왔습니다. 세 사람의 몸을 어떻게 다르게 할지는 아직 정하지 않았습니다.</p>
+<p class="res"><b>실제 결과</b> — 목 아래의 윤곽을 겹치면 하루와 시아, 모아와 시아가 모두 <b>99%</b> 같습니다. 시아 그림을 자세의 본보기로 붙이면서 "자세만 따라 하라"고 적었지만 몸까지 따라왔습니다. 답은 아래 <a href="#four">세 번째 문제를 풀다</a>에 있습니다.</p>
 <h3>네 번째 문제 — 옆에서 보면 또 같은 사람</h3>{art("z_side", "옆구리 확대. 왼쪽 여성과 오른쪽 X2의 윤곽이 거의 같다", "16/9", "특별편에 쓰려고 만든 옆구리 그림")}
 {talk(MFTALK6)}
 <p class="res"><b>실제 결과</b> — 여성의 가슴 앞이 조금 더 나왔을 뿐, 갈비와 허리, 엉덩이로 이어지는 윤곽은 거의 같습니다. 요청문에 "두 사람을 같은 부위, 같은 크기로"라고 적고 <b>옆에서 본 두께</b>는 적지 않았습니다. 뒷모습에서 했던 실수를 옆모습에서 되풀이한 것입니다.</p>
@@ -104,8 +104,20 @@ Test: filled with solid black, the two silhouettes must still be told apart.</pr
 <p class="res"><b>실제 결과</b> — 숫자만 적으면 절반쯤에 그쳤습니다. 윤곽 그림을 붙이면 훨씬 가까워지지만, 그래도 부탁한 값의 <b>72~79%</b>만 나왔습니다. 그래서 7cm쯤을 얻으려면 안내 그림은 9cm로 그립니다. 한 장씩 만들어 잰 것이라 다시 만들면 조금씩 달라질 수 있습니다.</p>
 <div class="box"><h4>윤곽 안내 그림을 쓰는 법</h4><ol><li>원하는 자세의 그림을 한 장 만들고 검은색으로 채웁니다.</li><li>고치고 싶은 곳의 윤곽만 지우개와 붓으로 바꿉니다. 원하는 것보다 <b>조금 크게</b> 고칩니다.</li><li>맨 앞에 붙이고 "안내 그림의 윤곽을 따라 그리고, 시트와 다르면 안내 그림을 따른다"고 적습니다.</li></ol><p class="hint">내려받기: <a href="assets/refs/outline_09.webp" download>9cm 윤곽 안내</a></p>
 <div class="promptbox"><pre>OUTLINE GUIDE (most important): the first attached picture is a flat silhouette guide. TRACE it: same size, same position, same front and back contour for both people. Where the guide and the character sheet disagree about body shape, THE GUIDE WINS. The guide shows shape only: replace its flat colors with a finished drawing.</pre><button type="button" class="btn copy">복사하기</button></div></div>
-{art("side_lineup_09", "옆으로 나란히 선 하루, 시아, 모아, 작화선생", "16/9", "같은 안내 그림으로 만든 여성 식구 네 사람")}
-<p class="res"><b>실제 결과</b> — 네 사람 모두 6.6~7.1cm로 고르게 나왔습니다. 안내 그림이 하나라 몸의 윤곽도 똑같습니다. 바로 위 '세 번째 문제'는 그대로 남았습니다. 저마다의 몸을 주려면 안내 그림도 사람 수만큼 그려야 합니다.</p>
+{art("side_lineup_09", "옆으로 나란히 선 하루, 시아, 모아, 작화선생. 몸의 윤곽이 모두 같다", "16/9", "안내 그림 하나로 만든 네 사람")}
+<p class="res"><b>실제 결과</b> — 네 사람 모두 6.6~7.1cm로 고르게 나왔습니다. 안내 그림이 하나라 몸의 윤곽도 똑같습니다. '세 번째 문제'가 그대로 남았습니다.</p>
+<h3 id="four">세 번째 문제를 풀다 — 안내 그림도 네 장</h3>
+{talk(MFTALK8)}
+{art("body_all_back", "저마다 다른 몸으로 나란히 선 하루, 시아, 모아, 작화선생의 뒷모습", "16/9", "사람마다 다른 안내 그림으로 만든 네 사람")}{art("body_all_side", "저마다 다른 몸으로 나란히 선 네 사람의 옆모습", "16/9", "같은 네 사람의 옆모습")}
+<div class="panel" id="b4p"><div class="ph"><b>실험 1-6</b><small>두 사람을 골라 키를 맞춰 겹쳐 보세요 · 짙은 곳이 함께 겹친 부분</small></div>
+<div class="ctrl"><label>첫 사람 <select id="b4a"><option value="0">하루</option><option value="1" selected>시아</option><option value="2">모아</option><option value="3">작화선생</option></select></label><label>둘째 사람 <select id="b4b"><option value="0">하루</option><option value="1">시아</option><option value="2" selected>모아</option><option value="3">작화선생</option></select></label></div>
+<div class="b4box" role="img" aria-label="두 사람의 뒷모습 윤곽을 겹친 그림"><img id="b4x" alt="" width="340" height="600"><img id="b4y" alt="" width="340" height="600"></div><div class="readout" id="b4r" aria-live="polite"></div></div>
+<div class="tbl"><table><thead><tr><th>뒤에서 잰 폭(키를 100으로)</th><th>하루</th><th>시아</th><th>모아</th><th>작화선생</th></tr></thead><tbody><tr><td>키(설정)</td><td>160cm</td><td>163cm</td><td>163cm</td><td>168cm</td></tr><tr><td>허리</td><td>10.1</td><td><b>9.3</b></td><td><b>11.4</b></td><td>11.1</td></tr><tr><td>골반</td><td>20.6</td><td><b>18.5</b></td><td><b>23.4</b></td><td>22.4</td></tr><tr><td>종아리(한쪽)</td><td>7.9</td><td><b>5.8</b></td><td>8.0</td><td>7.2</td></tr></tbody></table></div>
+<p class="res"><b>실제 결과</b> — 처음 그림의 시아와 모아는 다리 사이까지 따로 재면 94%가 같았습니다. 이제는 <b>65%</b>만 겹칩니다. 키는 둘 다 163cm인데 딴사람입니다. 아쉬운 곳도 있습니다. 하루의 종아리를 가장 굵게 부탁했지만 모아도 비슷하게 나왔고, 모아와 작화선생의 뒷모습은 아직 <b>89%</b>가 같습니다. 두 사람은 뒤보다 옆에서 더 잘 구분됩니다(83%).</p>
+<h3>한 사람씩 — 기준 체형 시트</h3><div class="pair"><div>{art("body_haru", "하루의 옆과 뒤. 허벅지와 종아리가 탄탄하다", "16/9", "하루 · 160cm · 탄탄한 다리")}</div><div>{art("body_sia", "시아의 옆과 뒤. 가늘고 다리가 길다", "16/9", "시아 · 163cm · 길고 가는 몸")}</div></div><div class="pair"><div>{art("body_moa", "모아의 옆과 뒤. 어깨와 골반이 둥글다", "16/9", "모아 · 163cm · 둥근 어깨와 골반")}</div><div>{art("body_teacher", "작화선생의 옆과 뒤. 어깨가 넓고 허리가 잘록하다", "16/9", "작화선생 · 168cm · 키가 크고 성숙한 몸")}</div></div>
+<p>모아의 시트에는 하루에게만 있는 한 가닥 솟은 머리가 잘못 붙었습니다. 몸의 기준으로만 쓰고 머리는 원래 시트를 따릅니다.</p>
+<p class="hint">체형 시트 내려받기: <a href="assets/refs/sheet_body_haru.webp" download>하루</a> · <a href="assets/refs/sheet_body_sia.webp" download>시아</a> · <a href="assets/refs/sheet_body_moa.webp" download>모아</a> · <a href="assets/refs/sheet_body_teacher.webp" download>작화선생</a> / 윤곽 안내 그림: <a href="assets/refs/body_haru.webp" download>하루</a> · <a href="assets/refs/body_sia.webp" download>시아</a> · <a href="assets/refs/body_moa.webp" download>모아</a> · <a href="assets/refs/body_teacher.webp" download>작화선생</a></p>
+<script>(function(){{var N=['하루','시아','모아','작화선생'],K=['haru','sia','moa','teacher'],V={{'0-1':75,'0-2':83,'0-3':80,'1-2':65,'1-3':64,'2-3':89}},a=document.getElementById('b4a'),b=document.getElementById('b4b');function go(){{var x=+a.value,y=+b.value,v=x===y?100:V[Math.min(x,y)+'-'+Math.max(x,y)];document.getElementById('b4x').src='assets/img/bsil_'+K[x]+'.webp';document.getElementById('b4y').src='assets/img/bsil_'+K[y]+'.webp';document.getElementById('b4r').innerHTML='<b>'+N[x]+'</b>'+(x===y?' 한 사람을 두 번 골랐습니다. 다른 사람을 골라 보세요.':' · <b>'+N[y]+'</b> — 목 아래 윤곽이 <b>'+v+'%</b> 겹칩니다.<br>'+(v<78?'색을 지워도 바로 구분됩니다.':v<86?'나란히 놓으면 구분됩니다.':'아직 닮았습니다. 옆모습이나 키로 구분해야 합니다.'));}}a.onchange=b.onchange=go;go();}})();</script>
 <div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭과 <b>옆에서 본 두께</b> → ② 목·어깨·가슴·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
@@ -241,6 +253,7 @@ CSS = """
 .lvs{position:relative;aspect-ratio:16/9}.lvs img{position:absolute;inset:0;width:100%;height:100%}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.four .art{margin:0}@media(max-width:760px){.four{grid-template-columns:1fr 1fr}}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tri .art{margin:0}@media(max-width:600px){.tri{gap:6px}.tri figcaption{font-size:12px;padding:6px}}
+.b4box{position:relative;max-width:300px;margin:10px auto;aspect-ratio:340/600;isolation:isolate}.b4box img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.75}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.pt[aria-pressed="true"]{background:var(--teal,#0f8a7e);color:#fff}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}
