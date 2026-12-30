@@ -1,0 +1,12 @@
+Use the attached images 1 to 2, in this order, as key poses of ONE continuous animation. 8 seconds, wide 16:9.
+0.0-1.0s: the woman with long straight black hair stands in a guard.
+1.0-1.3s (image 1): one straight punch; her fist lands on his open palm.
+1.3-3.0s: the contact holds, then she pulls the fist back to her chin.
+3.0-5.0s (image 2): he answers with one slow straight punch and she guides it past her with her forearm.
+5.0-8.0s: both return to their guards and hold still.
+Her hands are empty in every frame. No new objects, no letters, no effect lines, no sparks, no smoke.
+His arms and legs stay solid dark in every frame; her arms and legs stay white paper in every frame.
+Each strike happens only once. She never shows her back.
+Locked camera, no zoom, no cuts. Clean graphite pencil drawing on white paper from start to end, same line thickness.
+Exactly two adults in a friendly sparring match, each with two arms and two legs. No blood, no injury.
+Sound: bare feet on a wooden floor, cloth rustle. No music, no speech.

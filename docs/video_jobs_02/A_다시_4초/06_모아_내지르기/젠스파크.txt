@@ -1,0 +1,15 @@
+첨부한 start.png를 첫 장면, end.png를 마지막 장면으로 고정해서 동영상 1개를 만들어 줘.
+- 길이 4초(4초가 없으면 5초), 가로 16:9
+- 두 그림을 고치지 말고 그대로 쓸 것
+- 아래 영어 문장을 바꾸지 말고 프롬프트로 넣을 것
+
+Start on the first frame and finish exactly on the last frame. 4 seconds.
+0.0-1.5s: ONE movement only. Her rear foot pushes, her hips turn and her rear fist travels straight forward onto his forearms.
+1.5-4.0s: she holds the last pose. Only the hair and the hem settle.
+The man in the beret crosses his forearms in front of his face before her fist arrives, then stays still.
+Her hands are empty in every frame. No new objects, no letters, no effect lines, no sparks, no smoke.
+His arms and legs stay solid dark in every frame; her arms and legs stay white paper in every frame.
+She strikes only once and never turns around.
+Locked camera, no zoom, no cuts. Clean graphite pencil drawing on white paper from start to end, same line thickness.
+Exactly two adults in a friendly sparring match, each with two arms and two legs. No blood, no injury.
+Sound: bare feet on a wooden floor, cloth rustle. No music, no speech.

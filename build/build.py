@@ -14,6 +14,7 @@ GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설�
 <tr><td>Muscles …</td><td>어느 근육의 선을 진하게 그릴지</td></tr>
 <tr><td>Exactly two people …</td><td>사람 수와 팔다리 수. 두 사람이 붙는 그림에서 꼭 적습니다</td></tr>
 <tr><td><b>Change only: …</b></td><td><b>B에서 바꾸는 한 가지</b></td></tr></tbody></table></div></details>"""
+from video19 import clip, build_video
 def muscle(t):
     return f'<div class="muscle"><b>일하는 근육</b><p>{t}</p></div>'
 def step(P, i, s):
@@ -22,7 +23,7 @@ def step(P, i, s):
     J = JOBS[s["key"] + "_a"]; q, a = s["ai"]
     return f"""<section class="room" id="{s['id']}"><div class="wrap"><div class="roomno">{P['no']}장 · {i}단계</div><h2>{E(s['title'])}</h2><p class="muted">{E(s['sub'])}</p>
 <p><span class="chip">방법: {E(s['how'])}</span><span class="chip">일상: {E(s['day'])}</span></p>
-{art(s['key'] + '_a', s.get('alt', J['alt']), "16/9", s.get('alt', J['alt']))}
+{art(s['key'] + '_a', s.get('alt', J['alt']), "16/9", s.get('alt', J['alt']))}{clip(P['no'], s['id'])}
 <div class="{'pair' if s.get('math') else ''}"><div class="box"><h4>왜 이렇게 하나</h4><ul class="whyl">{why}</ul><div class="easy"><b>쉽게 말하면</b> — {E(s['easy'])}</div></div>{mathbox(s['math']) if s.get('math') else ''}</div>
 <div class="pair"><div class="box"><h4>일상으로 치면</h4><p>{E(s['daily'])}</p></div><div class="box"><h4>그림 현장에서는</h4><p>{E(s['field'])}</p></div></div>
 {talk(s['talk'])}{panel(P['no'], i, s['panel'])}
@@ -142,11 +143,11 @@ def build_index():
         im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">'
         inn = f'{im}<span class="n">{n}장 · {E(w)}</span><h3>{E(t)}</h3><p>{E(q)}</p>'
         cards += f'<a class="card c19" href="{FILES[n]}">{inn}</a>' if n in FILES else f'<div class="card c19 soon">{inn}<small>준비 중</small></div>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~9장, 특별편, 촬영편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~9장, 특별편, 촬영편, 동영상편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>
-<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a><a class="card c19" href="camera.html"><img src="assets/img/b9_1_a.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">촬영편 · 한 사람씩</span><h3>한 동작, 일곱 대의 카메라</h3><p>주먹과 표정을 확대하고 네 장면을 이어 봅니다(그림 준비 중)</p></a></div></div></section>
+<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a><a class="card c19" href="camera.html"><img src="assets/img/b9_1_a.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">촬영편 · 한 사람씩</span><h3>한 동작, 일곱 대의 카메라</h3><p>주먹과 표정을 확대하고 네 장면을 이어 봅니다(그림 준비 중)</p></a><a class="card c19" href="video.html"><img src="assets/img/vs_bow.webp" alt="" width="1280" height="720" loading="lazy"><span class="n">동영상편 · 영상 열 개</span><h3>움직이면 드러나는 실수</h3><p>활이 왜 나타났을까요? 이상한 순간을 찾고 요청문을 고칩니다</p></a></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1장부터 12장까지 이어지는 순서</h2>{flow()}</div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div><p class="muted">등장인물은 모두 성인입니다. 친선 경기라 다치는 장면은 없습니다.</p></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2><p>격투 동작의 원리는 하야마 준이치(羽山淳一)의 『アニメーターズ・スケッチ 動きのある人物スケッチ集 ―筋肉キャラクター編―』(玄光社, 2018)를 참고했습니다. 우리말로는 "애니메이터의 스케치, 움직임이 있는 인물 스케치집, 근육 캐릭터 편"이라는 뜻입니다. 책의 그림과 문장은 옮기지 않고, 연구실 식구와 직접 움직이는 실험으로 새로 만들었습니다.</p><p>배우는 그림은 연필선으로, 표지는 픽셀아트로 만들었습니다.</p></div></section>"""
@@ -221,7 +222,7 @@ def build_muscle():
     write("muscle.html", s + kg_block("muscle", [FILES[1]]) + footer().replace("</body>", js + "</body>"))
 CSS = """
 /* 19편 추가 */
-.muscle{margin:18px 0;padding:14px 18px;border-radius:12px;background:#fff5ea;border:1px solid #f3cfa6}.muscle>b{color:#a84f08}.muscle p{margin:4px 0 0}
+.art video{width:100%;height:auto;display:block}.muscle{margin:18px 0;padding:14px 18px;border-radius:12px;background:#fff5ea;border:1px solid #f3cfa6}.muscle>b{color:#a84f08}.muscle p{margin:4px 0 0}
 .res{background:#fff7ec;border-left:4px solid var(--orange);padding:10px 14px;border-radius:6px}
 .fl19{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px}.fl19 .soon{display:block;border:1px dashed #cfd7e0;border-radius:10px;padding:8px 10px;color:#5b6874;font-size:14px}.fl19 .soon b,.fl19 .soon small{display:block}
 .c19 img,.c19 .redraw{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;display:block;object-fit:cover;margin-bottom:8px}.c19 .redraw{background:#f3f6fa;color:#5b6874;display:grid;place-items:center;font-size:14px}.c19.soon{border-style:dashed}.c19.soon small{color:#5b6874}
@@ -242,6 +243,7 @@ if __name__ == "__main__":
     build_muscle()
     from camera19 import build_camera
     build_camera(write, kg_block, footer, AUTHOR_URL)
+    build_video(write, kg_block, footer, AUTHOR_URL)
     from PIL import Image
     for k, c in (("og_index", "cover_index"), ("og_01", "cover_01"), ("og_02", "cover_02"), ("og_03", "cover_03"), ("og_04", "cover_04")):
         im = Image.open(os.path.join(ROOT, "assets", "img", c + ".webp")).convert("RGB"); w, h = im.size; nh = int(w * 630 / 1200)

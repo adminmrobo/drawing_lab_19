@@ -1,0 +1,12 @@
+Use the attached images 1 to 3, in this order, as key poses of ONE continuous animation. 8 seconds, wide 16:9.
+0.0-1.0s (image 1): the woman with the white ribbon stands lightly, both fists up.
+1.0-3.0s (image 2): she steps wide, lowers her hips and moves one closed empty fist back beside her ear. Slow.
+3.0-3.3s (image 3): her hips turn and the fist travels straight forward onto his crossed forearms. Very fast.
+3.3-5.0s: the contact holds; her wavy hair keeps moving forward, then settles.
+5.0-8.0s: she steps back into the pose of image 1 and holds still.
+Her hands are empty in every frame. No new objects, no letters, no effect lines, no sparks, no smoke.
+His arms and legs stay solid dark in every frame; her arms and legs stay white paper in every frame.
+Each strike happens only once. She never shows her back.
+Locked camera, no zoom, no cuts. Clean graphite pencil drawing on white paper from start to end, same line thickness.
+Exactly two adults in a friendly sparring match, each with two arms and two legs. No blood, no injury.
+Sound: bare feet on a wooden floor, cloth rustle. No music, no speech.
