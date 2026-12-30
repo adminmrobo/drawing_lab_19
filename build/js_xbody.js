@@ -32,7 +32,7 @@ function fighter(s,o){var XC=o.light?XL:XD,man=o.who==='x2'&&!o.light,ak=man?1.2
   function half(k){var S=k<0?p.sL:p.sR,h=k<0?p.hL:p.hR,fr=o.side&&k===o.side,q;
     var top=man?[at(S,sx,-k*.1,-.17),at(S,sx,k*.12,-.02),at(S,sx,k*.02,.26)]:[at(S,sx,-k*.1,-.13),at(S,sx,k*.05,-.02),at(S,sx,-k*.03,.24)];
     if(o.side)q=man?(fr?[at(rib,sx,k*.62,-.16),at(rib,sx,k*.55,.3),at(w0,ux,k*.44,0),at(h,hx,k*.12,-.1),at(h,hx,k*.15,.2)]:[at(rib,sx,k*.58,0),at(w0,ux,k*.42,0),at(h,hx,k*.17,-.1),at(h,hx,k*.22,.2)])
-      :(fr?[at(rib,sx,k*.52,-.3),at(rib,sx,k*.82,-.06),at(rib,sx,k*.92,.12),at(rib,sx,k*.8,.3),at(rib,sx,k*.46,.46),at(w0,ux,k*.31,.05),at(h,hx,k*.13,-.12),at(h,hx,k*.17,.2)]:[at(rib,sx,k*.46,0),at(w0,ux,k*.29,0),at(h,hx,k*.24,-.1),at(h,hx,k*.33,.2)]);
+      :(fr?[at(rib,sx,k*.52,-.3),at(rib,sx,k*.68,-.06),at(rib,sx,k*.77,.14),at(rib,sx,k*.68,.3),at(rib,sx,k*.47,.44),at(w0,ux,k*.31,.05),at(h,hx,k*.13,-.12),at(h,hx,k*.17,.2)]:[at(rib,sx,k*.46,0),at(w0,ux,k*.29,0),at(h,hx,k*.24,-.1),at(h,hx,k*.33,.2)]);
     else q=man?[at(rib,sx,k*.6,0),at(w0,ux,k*.45,0),at(h,hx,k*.14,-.12),at(h,hx,k*.17,.2)]:[at(rib,sx,k*.48,0),at(w0,ux,k*.33,0),at(h,hx,k*.19,-.12),at(h,hx,k*.25,.2)];
     return top.concat(q,[at(p.pel,hx,k*.2,.42)]);}
   var tor=[at(n0,sx,-.115,0)].concat(half(-1),[at(p.pel,hx,0,.36)],half(1).reverse(),[at(n0,sx,.115,0)]);

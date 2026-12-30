@@ -144,11 +144,11 @@ P.mf2=function(h){panelOf(h,440,300,function(s,v){var K=3.3,e=1,pr=v.p,Y0=62,
   function mix(a,b){return [0,1].map(function(i){var m=(a[i]+b[i])/2;return m+(a[i]-m)*e;});}
   var F={ch:mix(W.ch,M.ch),wa:mix(W.wa,M.wa),hi:mix(W.hi,M.hi),yc:25,yw:43,yh:60},N={ch:mix(M.ch,W.ch),wa:mix(M.wa,W.wa),hi:mix(M.hi,W.hi),yc:19,yw:45,yh:62};if(v.b==='same')F=N;
   [[116,F,XL,1],[322,N,XD,0]].forEach(function(t){var cx=t[0],q=t[1],c=v.c?{body:'#2a2f3a',dark:'#2a2f3a',head:'#2a2f3a'}:t[2],fem=t[3]&&v.b!=='same',X=function(a,y){return [cx+a*K,Y0+y*K];};
-    var pts=[X(4.6,-7),X(5.2,1),fem?X(8.2,10):X(10.6,8),fem?X(9.2+pr*.42,q.yc-9):X(q.ch[0]*.97,q.yc-5),].concat(fem?[X(10.1+pr*.86,q.yc-4),X(q.ch[0],q.yc+.5),X(10.1+pr*.84,q.yc+5)]:[X(q.ch[0],q.yc)]).concat([fem?X(10.1,q.yc+9.5):X(q.ch[0]*.95,q.yc+9),X(q.wa[0],q.yw),X(q.hi[0],q.yh),X(9,74),X(-9,74),X(-q.hi[1],q.yh),X(-q.wa[1],q.yw),X(-q.ch[1],q.yc-2),X(-9,6),X(-5.6,0),X(-5,-7)]);
+    var pts=[X(4.6,-7),X(5.2,1),fem?X(8.2,10):X(10.6,8),fem?X(9.0+pr*.45,q.yc-9):X(q.ch[0]*.97,q.yc-5),].concat(fem?[X(10.1+pr*.86,q.yc-4),X(q.ch[0],q.yc+.5),X(10.1+pr*.84,q.yc+5)]:[X(q.ch[0],q.yc)]).concat([fem?X(10.1,q.yc+9.5):X(q.ch[0]*.95,q.yc+9),X(q.wa[0],q.yw),X(q.hi[0],q.yh),X(9,74),X(-9,74),X(-q.hi[1],q.yh),X(-q.wa[1],q.yw),X(-q.ch[1],q.yc-2),X(-9,6),X(-5.6,0),X(-5,-7)]);
     el('ellipse',{cx:cx+3,cy:26,rx:22,ry:25,fill:c.head,stroke:c.dark,'stroke-width':2},s);el('path',{d:catm(pts),fill:c.body,stroke:c.dark,'stroke-width':2.4},s);
     if(!v.c)[[q.yh-7,.99]].forEach(function(z){ln(s,cx-(q.wa[1]+1)*K,Y0+z[0]*K,cx+(q.wa[0]-.6)*K,Y0+z[0]*K,{stroke:c.seam,w:2});});
     if(v.w)[['ch',q.yc],['wa',q.yw],['hi',q.yh]].forEach(function(z){var a=X(-q[z[0]][1],z[1]),b=X(q[z[0]][0],z[1]);ln(s,a[0],a[1],b[0],b[1],{stroke:C.orange,w:3});lab(s,b[0]+8,b[1]+5,f2(q[z[0]][0]+q[z[0]][1],1),{size:14,anchor:'start'});});
     res.push([q.ch[0]+q.ch[1],q.wa[0]+q.wa[1],q.hi[0]+q.hi[1]]);});
   lab(s,36,290,'여성',{size:14});lab(s,244,290,'남성',{size:14});
-  var same=v.b==='same',ok=!same&&pr>=9&&pr<=12;
-  return (same?'두 사람의 옆모습이 같은 상태입니다.':'여성의 가슴은 바로 아래 갈비보다 <b>'+f2(pr,1)+'cm</b> 앞 (머리 높이의 '+f2(pr/22.5*100,0)+'%)')+'<br>'+verdict(ok,same?'색만 다르고 옆모습이 똑같습니다. 옆구리 그림에서 생긴 문제입니다.':ok?'색을 지워도 여성과 남성이 바로 구분됩니다.':pr<9?'아직 밋밋해 남성의 옆모습과 헷갈립니다. 조금 더 앞으로 내 보세요.':'실제로 있는 크기지만, 이 편의 식구들은 9~12cm로 정했습니다.');});};
+  var same=v.b==='same',ok=!same&&pr>=5.5&&pr<=8.5;
+  return (same?'두 사람의 옆모습이 같은 상태입니다.':'여성의 가슴은 바로 아래 갈비보다 <b>'+f2(pr,1)+'cm</b> 앞 (머리 높이의 '+f2(pr/22.5*100,0)+'%)')+'<br>'+verdict(ok,same?'색만 다르고 옆모습이 똑같습니다. 옆구리 그림에서 생긴 문제입니다.':ok?'색을 지워도 여성과 남성이 바로 구분됩니다.':pr<5.5?'아직 밋밋해 남성의 옆모습과 헷갈립니다. 조금 더 앞으로 내 보세요.':'실제로 있는 크기지만, 이 편의 식구들에게는 너무 큽니다. 6~8cm로 정했습니다.');});};
