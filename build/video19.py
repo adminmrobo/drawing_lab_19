@@ -54,6 +54,16 @@ PB = [("neck", "01_모아_목과어깨"), ("arm", "02_시아_팔"), ("triceps", 
 PC = [("4_세_사람_10초", "세 사람 · 10초", ["b1_1_a", "b1_2_a", "b1_3_a", "b2_1_a", "b3_2_a", "b3_3_a"]), ("1_하루_연속동작", "하루 · 8초", ["b1_1_b", "b1_1_a", "b1_2_a", "b1_3_a"]), ("2_모아_연속동작", "모아 · 8초", ["b3_2_b", "b3_2_a", "b3_3_a"]), ("3_시아_연속동작", "시아 · 8초", ["b2_1_a", "b2_3_a"])]
 def pics(ks, lab):
     return '<div class="four">' + "".join(f'<figure class="art"><a href="assets/img/{k}.webp" download><img src="assets/img/{k}.webp" alt="{E(l)}" width="1672" height="941" loading="lazy"></a><figcaption>{E(l)}</figcaption></figure>' for k, l in zip(ks, lab)) + '</div>'
+def warp():
+    im = lambda k, a: f'<figure class="art"><img src="assets/img/{k}.webp" alt="{E(a)}" width="1280" height="720" loading="lazy"><figcaption>{E(a)}</figcaption></figure>'
+    return f"""<section class="room" id="warp"><div class="wrap"><h2>손을 흔들었더니 빌딩이 휘었다</h2><p>GPT에 하루가 8초 동안 인사하는 영상을 부탁해 받은 파일입니다. 연필선이 아니라 채색 그림이고, 하루의 손 둘레를 보면 됩니다.</p>{vid("warp_wave", "GPT에서 받은 8초 인사 영상 — 손 뒤의 빌딩과 창가 선반이 물결친다", True)}
+{talk(T("주판|완성! 하루가 손을 흔듭니다!\n초파리|손은 그대로입니다. 흔들리는 것은 뒤에 있는 빌딩입니다.\n하루|저는 인사만 했는데 도시가 휘고 있어요.\n작화:e10|손가락 마디가 하나도 안 움직였잖아! 이건 동작이 아니라 고무판이야!"))}
+<div class="pair"><div>{im("warp_0s", "0초 — 빨간 점선에 맞춰 곧게 선 빌딩")}</div><div>{im("warp_2s", "2.5초 — 같은 빌딩의 옆선이 점선에서 벗어나 휜다")}</div></div>
+<p class="res"><b>실제 결과</b> — 8초 내내 하루의 자세와 표정, 손 모양이 거의 같습니다. 대신 손 뒤의 빌딩이 S자로 휘고 선반이 물결칩니다. 그림 한 장에서 손 둘레를 당겼다 놓은 것으로 보입니다. 새로 그린 동작이 없습니다.</p>
+<div class="box"><h4>가짜 움직임을 알아보는 세 가지</h4><ol><li><b>관절</b> — 손가락과 팔꿈치의 각도가 바뀌는지 봅니다.</li><li><b>뒤의 곧은 선</b> — 창틀이나 빌딩이 함께 휘지 않는지 봅니다.</li><li><b>가려진 곳</b> — 손이 지나간 자리에 뒤 배경이 새로 그려지는지 봅니다.</li></ol></div>
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>이 방법은 언제나 쓸모가 없을까요?</p><details><summary>답 보기</summary><p>머리카락이 살짝 흔들리거나 숨을 쉬는 정도라면 그림 한 장을 조금 당기는 것으로도 넉넉합니다. 배경이 비어 있으면 휜 것도 눈에 띄지 않습니다. 주먹이 나가거나 몸이 밀려나는 장면은 자세를 새로 그려야 합니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — GPT가 어떤 방법으로 만들었는지는 볼 수 없어 영상만 보고 짐작했습니다. 한 번 부탁해 받은 결과이므로, 다시 부탁하면 다르게 나올 수 있습니다.</div>
+{quiz("AI가 만든 영상에서 하루가 손을 흔듭니다. 동작을 새로 그렸는지 알아보려면 어디를 먼저 볼까요?", ["얼굴의 웃음", "손 뒤에 있는 창틀", "영상의 길이"], 1, "그림을 당겨서 만든 움직임은 뒤에 있는 곧은 선까지 끌고 갑니다. 창틀이 휘면 의심해 볼 만합니다.", "휘어진 빌딩을 떠올려 보세요.")}</div></section>"""
 def prompts():
     c = "".join(f'<div class="failcard"><h3>{E(t)}</h3>{pics(ks, [f"{i}번 그림" for i in range(1, len(ks) + 1)])}{pbx("요청문", rd("video_jobs_02", "C_연속동작", d, "요청문.txt"))}</div>' for d, t, ks in PC)
     a = "".join(f'<div class="failcard"><h3>{E(t)}</h3><p>고친 점: {E(w)}</p>{pics([x, y], ["처음 그림", "끝 그림"])}{pbx("고친 요청문 · 4초", rd("video_jobs_02", "A_다시_4초", d, "플로우.txt"))}{pbx("처음 요청문 — 위의 실수가 나온 것", rd("video_jobs", "A_지금_바로", d, "플로우.txt"))}</div>' for d, t, x, y, w in PA)
@@ -67,8 +77,8 @@ def build_video(write, kg, footer, AUTHOR):
     cs = "".join(f'<div class="failcard"><h3>{i}. {E(t)}</h3>{art(k, t, "16/9", "영상에서 멈춘 장면")}<p>{E(w)}</p><div class="tbl"><table><tbody><tr><th>처음 문장</th><td><code>{E(a)}</code></td></tr><tr><th>고친 문장</th><td><code>{E(b)}</code></td></tr></tbody></table></div></div>' for i, (k, t, w, a, b) in enumerate(CAUSE, 1))
     seg = [(0, "하루 겨눔"), (3.0, "옆차기"), (4.45, "시아 주먹"), (6.15, "모아 힘 모으기"), (7.6, "내지르기"), (8.6, "모두 모임")]
     s = head(f"{SERIES} 동영상편 — 움직이면 드러나는 실수", "멈춘 그림에서는 안 보이던 실수를 영상 열 개에서 찾고, 요청문을 고쳐 다시 만듭니다.", "og_index.jpg", "video.html")
-    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 틀"), ("#after", "다시 만들기"), ("#fourv", "네 장면"), ("#seqv", "연속 동작"), ("#prompts", "요청문 모음"), ("index.html", "목차")])
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">동영상편 · 영상 서른두 개</span><h1>움직이면 드러나는 실수</h1><p class="lead">처음 그림과 끝 그림은 완벽한데, 그 사이에 활이 나타나고 글자가 떠오릅니다. 어디서 왜 그랬는지 찾아봅니다.</p>
+    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 틀"), ("#after", "다시 만들기"), ("#fourv", "네 장면"), ("#seqv", "연속 동작"), ("#warp", "휘어진 빌딩"), ("#prompts", "요청문 모음"), ("index.html", "목차")])
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">동영상편 · 영상 서른세 개</span><h1>움직이면 드러나는 실수</h1><p class="lead">처음 그림과 끝 그림은 완벽한데, 그 사이에 활이 나타나고 글자가 떠오릅니다. 어디서 왜 그랬는지 찾아봅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 그림 사이를 AI가 이은 영상에서 이상한 순간을 찾고, 그 까닭을 요청문에서 찾습니다.", "시작과 끝이 맞아도 가운데는 AI가 지어냅니다. 재생만 해서는 놓치기 쉽습니다.", "짧은 영상 만들기, 게임 동작의 초안, AI 영상을 쓰기 전 검사에 씁니다.", ABBR)}
 {talk(T("작화|드디어 움직인다! 재생해 봐!\\n모아:e15|제가 힘을 모으고… 어? 저 왜 활을 들고 있어요?\\n주판|신무기입니다! 공격력이 올랐습니다!\\nX2|제 가슴에 제 이름이 적혔습니다.\\n초파리|주문에 없던 물건입니다. 주문서를 봅시다."))}</div></section>
@@ -98,7 +108,7 @@ His arms and legs stay solid dark in every frame; hers stay white paper in every
 She never turns her back to the camera and never kneels.
 Locked camera, no cuts. Pencil drawing on white paper from start to end.</pre><button type="button" class="btn copy">복사하기</button></div>
 <ol class="solve"><li>동작은 하나, 시간은 짧게, 남은 시간은 '멈춤'이라고 적습니다.</li><li>비유와 이름을 지우고 손, 팔꿈치, 발의 자리로 바꿉니다.</li><li>한 번 나온 실수는 '하지 않는다'로 한 줄 더합니다.</li></ol>
-{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>{after()}{seq()}{prompts()}"""
+{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>{after()}{seq()}{warp()}{prompts()}"""
     js = """<script>(function(){var q=function(i){return document.getElementById(i);},p=q('vf'),D=JSON.parse(p.dataset.v),v=q('vv'),got=[],marks=[];
 document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var c=q('cbv');var go=function(){c.currentTime=+b.dataset.t;c.play();};if(c.readyState>0)go();else{c.addEventListener('loadedmetadata',go,{once:true});c.preload='auto';c.load();}};});
 function cur(){return D[+q('vs').value];}
