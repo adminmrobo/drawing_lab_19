@@ -18,17 +18,34 @@ def vid(name, cap, loop=False, extra=""):
     return f'<figure class="art"><video src="assets/video/{name}.mp4" poster="assets/video/{name}.jpg" controls muted playsinline preload="none"{" loop" if loop else ""}{extra} width="960" height="540"></video><figcaption>{E(cap)}</figcaption></figure>'
 CLIP = {(1, "s1"): ("combo_guard", "움직이는 예 — 곧게 섰다가 겨눔을 잡고 앞손을 뻗는 하루. 끝에서 뒷손이 얼굴보다 높이 올라간 것은 어색합니다."), (1, "s3"): ("combo_kick", "움직이는 예 — 무릎을 접어 올렸다가 펴서 차고, 다시 접어 거두는 하루"), (2, "s1"): ("combo_punch", "움직이는 예 — 뒷발과 허리가 함께 나가는 시아의 주먹"), (3, "s2"): ("combo_moa", "움직이는 예 — 힘을 모았다가 내지르는 모아. 모으는 시간이 치는 시간보다 훨씬 깁니다.")}
 def clip(no, sid):
-    c = CLIP.get((no, sid)); return vid(c[0], c[1], True) + '<p class="hint">10초짜리 연속 동작 영상에서 잘라 낸 부분입니다. <a href="video.html">동영상편 보기</a></p>' if c else ""
+    c = CLIP.get((no, sid)); return vid(c[0], c[1], True) + '<p class="hint">10초짜리 연속 동작 영상에서 잘라 낸 부분입니다. <a href="video.html#prompts">영상 요청문 보기</a></p>' if c else ""
 CAUSE = [("vs_turn", "시간이 남으면 없는 동작을 만든다", "동작 하나에 8초를 주었습니다. 자세를 잡는 데는 1~2초면 되니, 남은 시간을 한 바퀴 돌기와 무릎 꿇기로 채웠습니다.", "8 seconds, one movement", "4 seconds. Seconds 0-1.5: the movement. Seconds 1.5-4: hold the last pose, almost still."),
  ("vs_bow", "비유를 글자 그대로 그린다", "'당겨진 활처럼 주먹을 당긴다'고 적었더니 정말 활을 쥐여 주었습니다. 사람에게는 비유지만 AI에게는 준비물입니다.", "pulls one fist far back behind her shoulder like a drawn bow", "pulls one closed empty fist back until it is beside her ear, elbow behind her shoulder"),
  ("vs_text", "이름을 화면에 쓴다", "요청문에 'X2 on the right'라고 적었더니 X2라는 글자를 그렸습니다. 글자를 넣지 말라는 말도 있었지만 이름이 더 강했습니다.", "X2 on the right only breathes", "The man in the beret on the right stays in his pose"),
  ("vs_arm", "겹치면 몸의 색이 바뀐다", "밝은 사람과 짙은 사람이 가까워지면 팔이나 다리의 색이 섞입니다. 짧은 순간이라 한 장씩 넘겨 봐야 보입니다.", "Each person keeps the same body", "His arms stay solid dark in every frame. Her arms and legs stay white paper in every frame.")]
+def pbx(t, x): return f'<div class="promptbox"><b>{E(t)}</b><details><summary>요청문 펼치기</summary><pre>{E(x.strip())}</pre></details><button type="button" class="btn copy">복사하기</button></div>'
+def rd(*p):
+    import os
+    return open(os.path.join(ROOT, "docs", *p), encoding="utf-8").read()
+PA = [("01_하루_겨눔_잡기", "하루 · 겨눔 잡기", "b1_1_b", "b1_1_a", "한 바퀴 돌지 않게, 무릎 꿇지 않게"), ("02_하루_뒷손_올리기", "하루 · 뒷손 올리기", "b1_2_b", "b1_2_a", "앞손은 제자리에"), ("03_하루_옆차기", "하루 · 옆차기", "b1_3_b", "b1_3_a", "한 번만 차고 멈추기"), ("04_시아_주먹에_몸_싣기", "시아 · 주먹에 몸 싣기", "b2_1_b", "b2_1_a", "주먹을 떼지 않기"), ("05_모아_힘_모으기", "모아 · 힘 모으기", "b3_2_b", "b3_2_a", "활이라는 말 빼기"), ("06_모아_내지르기", "모아 · 내지르기", "b3_2_a", "b3_3_a", "한 번만 치고 효과 없이")]
+PB = [("neck", "01_모아_목과어깨"), ("arm", "02_시아_팔"), ("triceps", "03_X1_위팔뒤"), ("forearm", "04_작화선생_아래팔"), ("back", "05_시아_등"), ("side", "06_모아_옆구리"), ("belly", "07_작화선생_배"), ("thigh", "08_하루_허벅지"), ("all", "09_다섯명_전신")]
+PC = [("4_세_사람_10초", "세 사람 · 10초", ["b1_1_a", "b1_2_a", "b1_3_a", "b2_1_a", "b3_2_a", "b3_3_a"]), ("1_하루_연속동작", "하루 · 8초", ["b1_1_b", "b1_1_a", "b1_2_a", "b1_3_a"]), ("2_모아_연속동작", "모아 · 8초", ["b3_2_b", "b3_2_a", "b3_3_a"]), ("3_시아_연속동작", "시아 · 8초", ["b2_1_a", "b2_3_a"])]
+def pics(ks, lab):
+    return '<div class="four">' + "".join(f'<figure class="art"><a href="assets/img/{k}.webp" download><img src="assets/img/{k}.webp" alt="{E(l)}" width="1672" height="941" loading="lazy"></a><figcaption>{E(l)}</figcaption></figure>' for k, l in zip(ks, lab)) + '</div>'
+def prompts():
+    c = "".join(f'<div class="failcard"><h3>{E(t)}</h3>{pics(ks, [f"{i}번 그림" for i in range(1, len(ks) + 1)])}{pbx("요청문", rd("video_jobs_02", "C_연속동작", d, "요청문.txt"))}</div>' for d, t, ks in PC)
+    a = "".join(f'<div class="failcard"><h3>{E(t)}</h3><p>고친 점: {E(w)}</p>{pics([x, y], ["처음 그림", "끝 그림"])}{pbx("고친 요청문 · 4초", rd("video_jobs_02", "A_다시_4초", d, "플로우.txt"))}{pbx("처음 요청문 — 위의 실수가 나온 것", rd("video_jobs", "A_지금_바로", d, "플로우.txt"))}</div>' for d, t, x, y, w in PA)
+    b = "".join(f'<div class="failcard"><h3>{E(d[3:].replace("_", " · "))}</h3>{pics([f"fs_{k}_soft", f"fs_{k}_hard"], ["처음 그림", "끝 그림"])}{pbx("요청문 · 4초", rd("video_jobs_02", "B_부드럽게_단단하게", d, "요청문.txt"))}</div>' for k, d in PB)
+    return f"""<section class="room" id="prompts"><div class="wrap"><h2>영상 요청문 모음 — 복사해서 바로 쓰기</h2><div class="box"><ol><li>그림을 눌러 내려받습니다.</li><li>영상 도구에서 처음 그림과 끝 그림 자리에 올립니다. 연속 동작은 번호 차례대로 올립니다.</li><li>요청문을 붙여 넣고 길이를 고릅니다.</li></ol><p class="hint">여기 있는 고친 요청문은 아직 결과를 확인하지 못했습니다. 만든 결과가 나오면 처음 것과 나란히 싣습니다.</p></div>
+<h3>연속 동작</h3><p>'세 사람 · 10초'는 위의 제일 잘된 영상과 같은 흐름을 만들려고 새로 쓴 것입니다. 그 영상을 실제로 만든 요청문은 아닙니다.</p>{c}
+<h3>처음 그림에서 끝 그림까지</h3>{a}
+<details class="code"><summary>부드럽게에서 단단하게 — 힘이 들어가는 영상 9개 펼치기</summary>{b}</details></div></section>"""
 def build_video(write, kg, footer, AUTHOR):
     data = E(json.dumps([dict(k=k, n=n, a=a, f=f) for k, n, a, f in V], ensure_ascii=False))
     cs = "".join(f'<div class="failcard"><h3>{i}. {E(t)}</h3>{art(k, t, "16/9", "영상에서 멈춘 장면")}<p>{E(w)}</p><div class="tbl"><table><tbody><tr><th>처음 문장</th><td><code>{E(a)}</code></td></tr><tr><th>고친 문장</th><td><code>{E(b)}</code></td></tr></tbody></table></div></div>' for i, (k, t, w, a, b) in enumerate(CAUSE, 1))
     seg = [(0, "하루 겨눔"), (3.0, "옆차기"), (4.45, "시아 주먹"), (6.15, "모아 힘 모으기"), (7.6, "내지르기"), (8.6, "모두 모임")]
     s = head(f"{SERIES} 동영상편 — 움직이면 드러나는 실수", "멈춘 그림에서는 안 보이던 실수를 영상 열 개에서 찾고, 요청문을 고칩니다.", "og_index.jpg", "video.html")
-    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 요청문"), ("index.html", "목차")])
+    s += nav([("#best", "잘된 영상"), ("#find", "이상한 곳 찾기"), ("#why", "네 가지 까닭"), ("#time", "길이"), ("#fix", "고친 틀"), ("#prompts", "요청문 모음"), ("index.html", "목차")])
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">동영상편 · 영상 열 개</span><h1>움직이면 드러나는 실수</h1><p class="lead">처음 그림과 끝 그림은 완벽한데, 그 사이에 활이 나타나고 글자가 떠오릅니다. 어디서 왜 그랬는지 찾아봅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 그림 사이를 AI가 이은 영상에서 이상한 순간을 찾고, 그 까닭을 요청문에서 찾습니다.", "시작과 끝이 맞아도 가운데는 AI가 지어냅니다. 재생만 해서는 놓치기 쉽습니다.", "짧은 영상 만들기, 게임 동작의 초안, AI 영상을 쓰기 전 검사에 씁니다.", ABBR)}
@@ -59,7 +76,7 @@ His arms and legs stay solid dark in every frame; hers stay white paper in every
 She never turns her back to the camera and never kneels.
 Locked camera, no cuts. Pencil drawing on white paper from start to end.</pre><button type="button" class="btn copy">복사하기</button></div>
 <ol class="solve"><li>동작은 하나, 시간은 짧게, 남은 시간은 '멈춤'이라고 적습니다.</li><li>비유와 이름을 지우고 손, 팔꿈치, 발의 자리로 바꿉니다.</li><li>한 번 나온 실수는 '하지 않는다'로 한 줄 더합니다.</li></ol>
-{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>"""
+{quiz("'번개처럼 빠르게 찬다'라고 적으려고 합니다. 어떤 일이 생기기 쉬울까요?", ["발차기가 정확해진다", "화면에 번개가 그려진다", "영상이 짧아진다"], 1, "활과 같은 일입니다. 'the leg extends in 0.3 seconds'처럼 시간으로 적는 편이 안전합니다.", "모아의 손에 활이 생긴 까닭을 떠올려 보세요.")}</div></section>{prompts()}"""
     js = """<script>(function(){var q=function(i){return document.getElementById(i);},p=q('vf'),D=JSON.parse(p.dataset.v),v=q('vv'),got=[],marks=[];
 document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var c=q('cbv');var go=function(){c.currentTime=+b.dataset.t;c.play();};if(c.readyState>0)go();else{c.addEventListener('loadedmetadata',go,{once:true});c.preload='auto';c.load();}};});
 function cur(){return D[+q('vs').value];}
