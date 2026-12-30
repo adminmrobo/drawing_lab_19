@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
 REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
 GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th></tr></thead><tbody>
@@ -61,12 +61,24 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <p>골반 폭은 1cm도 차이 나지 않습니다. 어깨가 6cm 벌어져 뒷모습이 달라집니다.</p>
 <p>근육도 같은 비율로 늘지 않습니다. 단련한 운동선수를 잰 연구에서 여성의 근육 두께는 남성에 견주어 <b>윗몸 68~78%, 아랫몸 85~92%</b>였습니다. 그래서 '근육 100'은 남녀가 함께 쓰는 자가 아니라, <b>그 사람의 몸이 단련으로 닿는 끝</b>으로 정합니다.</p></div>
 <h3>두 번째 문제 — 시아가 헤비급 프로레슬러가 됐다</h3>{art("pair_back", "나란히 선 시아와 X2의 뒷모습. 시아의 어깨와 골반이 크게 넓어졌다", "16/9", "여성 평균 체형을 기준으로 다시 만든 그림")}
+{art("talk_fix_1", "크고 넓게 그려진 레슬러 그림 앞에서 놀란 작화선생과 말없이 바라보는 시아", "16/9")}
 {talk(MFTALK3)}
 <div class="pair"><div>{art("pair_silhouette", "두 뒷모습을 검은색으로 채운 윤곽. 두 사람이 구분된다", "16/9", "색을 지운 윤곽 — 첫 번째 문제는 풀렸다")}</div><div>{art("shape_f_front", "어깨와 허벅지가 두꺼워진 시아의 앞모습", "16/9", "그런데 이 사람은 시아일까")}</div></div>
 <p class="res"><b>실제 결과</b> — 두 사람은 확실히 구분됩니다. 그런데 이 그림에서 시아의 어깨 폭을 재면 키의 <b>26%</b>, 골반은 <b>22%</b>입니다. 원래 시트의 21%와 18%보다 훨씬 넓습니다.</p>
 <div class="box"><p>시아의 시트에서 재면 어깨 폭은 키의 약 <b>21%</b>입니다. 기준으로 쓴 여성 평균은 약 <b>28%</b>였습니다. 평균을 입히는 순간 시아의 어깨가 1.3배 넘게 넓어진 셈입니다. 위 실험에서 '시아 본인의 체형으로'를 골라 견줘 보세요.</p>
-<div class="tbl"><table><thead><tr><th>시아의 근육 100</th><th>문장: '강한, 최고 수준'</th><th>문장: '선이 늘고 크기는 그대로'</th></tr></thead><tbody><tr><th>기준 그림: 여성 평균</th><td>고치기 전</td><td>문장만 고침</td></tr><tr><th>기준 그림: 시아 시트</th><td>기준만 고침</td><td>둘 다 고침</td></tr></tbody></table></div><p>이미 단서가 하나 있습니다. 시아의 근육을 0에서 100까지 바꾼 다섯 그림의 윤곽을 겹치면 <b>98~99%가 같고</b> 어깨 폭은 1%만 달라졌습니다. 근육 0에서 이미 레슬러였으니, '최고 수준'이라는 100의 문장보다 그 앞의 <b>체형 단계</b>가 더 의심스럽습니다. 확인할 그림 네 장은 준비 중입니다.</p></div>
-<div class="pair"><div>{art("back_f_000", "근육 0으로 적은 시아의 뒷모습", "16/15", "근육 0인데 이미 넓은 몸")}</div><div>{art("back_f_100", "근육 100으로 적은 시아의 뒷모습", "16/15", "근육 100 — 윤곽이 거의 같다")}</div></div>
+</div>
+<h3>범인 찾기 — 한 번에 하나만 바꾼 네 장</h3>{art("talk_fix_2", "넓은 체형과 날씬한 체형의 윤곽을 벽에 붙이고 견주는 식구들", "16/9")}
+<p>기준 그림 둘과 문장 둘을 짝지어 네 장을 만들었습니다. 네 장 모두 근육 100입니다.</p>
+<div class="four">{art("fix_avg_old", "평균 체형과 센 문장으로 만든 시아의 등", "16/15", "① 평균 체형 + 센 문장 (고치기 전)")}{art("fix_avg_new", "평균 체형과 고친 문장으로 만든 시아의 등", "16/15", "② 문장만 고침")}{art("fix_sia_old", "시아 체형과 센 문장으로 만든 시아의 등", "16/15", "③ 기준 그림만 고침")}{art("fix_sia_new", "시아 체형과 고친 문장으로 만든 시아의 등", "16/15", "④ 둘 다 고침")}</div>
+<div class="tbl"><table><thead><tr><th>어깨 폭 ÷ 머리 폭</th><th>센 문장</th><th>고친 문장</th></tr></thead><tbody><tr><th>평균 체형</th><td>① 2.53</td><td>② 2.10</td></tr><tr><th>시아 체형</th><td>③ 2.41</td><td>④ 1.99</td></tr></tbody></table></div>
+<p class="res"><b>실제 결과</b> — 문장을 고치면 어깨가 <b>17%</b> 좁아졌고, 기준 그림을 고치면 <b>5%</b>만 좁아졌습니다. 기준 그림이 더 큰 원인일 것이라던 짐작은 빗나갔습니다. 한 장씩 만들어 견준 것이고 팔의 각도도 조금씩 달라, 다시 만들면 숫자가 달라질 수 있습니다.</p>
+{talk(MFTALK4)}
+<h3>돌아온 시아</h3>{art("pair_back_r", "나란히 선 시아와 X2의 뒷모습. 시아가 본래의 날씬한 체형으로 돌아왔다", "16/9", "시아의 시트와 고친 문장으로 다시 만든 두 사람")}
+<div class="pair"><div>{art("shape_f_front_r", "본래 체형으로 돌아온 시아의 앞모습", "16/9", "이제 시아입니다")}</div><div>{art("duo_100_100_r", "근육 100의 시아와 근육 100의 X2 뒷모습", "16/9", "같은 근육 100, 다른 두 몸")}</div></div>
+<div class="box"><h4>고친 문장</h4><p>"최고 수준의 선수, 튼튼한 허벅지" 대신 이렇게 적었습니다.</p><div class="promptbox"><pre>More LINES, not more SIZE: her outer contour, shoulder width, arm thickness and neck stay almost the same as at level 0. She is never heavy, broad, thick or bulky.</pre><button type="button" class="btn copy">복사하기</button></div><p>무엇을 늘릴지와 <b>무엇을 그대로 둘지</b>를 함께 적은 것이 핵심입니다.</p></div>
+<h3>세 번째 문제 — 이번엔 친구들이 똑같다</h3>{art("lineup_back_r", "나란히 선 하루, 시아, 모아, X2의 뒷모습", "16/9", "하루, 시아, 모아, X2")}
+{talk(MFTALK5)}
+<p class="res"><b>실제 결과</b> — 목 아래의 윤곽을 겹치면 하루와 시아, 모아와 시아가 모두 <b>99%</b> 같습니다. 시아 그림을 자세의 본보기로 붙이면서 "자세만 따라 하라"고 적었지만 몸까지 따라왔습니다. 세 사람의 몸을 어떻게 다르게 할지는 아직 정하지 않았습니다.</p>
 <div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭 → ② 목·어깨·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
@@ -133,7 +145,7 @@ def build_muscle():
     lines[50] = JOBS["lv_f_050"]["prompt"].split("Muscle level 50 out of 100: ")[1].split(".\n")[0]
     data = E(json.dumps({v: dict(ko=LVKO[v], en=lines[v]) for v in LVKO}, ensure_ascii=False))
     imgs = lambda s, n: f'<figure class="art lvbox"><div class="lvs" data-s="{s}">' + "".join(f'<img src="assets/img/lv_{s}_{v:03d}.webp" data-v="{v}" alt="{n}의 팔 — 근육의 정도 {v}" width="1200" height="675" decoding="async"{" style=opacity:0" if v else ""}>' for v in LVKO) + f'</div><figcaption>{n}</figcaption></figure>'
-    bimgs = lambda s, n: f'<figure class="art lvbox"><div class="lvs bks" style="aspect-ratio:900/844">' + "".join(f'<img src="assets/img/back_{s}_{v:03d}.webp" data-v="{v}" alt="{n} 뒷모습 — 근육의 정도 {v}" width="900" height="844" loading="lazy" decoding="async"{" style=opacity:0" if v else ""}>' for v in LVKO) + f'</div><figcaption>{n}</figcaption></figure>'
+    bimgs = lambda s, n, x="": f'<figure class="art lvbox"><div class="lvs bks" style="aspect-ratio:900/844">' + "".join(f'<img src="assets/img/back_{s}_{v:03d}{x}.webp" data-v="{v}" alt="{n} 뒷모습 — 근육의 정도 {v}" width="900" height="844" loading="lazy" decoding="async"{" style=opacity:0" if v else ""}>' for v in LVKO) + f'</div><figcaption>{n}</figcaption></figure>'
     zs = "".join(f'<div class="failcard"><h3>{E(n)}</h3>{art(k, JOBS[k]["alt"], "16/9", JOBS[k]["alt"])}<div class="tbl"><table><tbody><tr><th>구도</th><td>{E(a)}</td></tr><tr><th>묘사</th><td>{E(b)}</td></tr><tr><th>선</th><td>{E(c)}</td></tr><tr><th>프롬프트</th><td><code>{E(d)}</code></td></tr></tbody></table></div></div>' for k, n, a, b, c, d in ZOOM)
     s = head(f"{SERIES} 특별편 — 근육의 정도 0부터 100까지", "막대를 움직이면 팔의 근육과 프롬프트 문장이 함께 바뀝니다. 숫자만 적은 결과와도 견줍니다.", "og_index.jpg", "muscle.html")
     s += nav([("#level", "0~100"), ("#back", "뒷모습"), ("#num", "숫자만 적으면"), ("#zoom", "부위 확대"), ("01_distance.html#mf", "체형 이야기"), ("index.html", "목차")])
@@ -147,8 +159,9 @@ def build_muscle():
 <div class="limit"><b>주의할 점</b> — 실제로 만든 그림은 0, 25, 50, 75, 100의 다섯 장입니다. 사이의 값은 이웃한 두 장을 겹쳐 보인 것입니다. 또 이 열 장은 <b>남녀의 팔 윤곽이 91~97% 같은, 체형을 잊은 묶음</b>입니다. 단계마다 선이 어떻게 늘어나는지만 보시고, 남녀의 차이는 <a href="01_distance.html#mf">체형 이야기</a>를 먼저 보세요. 체형을 나눈 묶음은 바로 아래에 있습니다.</div>
 {quiz("50에서 75로 올릴 때 가장 먼저 달라지는 것은?", ["팔의 길이", "근육 사이의 골과 빗금의 방향", "손의 크기"], 1, "뼈의 길이는 그대로 두고 경계와 빗금이 달라집니다.", "막대를 50과 75 사이에서 천천히 움직여 보세요.")}</div></section>
 <section class="room" id="back"><div class="wrap"><h2>뒷모습으로 다시 — 체형을 나눈 두 번째 묶음</h2><p>이번에는 체형을 남녀 따로 적었습니다. 막대는 위와 같은 방법으로 움직입니다.</p>
-<div class="panel" id="bkp"><div class="ph"><b>실험 특-2</b><small>두 사람의 어깨 폭이 얼마나 달라지는지 보세요</small></div><div class="pair">{bimgs("f", "시아 — 아직 고치기 전")}{bimgs("m", "X2")}</div><div class="ctrl"><label>근육의 정도 <input type="range" id="bkr" min="0" max="100" step="1" value="0"></label></div><div class="readout" aria-live="polite" id="bkd"></div></div>
-<p class="res"><b>실제 결과</b> — X2는 숫자를 올릴수록 빗금이 늘고 100에서 어깨가 <b>9%</b> 넓어졌습니다. 시아는 0부터 이미 근육질이고 100까지 어깨 폭이 <b>1%</b>만 달라졌습니다. 오히려 0보다 25가 더 매끈합니다. 앞 단계의 체형 그림에 근육이 들어 있어서 0으로 지워지지 않은 것입니다. <a href="01_distance.html#mf">시아가 레슬러가 된 까닭</a>을 찾아 고치는 중입니다.</p></div></section>
+<div class="panel" id="bkp"><div class="ph"><b>실험 특-2</b><small>두 사람의 어깨 폭이 얼마나 달라지는지 보세요</small></div><div class="tri">{bimgs("f", "시아 — 고치기 전")}{bimgs("f", "시아 — 고친 뒤", "_r")}{bimgs("m", "X2")}</div><div class="ctrl"><label>근육의 정도 <input type="range" id="bkr" min="0" max="100" step="1" value="0"></label></div><div class="readout" aria-live="polite" id="bkd"></div></div>
+<p class="res"><b>실제 결과</b> — X2는 숫자를 올릴수록 빗금이 늘고 100에서 어깨가 <b>9%</b> 넓어졌습니다. 시아는 0부터 이미 근육질이고 100까지 어깨 폭이 <b>1%</b>만 달라졌습니다. 오히려 0보다 25가 더 매끈합니다. 앞 단계의 체형 그림에 근육이 들어 있어서 0으로 지워지지 않은 것입니다.</p>
+<p class="res"><b>고친 뒤</b> — 가운데 시아는 어깨 폭이 처음부터 끝까지 그대로이고, 선은 100에서야 <b>28%</b>쯤 진해졌습니다. 몸집을 지키는 데는 성공했지만 0·25·50·75는 눈으로 가려내기 어렵습니다. 몸을 지키려는 문장이 강해서 근육의 차이까지 눌린 셈입니다. <a href="01_distance.html#mf">시아를 되찾은 과정 보기</a></p></div></section>
 <section class="room" id="num"><div class="wrap"><h2>숫자만 적으면 어떻게 될까</h2><p>설명을 모두 빼고 '근육의 정도를 25(또는 75)로'라고만 적은 결과입니다.</p>
 <h3>25</h3><div class="pair">{art("num_f_025", JOBS["num_f_025"]["alt"], "16/9", "숫자만 적은 25")}{art("lv_f_025", JOBS["lv_f_025"]["alt"], "16/9", "보이는 결과까지 적은 25")}</div>
 <h3>75</h3><div class="pair">{art("num_f_075", JOBS["num_f_075"]["alt"], "16/9", "숫자만 적은 75")}{art("lv_f_075", JOBS["lv_f_075"]["alt"], "16/9", "보이는 결과까지 적은 75")}</div>
@@ -157,7 +170,7 @@ def build_muscle():
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>근육을 100으로 올렸더니 팔이 해부도처럼 보입니다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>골과 핏줄이 피부 위로 다 드러난 상태입니다. 'a thin soft layer of skin covers the muscle, grooves stay shallow'를 더하거나 숫자를 85쯤으로 낮추고 보이는 결과를 다시 적습니다.</p></details></div></div></section>
 <section class="room" id="zoom"><div class="wrap"><h2>부위를 확대해 네 가지로 나눠 보기</h2><p>한 그림을 구도, 묘사, 선, 프롬프트로 나눠 적으면 마음에 안 드는 하나만 고칠 수 있습니다. 등은 <a href="01_distance.html#mf">체형 이야기</a>에 있습니다.</p>{zs}
 <p class="res"><b>실제 결과</b> — 네 부위 모두 근육의 자리는 남녀가 같게, 빗금은 남성이 더 진하게 나왔습니다. 그런데 몸의 폭과 윤곽은 거의 같습니다. 색과 빗금을 바꾸기 전에 체형부터 적어야 한다는 것을 이 그림들에서 배웠습니다.</p></div></section>"""
-    js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;p.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();var q=document.getElementById('bkp'),z=document.getElementById('bkr'),F=[426,427,428,432,430],M=[539,534,543,548,589];function gb(){var v=+z.value,a=Math.floor(v/25),t=(v-a*25)/25,n=Math.round(v/25);q.querySelectorAll('.bks img').forEach(function(i){var k=+i.dataset.v/25;i.style.opacity=k===a?1:k===a+1?t:0;});var f=function(A){var d=(A[n]/A[0]-1)*100;return (d>=0?'+':'−')+Math.abs(d).toFixed(0)+'%';};document.getElementById('bkd').innerHTML='<b>'+v+'</b>'+(t?' — 두 그림을 겹친 모습':' — 실제로 만든 그림')+'<br>근육 0과 견준 어깨 폭(가까운 그림에서 잰 값): 시아 <b>'+f(F)+'</b> · X2 <b>'+f(M)+'</b>';}z.addEventListener('input',gb);gb();})();</script>"""
+    js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;p.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();var q=document.getElementById('bkp'),z=document.getElementById('bkr'),F=[426,427,428,432,430],M=[539,534,543,548,589],G=[349,348,349,349,348];function gb(){var v=+z.value,a=Math.floor(v/25),t=(v-a*25)/25,n=Math.round(v/25);q.querySelectorAll('.bks img').forEach(function(i){var k=+i.dataset.v/25;i.style.opacity=k===a?1:k===a+1?t:0;});var f=function(A){var d=(A[n]/A[0]-1)*100;return Math.abs(d)<.5?'그대로':(d>0?'+':'−')+Math.abs(d).toFixed(0)+'%';};document.getElementById('bkd').innerHTML='<b>'+v+'</b>'+(t?' — 두 그림을 겹친 모습':' — 실제로 만든 그림')+'<br>근육 0과 견준 어깨 폭(가까운 그림에서 잰 값): 시아(고치기 전) <b>'+f(F)+'</b> · 시아(고친 뒤) <b>'+f(G)+'</b> · X2 <b>'+f(M)+'</b>';}z.addEventListener('input',gb);gb();})();</script>"""
     write("muscle.html", s + kg_block("muscle", [FILES[1]]) + footer().replace("</body>", js + "</body>"))
 CSS = """
 /* 19편 추가 */
@@ -167,6 +180,8 @@ CSS = """
 .c19 img,.c19 .redraw{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;display:block;object-fit:cover;margin-bottom:8px}.c19 .redraw{background:#f3f6fa;color:#5b6874;display:grid;place-items:center;font-size:14px}.c19.soon{border-style:dashed}.c19.soon small{color:#5b6874}
 .box+.box{margin-top:14px}.pair .box+.box{margin-top:0}
 .lvs{position:relative;aspect-ratio:16/9}.lvs img{position:absolute;inset:0;width:100%;height:100%}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.four .art{margin:0}@media(max-width:760px){.four{grid-template-columns:1fr 1fr}}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tri .art{margin:0}@media(max-width:600px){.tri{gap:6px}.tri figcaption{font-size:12px;padding:6px}}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}
 """

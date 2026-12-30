@@ -4,7 +4,7 @@ import json, os, html, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from meta19 import CH, COLOR, ABBR, K as _K, EDGES as KG_EDGES, REFS, FLOW, FILES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "v0.4"
+VER = "v0.5"
 DATE = "2026-12-30"
 SITE = "https://adminmrobo.github.io/drawing_lab_19/"
 PREV_SITE = "https://adminmrobo.github.io/drawing_lab_18/"
