@@ -326,4 +326,5 @@ if __name__ == "__main__":
         im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh)).resize((1200, 630)).save(os.path.join(ROOT, "assets", "og", k + ".jpg"), quality=82)
     import structure_page  # 구조 분해 페이지와 첫 화면의 움직이는 메뉴
     open(os.path.join(ROOT, "structure.html"), "w", encoding="utf-8").write(structure_page.page()); structure_page.link()
+    import add_dolls; add_dolls.run()  # 인형으로 직접 돌려 보기
     print("ok")

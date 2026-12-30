@@ -25,3 +25,4 @@
 - 열두째 묶음 10장(10장 그림 다시. 모아의 머리를 하나로): [docs/gpt_jobs/jobs_12.jsonl](docs/gpt_jobs/jobs_12.jsonl) · 검수 [docs/img_check_12.md](docs/img_check_12.md) · 11번 검수: [docs/img_check_11.md](docs/img_check_11.md)
 - 구조 분해: [`structure.html`](structure.html) — 완성 그림 6장에서 두 사람의 뼈대와 닿은 곳을 짚는다. 첫 화면의 움직이는 메뉴도 함께 만든다(`build/structure_page.py`, 자료 `build/structure_data.py`, 구조도 `assets/structure/`)
 - 열셋째 묶음 12장(구조 분해 다시 만들기, 문장만 / 구조도까지): [docs/gpt_jobs/jobs_13.jsonl](docs/gpt_jobs/jobs_13.jsonl) · 검수 [docs/img_check_13.md](docs/img_check_13.md)
+- 인형으로 직접 돌려 보기: 1·2·3·4·6·8장 끝에 그 장의 자세를 한 일곱 인형을 두고 [캐릭터 엔진](https://adminmrobo.github.io/drawing_lab_engine_part01/)의 같은 장면으로 연결합니다. 자료 `build/dolls.json`, 그림 `assets/dolls/`, 넣는 코드 `build/add_dolls.py`
