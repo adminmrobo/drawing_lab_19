@@ -24,4 +24,4 @@
 - 열한째 묶음 30장(10장 네 장면, 11장 실패와 고침, 12장 연습장 장면, 채색 완성 그림, 하루의 뛰어 차기 다시): [docs/gpt_jobs/jobs_11.jsonl](docs/gpt_jobs/jobs_11.jsonl)
 - 열두째 묶음 10장(10장 그림 다시. 모아의 머리를 하나로): [docs/gpt_jobs/jobs_12.jsonl](docs/gpt_jobs/jobs_12.jsonl) · 검수 [docs/img_check_12.md](docs/img_check_12.md) · 11번 검수: [docs/img_check_11.md](docs/img_check_11.md)
 - 구조 분해: [`structure.html`](structure.html) — 완성 그림 6장에서 두 사람의 뼈대와 닿은 곳을 짚는다. 첫 화면의 움직이는 메뉴도 함께 만든다(`build/structure_page.py`, 자료 `build/structure_data.py`, 구조도 `assets/structure/`)
-- 열셋째 묶음 12장(구조 분해 다시 만들기, 문장만 / 구조도까지): [docs/gpt_jobs/jobs_13.jsonl](docs/gpt_jobs/jobs_13.jsonl) — 그림을 기다리는 중
+- 열셋째 묶음 12장(구조 분해 다시 만들기, 문장만 / 구조도까지): [docs/gpt_jobs/jobs_13.jsonl](docs/gpt_jobs/jobs_13.jsonl) · 검수 [docs/img_check_13.md](docs/img_check_13.md)

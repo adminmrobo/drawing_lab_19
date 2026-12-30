@@ -85,3 +85,15 @@ ITEMS = [
   pr=[("자세", "앞사람이 카메라 쪽으로 주먹을 뻗습니다.", "Pose: the front person punches toward the right front of the camera; the other fist is held near her chest."), ("크기", "주먹이 뒷사람 키의 절반쯤입니다.", "Scale: her fist is huge, about half as tall as the whole body of the back person; strong wide-angle perspective."), ("뒷사람", "멀리서 두 주먹을 들고 섭니다.", "Back person: full body, small, feet wide apart, both fists up, standing on the floor at the right; clear empty space between the fist and this person."), ("구도", "앞사람은 허리까지, 뒷사람은 온몸", "Framing: the front person from the head to the hips at the left, the back person full body at the right.")],
   fix=("주먹과 뒷사람 사이의 빈자리", "Exactly two people. No blood, no injury, no effect lines. The two people do not overlap."), to="작화선생이 앞, 시아가 뒤에 선 장면", why="원근은 문장으로 적기 어려운 쪽입니다. 앞선 편들에서도 구조도가 도움이 된 갈래입니다.", who=two_deep("teacher", "sia"), refs=["teacher", "sia"], bg=BG),
 ]
+RES = {
+ "kick": ("B", "두 그림 모두 발이 시아의 팔에 닿아 찬 것으로 읽힙니다. 자세는 B가 구조도에 더 가깝습니다. 하루의 뒤로 내린 팔과 시아의 뻗은 뒷다리가 구조도와 거의 겹칩니다. A는 하루의 두 팔이 가슴 앞에 있고, 시아가 두 무릎을 벌려 낮게 버팁니다."),
+ "punch": ("=", "주먹이 닿은 자리, 앞무릎, 뒷다리가 두 그림에서 거의 같습니다. 작화선생으로 바꾸어도 닿는 곳이 지켜졌습니다. 널리 알려진 자세는 문장만으로도 충분했습니다."),
+ "fold": ("A", "A의 등이 더 둥글게 말렸습니다. B는 구조도보다 등이 작게 굽었고, 옷 위에 구조도의 등선이 옅은 곡선으로 남았습니다. 두 그림 모두 주먹이 배까지 가지 못하고 늘어진 팔 앞에서 멈춘 것처럼 보입니다."),
+ "throw": ("B", "B는 하루의 두 팔이 모두 보입니다. 한 팔은 X2의 다리를 받치고 다른 팔은 X2의 팔을 잡습니다. 대신 하루의 긴 머리가 사라져 짧은 머리처럼 보입니다. A는 한 팔이 긴 머리 뒤로 숨어 어디를 잡았는지 알 수 없습니다. 두 그림 모두 팔 색은 섞이지 않았습니다."),
+ "staff": ("B", "B의 봉 끝은 위아래로 벌린 두 손바닥 사이를 가리킵니다. A는 두 손이 나란히 붙고 봉 끝이 손바닥보다 조금 아래에 있습니다. 봉은 두 그림 모두 거의 수평입니다. B의 하루 옷에는 구조도의 몸통 선이 옅게 남았습니다."),
+ "near": ("B", "두 그림 모두 주먹이 뒷사람 키의 절반을 넘습니다. 크기 차이는 문장만으로도 잘 나왔습니다. 주먹의 자리와 시아의 크기는 B가 구조도에 더 가깝습니다. A는 시아가 더 크게 나와 두 사람의 거리가 조금 짧아 보입니다."),
+}
+for _i in ITEMS: _i["res"] = RES[_i["id"]]
+META["found"] = ("여섯 쌍을 견주어 보니", "구조도를 넣은 쪽이 구조도에 더 가까운 것이 네 쌍, 비슷한 것이 한 쌍, 문장만 넣은 쪽이 나은 것이 한 쌍입니다. 곧은 주먹이나 옆차기처럼 이름이 있는 기술은 문장만으로도 상대에게 닿았습니다.",
+ "구조도는 뒤로 뺀 팔, 버티는 다리, 봉 끝의 자리에서 도움이 됐습니다. 대신 구조도의 선이 옷 위에 옅게 남은 그림이 두 장 있습니다. 받은 그림을 확대해 남은 선이 없는지 확인합니다.",
+ "여섯 쌍을 한 번씩만 만든 결과입니다. 다시 만들면 달라질 수 있습니다.")
