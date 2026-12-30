@@ -8,7 +8,7 @@ P={
 "teacher":("작화선생","the Drawing Teacher, an adult woman in her late twenties: chin-length dark navy bob, gray eyes, mature face, a yellow pencil tucked behind her LEFT ear (accent color), no glasses",["refs/teacher_shorts_sheet.png"],"f"),
 "x1":("X1","X1, an adult woman in her twenties drawn as a solid dark navy-black figure (dense graphite, muscle planes shown with light pencil), two white oval eyes, tiny smile, high side ponytail and a big hot-pink ribbon on top of the head (accent color)",["refs/team_b.png"],"f"),
 "x2":("X2","X2, an adult man in his twenties drawn as a solid dark navy-black figure (dense graphite, muscle planes shown with light pencil), dark beret, round glowing teal glasses and teal wristbands (accent color)",["refs/x2_shape_front.png"],"m")}
-OUT={"f":"Body outline: slender adult female build exactly as in the sheet. In side view the bust is the most forward point of the front line, softly rounded under the top; below it the front line goes clearly in to a slim waist, and the back line curves in at the waist and out at the hips, one flowing S-curve. Natural proportions, never exaggerated.",
+OUT={"f":"Body outline: slender adult female build exactly as in the sheet. In side view the bust projects clearly, about 9 to 12 cm in front of the ribs just below it (close to half of the head height), softly rounded under the top; directly below it the front line turns in to the ribs and a slim waist, and the back line curves in at the waist and out at the hips, one flowing S-curve. Natural adult proportions, but never flat.",
 "m":"Body outline: adult male build. In side view a deep, high rib cage with a flat firm chest, thickest near the armpit; an almost straight front line down to a thick waist; narrow flat hips; broad shoulders and thick arms."}
 # 키, 인물, 이름, 자세, 확대할 곳(이름, 문장), 표정(이름, 문장), 일하는 근육
 A=[
@@ -61,7 +61,7 @@ def jobs(i):
     return o
 
 SIDE="""SIDE OUTLINE (most important). The two torsos must have DIFFERENT outlines, not the same outline in two colors.
-Woman: the bust is the most forward point of the front line, softly rounded under the tank top; below it the front line goes clearly IN to a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve. Natural proportions, not exaggerated.
+Woman: the bust projects clearly, about 9 to 12 cm in front of the ribs just below it (close to half of her head height), softly rounded under the tank top; directly below the bust the front line turns IN to the ribs and a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve. Natural adult proportions, but never flat.
 Man: a deep, high rib cage with a flat, firm chest; the thickest point is higher, near the armpit; from the chest to the waist the front line is almost straight, the waist is thick, and the hips are narrow and flat.
 Test: filled with solid black, the two silhouettes must still be told apart."""
 END2=END.replace("The person is an adult in their twenties","Both people are adults in their twenties").replace("no opponent in the picture, ","")

@@ -84,19 +84,20 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <h3>네 번째 문제 — 옆에서 보면 또 같은 사람</h3>{art("z_side", "옆구리 확대. 왼쪽 여성과 오른쪽 X2의 윤곽이 거의 같다", "16/9", "특별편에 쓰려고 만든 옆구리 그림")}
 {talk(MFTALK6)}
 <p class="res"><b>실제 결과</b> — 여성의 가슴 앞이 조금 더 나왔을 뿐, 갈비와 허리, 엉덩이로 이어지는 윤곽은 거의 같습니다. 요청문에 "두 사람을 같은 부위, 같은 크기로"라고 적고 <b>옆에서 본 두께</b>는 적지 않았습니다. 뒷모습에서 했던 실수를 옆모습에서 되풀이한 것입니다.</p>
-{panel(1, 5, dict(key="mf2", note="처음은 한 몸에 색만 다르게 칠한 예 · '남녀의 실제 두께로'를 고르고 차이를 키워 보세요", ctrl=MF2CTRL))}
-<div class="box"><h4>옆에서 잰 몸의 두께</h4><div class="tbl"><table><thead><tr><th>앞에서 뒤까지(가운뎃값)</th><th>여성</th><th>남성</th></tr></thead><tbody><tr><td>가슴(가장 나온 곳)</td><td>24.5cm</td><td>25.3cm</td></tr><tr><td>허리(배꼽 높이)</td><td>20.9cm</td><td>23.4cm</td></tr><tr><td>엉덩이(가장 나온 곳)</td><td>23.1cm</td><td>24.6cm</td></tr><tr><td><b>가슴 − 허리</b></td><td><b>3.6cm</b></td><td><b>1.9cm</b></td></tr><tr><td><b>엉덩이 − 허리</b></td><td><b>2.2cm</b></td><td><b>1.2cm</b></td></tr></tbody></table></div>
-<p>가슴의 두께만 재면 남성이 0.8cm 더 큽니다. 키도 몸통도 남성이 크기 때문입니다. 그런데 여성은 허리가 훨씬 얇아서 <b>가슴에서 허리로 들어가는 정도가 남성의 약 1.9배</b>입니다. 옆모습에서 여성의 가슴이 더 커 보이는 까닭입니다.</p></div>
-<div class="muscle"><b>옆구리를 그리는 차례</b><p>① 여성은 가슴 앞 → 들어간 허리 → 나온 엉덩이를 <b>S자 한 줄</b>로, 남성은 높고 두꺼운 가슴통에서 허리까지 <b>곧은 줄</b>로 긋습니다. ② 그다음에 갈비 위의 앞톱니근과 비스듬한 배바깥빗근을 넣습니다. 여성의 가슴은 근육이 아니라 부드러운 살이므로 빗금 없이 둥근 외곽선과 옷 주름으로만 보입니다.</p></div>
+{panel(1, 5, dict(key="mf2", note="처음은 한 몸에 색만 다르게 칠한 예 · '남녀를 따로'를 고르고 가슴이 나온 정도를 바꿔 보세요", ctrl=MF2CTRL))}
+<div class="box"><h4>몸통 두께와 가슴의 돌출은 다르다</h4><div class="tbl"><table><thead><tr><th>옆에서 잰 곳</th><th>여성</th><th>남성</th></tr></thead><tbody><tr><td>몸통 전체 두께, 가슴 높이(등에서 앞까지)</td><td>24.5cm</td><td>25.3cm</td></tr><tr><td>몸통 전체 두께, 배꼽 높이</td><td>20.9cm</td><td>23.4cm</td></tr><tr><td><b>가슴이 갈비보다 나온 정도</b>(이 편에서 정한 값)</td><td><b>9~12cm</b></td><td>거의 없음</td></tr></tbody></table></div>
+<p>몸통을 통째로 재면 남녀가 비슷합니다. 남성의 갈비통이 크기 때문입니다. 그래서 전체 두께만 보고 그리면 옆모습이 같아집니다. <b>보아야 할 것은 가슴이 갈비보다 얼마나 앞에 있는가</b>입니다.</p>
+<p>18~30세 여성 88명을 옆에서 잰 터키 연구에서 가슴의 돌출은 평균 약 11cm, 작게는 7cm, 크게는 19~20cm였습니다. 그래서 이 편에서는 평균에 가까운 9~12cm를 기준으로 정했습니다. 연구마다 재는 시작점이 조금씩 달라 그림에 그대로 옮긴 값은 아닙니다.</p></div>
+<div class="muscle"><b>옆구리를 그리는 차례</b><p>① 여성은 갈비보다 9~12cm 나온 가슴 → 쑥 들어간 갈비와 허리 → 나온 엉덩이를 <b>S자 한 줄</b>로, 남성은 높고 두꺼운 가슴통에서 허리까지 <b>곧은 줄</b>로 긋습니다. ② 그다음에 갈비 위의 앞톱니근과 비스듬한 배바깥빗근을 넣습니다. 여성의 가슴은 근육이 아니라 부드러운 살이므로 빗금 없이 둥근 외곽선과 옷 주름으로만 보입니다.</p></div>
 <div class="box"><h4>요청문에 더할 문장</h4><div class="promptbox"><pre>SIDE OUTLINE (most important). The two torsos must have DIFFERENT outlines, not the same outline in two colors.
-Woman: the bust is the most forward point of the front line, softly rounded under the tank top; below it the front line goes clearly IN to a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve.
+Woman: the bust projects clearly, about 9 to 12 cm in front of the ribs just below it (close to half of her head height), softly rounded under the tank top; directly below the bust the front line turns IN to the ribs and a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve.
 Man: a deep, high rib cage with a flat, firm chest; the thickest point is higher, near the armpit; from the chest to the waist the front line is almost straight, the waist is thick, and the hips are narrow and flat.
 Test: filled with solid black, the two silhouettes must still be told apart.</pre><button type="button" class="btn copy">복사하기</button></div><p class="hint">이 문장으로 다시 만드는 그림은 다음 꾸러미에 넣었습니다. 결과가 나오면 이 자리에 나란히 놓습니다.</p></div>
 <div class="pair"><div>{art("side_pair_r", "옆모습의 윤곽이 다른 시아와 X2", "16/9", "다시 만드는 옆모습")}</div><div>{art("z_side_r", "옆구리 확대 — 윤곽이 다른 여성과 X2", "16/9", "다시 만드는 옆구리")}</div></div>
 <div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭과 <b>옆에서 본 두께</b> → ② 목·어깨·가슴·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
-<div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 옆에서 본 두께는 같은 조사의 가운뎃값입니다, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 시아의 폭은 그림 시트에서 재어 키 163cm로 바꾼 어림값이고, X2는 남성 평균을 썼습니다. 목과 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
+<div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 몸통 두께는 같은 조사의 가운뎃값입니다. 가슴의 크기는 사람마다 크게 다르고, 9~12cm는 이 편의 그림 기준입니다, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 시아의 폭은 그림 시트에서 재어 키 163cm로 바꾼 어림값이고, X2는 남성 평균을 썼습니다. 목과 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
 {quiz("여성의 근육 100과 남성의 근육 50을 나란히 그렸습니다. 알맞은 그림은?", ["여성은 근육의 선이 더 많고, 남성은 어깨가 여전히 더 넓다", "여성의 어깨가 남성의 두 배로 넓다", "두 사람의 윤곽이 똑같다"], 0, "근육의 정도는 선과 굴곡을 바꾸고, 뼈대의 폭은 거의 바꾸지 않습니다.", "실험에서 '시아 본인의 체형으로'를 고르고 폭 재기를 켜 보세요.")}
 </div></section>"""
 def flow(cur=None):
@@ -175,9 +176,11 @@ def soft_hard():
 {art("tease_1", JOBS["tease_1"]["alt"])}{talk(TEASE1)}{art("tease_2", JOBS["tease_2"]["alt"])}{talk(TEASE2)}{art("tease_3", JOBS["tease_3"]["alt"])}</div></section>
 <section class="room" id="soft"><div class="wrap"><h2>같은 자세를 부드럽게, 단단하게</h2><p>모델은 여성 식구 전원입니다. 복근까지 보이도록 배가 드러나는 짧은 운동용 탱크톱과 반바지를 똑같이 입었습니다. 자세는 그대로 두고 <b>강조하는 문장 하나</b>만 바꿉니다.</p>
 <div class="panel" id="ptp"><div class="ph"><b>실험 특-3</b><small>부위를 눌러 두 그림을 견줘 보세요</small></div><div class="tabs">{tabs}</div>{bx}</div>{'' if ready else '<p class="hint">그림은 만드는 중입니다. 표와 문장은 먼저 읽어 볼 수 있습니다.</p>'}
+<p class="res"><b>실제 결과</b> — 부드러운 그림과 단단한 그림의 윤곽을 겹쳐 재니 열 가지 자세에서 <b>95~99%</b>가 같았습니다. 근육을 강조해도 몸집은 거의 그대로이고, 달라진 것은 안쪽 선과 빗금입니다. 시아가 레슬러가 되던 문제가 이번에는 생기지 않았습니다.</p>
+<p class="res"><b>아쉬운 점</b> — 단단한 그림은 피부가 없는 <b>해부도</b>처럼 보일 만큼 강합니다. 이야기 장면에는 아래의 '둘을 섞은 그림' 정도가 알맞습니다. 종아리는 부드러운 쪽이 온몸, 단단한 쪽이 확대로 나와 크기가 맞지 않습니다. 확대해 달라고 똑같이 적었는데도 그랬습니다.</p>
 <h3>무엇을 바꿔 적나</h3><div class="tbl"><table><thead><tr><th></th><th>부드러움을 강조</th><th>근육을 강조</th></tr></thead><tbody><tr><th>힘</th><td>뺀다</td><td>끝까지 준다</td></tr><tr><th>윤곽</th><td>길고 끊기지 않는 곡선 하나</td><td>짧고 단단한 곡선 여럿, 만나는 곳에 모서리</td></tr><tr><th>면</th><td>경계 없이 이어진다</td><td>밝은 면과 어두운 면이 나뉜다</td></tr><tr><th>안쪽 선</th><td>거의 없다</td><td>근육 사이의 골을 긋는다</td></tr><tr><th>빗금</th><td>옅고 고르게, 둥근 면을 따라</td><td>진하고 촘촘하게, 근육마다 방향을 바꿔</td></tr></tbody></table></div>
 <div class="pair"><div>{pb("부드러움을 강조하는 문장", so)}</div><div>{pb("근육을 강조하는 문장", ha)}</div></div>
-<h3>둘을 섞으면</h3><p>윤곽은 부드럽게 두고 일하는 근육 하나만 또렷하게 그립니다.</p><div class="pair"><div>{art("fs_arm_mix", JOBS["fs_arm_mix"]["alt"], "16/9", "시아의 팔")}</div><div>{art("fs_side_mix", JOBS["fs_side_mix"]["alt"], "16/9", "모아의 옆구리")}</div></div>{pb("둘을 함께 쓰는 문장", mi)}
+<h3>둘을 섞으면</h3><p>윤곽은 부드럽게 두고 일하는 근육 하나만 또렷하게 그립니다.</p><div class="pair"><div>{art("fs_arm_mix", JOBS["fs_arm_mix"]["alt"], "16/9", "시아의 팔")}</div><div>{art("fs_side_mix", JOBS["fs_side_mix"]["alt"], "16/9", "모아의 옆구리")}</div></div><p class="res"><b>실제 결과</b> — 섞은 그림의 윤곽은 부드러운 그림과 <b>99%</b> 같은데, 팔의 두 근육과 갈비 옆의 결은 보입니다. 세 가지 가운데 가장 살아 있는 사람에 가깝습니다.</p>{pb("둘을 함께 쓰는 문장", mi)}
 {art("tease_4", JOBS["tease_4"]["alt"])}{talk(TEASE3)}
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 'feminine'이라고만 적었는데 근육이 모두 사라진 그림이 나왔다고 해 봅시다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>'여성스럽게', '남자답게'는 사람마다 떠올리는 것이 달라 AI가 알아서 정합니다. 윤곽, 면, 선, 빗금 가운데 무엇을 어떻게 할지 적습니다. 부드러운 윤곽과 또렷한 근육은 한 그림에 함께 있을 수 있습니다.</p></details></div>
 {quiz("쉬고 있는 선수를 그리려고 합니다. 근육은 있는데 편안해 보이게 하려면?", ["근육을 모두 지운다", "윤곽은 길고 부드럽게, 안쪽 선은 옅게 줄인다", "빗금을 온몸에 진하게 넣는다"], 1, "근육을 없애는 것이 아니라 힘을 뺀 모습으로 바꿉니다.", "표의 '힘'과 '안쪽 선' 줄을 다시 보세요.")}</div></section>"""

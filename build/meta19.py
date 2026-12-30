@@ -24,7 +24,7 @@ K = [
  ("concept/hit-fold", C_, "맞은 자리로 접히는 몸", "Folding around the hit", 4, 1, "맞은 점을 가운데 두고 앞뒤가 반대로 움직여 몸이 휘는 모양"),
  ("concept/slide-distance", C_, "밀려난 거리", "Slide distance", 4, 2, "막은 뒤 미끄러진 거리. 빠르기를 제곱한 만큼 길어진다"),
  ("concept/follow-through", C_, "늦게 따라오는 움직임", "Overlapping action", 4, 3, "몸이 먼저 움직이고 머리카락과 옷이 뒤늦게 따라오는 현상"),
- ("concept/body-depth", C_, "옆에서 본 두께", "Torso depth", 1, "mf", "가슴·허리·엉덩이의 앞뒤 두께. 가슴에서 허리로 들어가는 정도가 남녀에서 다르다"),
+ ("concept/body-depth", C_, "옆에서 본 두께", "Torso depth", 1, "mf", "몸통의 앞뒤 두께와, 가슴이 갈비보다 앞으로 나온 정도"),
  ("concept/two-point-grip", C_, "두 점 붙잡기", "Two-point grip", 5, 1, "떨어진 두 곳을 손가락으로 감아 팔이 돌지 못하게 하는 잡기"),
  ("method/overlap-order", M_, "겹치는 차례", "Overlap order", 5, 2, "가까운 것부터 번호를 매기고 겹친 곳에 흰 테두리를 남기는 방법"),
  ("concept/combined-com", C_, "합친 무게중심", "Combined center of mass", 5, 3, "들어 올린 사람까지 한 덩어리로 본 무게중심"),
@@ -47,6 +47,7 @@ REFS = [dict(id="hayama2018", type="book", author="羽山淳一(하야마 준이
  dict(id="filimonov1985", type="article-journal", author="Filimonov, V. I. et al.", year="1985", title="Means of increasing strength of the punch. NSCA Journal 7(6)", note="주먹 힘에서 다리·몸통·팔의 몫. Cordes 1991 등을 정리한 ISBS 발표문에 인용된 값을 사용"),
  dict(id="janssen2000", type="article-journal", author="Janssen, I. et al.", year="2000", title="Skeletal muscle mass and distribution in 468 men and women aged 18-88 yr. J Appl Physiol 89(1), 81-88", note="남녀의 근육량과 윗몸·아랫몸 분포"),
  dict(id="ansur2", type="report", author="Gordon, C. C. et al.", year="2014", title="2012 Anthropometric Survey of U.S. Army Personnel (ANSUR II)", note="남녀의 어깨·허리·골반 폭과 가슴·허리·엉덩이 두께"),
+ dict(id="breast2020", type="article-journal", author="Turkish anthropometric study (J Plast Surg Hand Surg)", year="2020", title="Anthropometric measurements of the breast in young women, doi:10.1080/2000656X.2020.1817753", note="18~30세 여성 88명의 가슴 돌출"),
  dict(id="abe2020", type="article-journal", author="Abe, T. et al.", year="2020", title="Skeletal muscle size distribution in large-sized male and female athletes. American Journal of Human Biology", note="단련한 남녀 선수의 부위별 근육 두께"),
  dict(id="winter2009", type="book", author="Winter, D. A.", year="2009", title="Biomechanics and Motor Control of Human Movement, 4th ed. Wiley", note="몸 부위의 무게 비율")]
 FLOW = [(1, "거리", "하루–X2", "어디에 서야 하나"), (2, "공격의 길", "시아–X2", "힘은 어디서 오나"), (3, "순간", "모아–X2", "어느 순간을 그리나"), (4, "맞은 몸", "하루–X2", "맞으면 어떻게 되나"), (5, "잡기", "시아–X2", "두 몸이 붙으면"), (6, "무기", "모아–X2", "도구를 들면"), (7, "맞부딪힘", "하루–X2", "힘이 맞서면"), (8, "배경의 힘", "시아–X2", "주변을 어떻게 쓰나"), (9, "여럿", "셋 대 셋", "여섯 명을 한 화면에"), (10, "네 장면", "모아–X2", "그림을 이어 이야기로"), (11, "실패 실험실", "전원", "왜 때리는 척 같을까"), (12, "실전 연습장", "전원", "직접 연출하기")]
