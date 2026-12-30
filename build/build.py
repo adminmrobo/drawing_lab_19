@@ -2,9 +2,10 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, TEASE1, TEASE2, TEASE3
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, MFTALK6, MF2CTRL, TEASE1, TEASE2, TEASE3
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
-REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
+REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트", "refs/x2_shape_front.png": "X2 체형 그림", "refs/weapons.png": "연습용 무기 그림", "refs/style_color.png": "채색 화풍 그림", "out:b7_2_a": "7장 2단계 A 그림", "refs/group_women.png": "하루·시아·모아 전신", "out:ref_team_b": "X1·X2·작화선생 전신"}
+EXTRA = {6: [("weapons.webp", "연습용 무기")], 7: [("weapons.webp", "연습용 무기"), ("style_color.webp", "채색 화풍")], 9: [("group_women.webp", "하루·시아·모아 전신"), ("team_b.webp", "상대 팀 전신")]}
 GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th></tr></thead><tbody>
 <tr><td>Art style: …</td><td>연필선 화풍. 힘이 실린 곳은 진하게, 끝은 옅게</td></tr>
 <tr><td>Match the attached …</td><td>붙인 참고 그림과 얼굴·머리·옷을 똑같이</td></tr>
@@ -33,7 +34,8 @@ def step(P, i, s):
 {quiz(*s['quiz'])}</div></section>
 """
 def make(P):
-    dl = " · ".join(f'<a href="assets/refs/{f}" download>{n} 참고 그림</a>' for f, n in REFDL if n == "X2" or n == {1: "하루", 2: "시아", 3: "모아", 4: "하루"}[P["no"]] or (P["no"] > 2 and f == "style_front.png"))
+    dl = " · ".join(f'<a href="assets/refs/{f}" download>{n} 참고 그림</a>' for f, n in REFDL if n == "X2" or n == {1: "하루", 2: "시아", 3: "모아", 4: "하루", 5: "시아", 6: "모아", 7: "하루", 8: "시아"}.get(P["no"], n if P["no"] == 9 and n in ("하루", "시아", "모아") else "") or (P["no"] > 2 and f == "style_front.png"))
+    dl += "".join(f' · <a href="assets/refs/{f}" download>{n} 참고 그림</a>' for f, n in [("x2_shape_front.webp", "X2 체형")] * (P["no"] > 4) + EXTRA.get(P["no"], []))
     o = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p><b>A</b>는 위 단계의 그림을 실제로 만든 프롬프트이고, <b>B</b>는 원리 하나만 바꾼 비교용입니다.</p><ol><li>새 대화에 참고 그림을 올리고 A를 넣습니다.</li><li>나온 A 그림을 맨 앞에 붙이고 B를 넣습니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol><p class="hint">내려받기: {dl}</p></div>{GUIDE19}"""
     for i, s in enumerate(P["steps"], 1):
@@ -73,16 +75,28 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <div class="tbl"><table><thead><tr><th>어깨 폭 ÷ 머리 폭</th><th>센 문장</th><th>고친 문장</th></tr></thead><tbody><tr><th>평균 체형</th><td>① 2.53</td><td>② 2.10</td></tr><tr><th>시아 체형</th><td>③ 2.41</td><td>④ 1.99</td></tr></tbody></table></div>
 <p class="res"><b>실제 결과</b> — 문장을 고치면 어깨가 <b>17%</b> 좁아졌고, 기준 그림을 고치면 <b>5%</b>만 좁아졌습니다. 기준 그림이 더 큰 원인일 것이라던 짐작은 빗나갔습니다. 한 장씩 만들어 견준 것이고 팔의 각도도 조금씩 달라, 다시 만들면 숫자가 달라질 수 있습니다.</p>
 {talk(MFTALK4)}
-<h3>돌아온 시아</h3>{art("pair_back_r", "나란히 선 시아와 X2의 뒷모습. 시아가 본래의 날씬한 체형으로 돌아왔다", "16/9", "시아의 시트와 고친 문장으로 다시 만든 두 사람")}
+<h3>돌아온 시아</h3>{art("talk_fix_3_r", "제 모습을 찾은 그림 옆에서 팔짱을 낀 시아, 뿌듯한 작화선생, 물을 건네는 X2", "16/9")}{art("pair_back_r", "나란히 선 시아와 X2의 뒷모습. 시아가 본래의 날씬한 체형으로 돌아왔다", "16/9", "시아의 시트와 고친 문장으로 다시 만든 두 사람")}
 <div class="pair"><div>{art("shape_f_front_r", "본래 체형으로 돌아온 시아의 앞모습", "16/9", "이제 시아입니다")}</div><div>{art("duo_100_100_r", "근육 100의 시아와 근육 100의 X2 뒷모습", "16/9", "같은 근육 100, 다른 두 몸")}</div></div>
 <div class="box"><h4>고친 문장</h4><p>"최고 수준의 선수, 튼튼한 허벅지" 대신 이렇게 적었습니다.</p><div class="promptbox"><pre>More LINES, not more SIZE: her outer contour, shoulder width, arm thickness and neck stay almost the same as at level 0. She is never heavy, broad, thick or bulky.</pre><button type="button" class="btn copy">복사하기</button></div><p>무엇을 늘릴지와 <b>무엇을 그대로 둘지</b>를 함께 적은 것이 핵심입니다.</p></div>
 <h3>세 번째 문제 — 이번엔 친구들이 똑같다</h3>{art("lineup_back_r", "나란히 선 하루, 시아, 모아, X2의 뒷모습", "16/9", "하루, 시아, 모아, X2")}
 {talk(MFTALK5)}
 <p class="res"><b>실제 결과</b> — 목 아래의 윤곽을 겹치면 하루와 시아, 모아와 시아가 모두 <b>99%</b> 같습니다. 시아 그림을 자세의 본보기로 붙이면서 "자세만 따라 하라"고 적었지만 몸까지 따라왔습니다. 세 사람의 몸을 어떻게 다르게 할지는 아직 정하지 않았습니다.</p>
-<div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭 → ② 목·어깨·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
+<h3>네 번째 문제 — 옆에서 보면 또 같은 사람</h3>{art("z_side", "옆구리 확대. 왼쪽 여성과 오른쪽 X2의 윤곽이 거의 같다", "16/9", "특별편에 쓰려고 만든 옆구리 그림")}
+{talk(MFTALK6)}
+<p class="res"><b>실제 결과</b> — 여성의 가슴 앞이 조금 더 나왔을 뿐, 갈비와 허리, 엉덩이로 이어지는 윤곽은 거의 같습니다. 요청문에 "두 사람을 같은 부위, 같은 크기로"라고 적고 <b>옆에서 본 두께</b>는 적지 않았습니다. 뒷모습에서 했던 실수를 옆모습에서 되풀이한 것입니다.</p>
+{panel(1, 5, dict(key="mf2", note="처음은 한 몸에 색만 다르게 칠한 예 · '남녀의 실제 두께로'를 고르고 차이를 키워 보세요", ctrl=MF2CTRL))}
+<div class="box"><h4>옆에서 잰 몸의 두께</h4><div class="tbl"><table><thead><tr><th>앞에서 뒤까지(가운뎃값)</th><th>여성</th><th>남성</th></tr></thead><tbody><tr><td>가슴(가장 나온 곳)</td><td>24.5cm</td><td>25.3cm</td></tr><tr><td>허리(배꼽 높이)</td><td>20.9cm</td><td>23.4cm</td></tr><tr><td>엉덩이(가장 나온 곳)</td><td>23.1cm</td><td>24.6cm</td></tr><tr><td><b>가슴 − 허리</b></td><td><b>3.6cm</b></td><td><b>1.9cm</b></td></tr><tr><td><b>엉덩이 − 허리</b></td><td><b>2.2cm</b></td><td><b>1.2cm</b></td></tr></tbody></table></div>
+<p>가슴의 두께만 재면 남성이 0.8cm 더 큽니다. 키도 몸통도 남성이 크기 때문입니다. 그런데 여성은 허리가 훨씬 얇아서 <b>가슴에서 허리로 들어가는 정도가 남성의 약 1.9배</b>입니다. 옆모습에서 여성의 가슴이 더 커 보이는 까닭입니다.</p></div>
+<div class="muscle"><b>옆구리를 그리는 차례</b><p>① 여성은 가슴 앞 → 들어간 허리 → 나온 엉덩이를 <b>S자 한 줄</b>로, 남성은 높고 두꺼운 가슴통에서 허리까지 <b>곧은 줄</b>로 긋습니다. ② 그다음에 갈비 위의 앞톱니근과 비스듬한 배바깥빗근을 넣습니다. 여성의 가슴은 근육이 아니라 부드러운 살이므로 빗금 없이 둥근 외곽선과 옷 주름으로만 보입니다.</p></div>
+<div class="box"><h4>요청문에 더할 문장</h4><div class="promptbox"><pre>SIDE OUTLINE (most important). The two torsos must have DIFFERENT outlines, not the same outline in two colors.
+Woman: the bust is the most forward point of the front line, softly rounded under the tank top; below it the front line goes clearly IN to a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve.
+Man: a deep, high rib cage with a flat, firm chest; the thickest point is higher, near the armpit; from the chest to the waist the front line is almost straight, the waist is thick, and the hips are narrow and flat.
+Test: filled with solid black, the two silhouettes must still be told apart.</pre><button type="button" class="btn copy">복사하기</button></div><p class="hint">이 문장으로 다시 만드는 그림은 다음 꾸러미에 넣었습니다. 결과가 나오면 이 자리에 나란히 놓습니다.</p></div>
+<div class="pair"><div>{art("side_pair_r", "옆모습의 윤곽이 다른 시아와 X2", "16/9", "다시 만드는 옆모습")}</div><div>{art("z_side_r", "옆구리 확대 — 윤곽이 다른 여성과 X2", "16/9", "다시 만드는 옆구리")}</div></div>
+<div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭과 <b>옆에서 본 두께</b> → ② 목·어깨·가슴·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
-<div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 시아의 폭은 그림 시트에서 재어 키 163cm로 바꾼 어림값이고, X2는 남성 평균을 썼습니다. 목과 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
+<div class="limit"><b>주의할 점</b> — 폭은 미군 6,068명을 잰 평균이고, 옆에서 본 두께는 같은 조사의 가운뎃값입니다, 운동선수 연구는 몸집이 큰 선수 31명의 결과입니다. 사람마다 차이가 커서 어깨가 넓은 여성도, 골반이 넓은 남성도 있습니다. 시아의 폭은 그림 시트에서 재어 키 163cm로 바꾼 어림값이고, X2는 남성 평균을 썼습니다. 목과 팔다리의 윤곽은 그림용으로 고른 값입니다.</div>
 {quiz("여성의 근육 100과 남성의 근육 50을 나란히 그렸습니다. 알맞은 그림은?", ["여성은 근육의 선이 더 많고, 남성은 어깨가 여전히 더 넓다", "여성의 어깨가 남성의 두 배로 넓다", "두 사람의 윤곽이 똑같다"], 0, "근육의 정도는 선과 굴곡을 바꾸고, 뼈대의 폭은 거의 바꾸지 않습니다.", "실험에서 '시아 본인의 체형으로'를 고르고 폭 재기를 켜 보세요.")}
 </div></section>"""
 def flow(cur=None):
@@ -127,7 +141,7 @@ def build_index():
         im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">'
         inn = f'{im}<span class="n">{n}장 · {E(w)}</span><h3>{E(t)}</h3><p>{E(q)}</p>'
         cards += f'<a class="card c19" href="{FILES[n]}">{inn}</a>' if n in FILES else f'<div class="card c19 soon">{inn}<small>준비 중</small></div>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~4장과 특별편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(1~9장과 특별편 공개)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>
@@ -219,7 +233,7 @@ CSS = """
 if __name__ == "__main__":
     base = open(os.path.join(ROOT, "assets", "lab.css"), encoding="utf-8").read().split("\n/* 19편 추가 */")[0]
     open(os.path.join(ROOT, "assets", "lab.css"), "w", encoding="utf-8").write(base + CSS)
-    write("assets/panels.js", "\n".join(open(os.path.join(ROOT, "build", f + ".js"), encoding="utf-8").read() for f in ("js_base", "js_tools", "js_fig", "js_xbody", "js_duel", "js_body", "js_tail", "js_fit")))
+    write("assets/panels.js", "\n".join(open(os.path.join(ROOT, "build", f + ".js"), encoding="utf-8").read() for f in ("js_base", "js_tools", "js_fig", "js_xbody", "js_duel", "js_body", "js_team", "js_tail", "js_fit")))
     for P in PARTS: build_part(P)
     build_index()
     build_muscle()

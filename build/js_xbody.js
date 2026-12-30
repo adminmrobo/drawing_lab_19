@@ -3,21 +3,21 @@
    하루 자리는 X1, 시아 자리는 X2, 모아 자리는 X3가 대신 선다. */
 var XW={haru:1,sia:2,moa:3,teacher:2,doctor:3,x1:1,x2:2,x3:3};
 var XD={body:'#46527f',dark:'#1a2040',seam:'#aab6e2',lite:'#5d6b9e',head:'#39436c'},XL={body:'#dfe5f2',dark:'#4a5368',seam:'#8a97b8',lite:'#eef1f8',head:'#fff1e6'},XF='#ffffff';
-var HAIR={haru:'#f4a9c4',sia:'#2b2f3a',moa:'#cdb08a'};
+var HAIR={haru:'#f4a9c4',sia:'#2b2f3a',moa:'#cdb08a',teacher:'#39406b'};
 function catm(pts){var n=pts.length,d='M'+P2(pts[0][0],pts[0][1]);for(var i=0;i<n;i++){var a=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n],e=pts[(i+2)%n];d+=' C'+P2(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6)+' '+P2(c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6)+' '+P2(c[0],c[1]);}return d+'Z';}
 /* 여러 굵기를 매끈하게 잇는 팔다리의 바깥선 */
 function sleeve(P,R){var L=[],Q=[],n=P.length;for(var i=0;i<n;i++){var a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],t=Math.atan2(b[1]-a[1],b[0]-a[0]),x=-Math.sin(t),y=Math.cos(t);L.push([P[i][0]+x*R[i],P[i][1]+y*R[i]]);Q.unshift([P[i][0]-x*R[i],P[i][1]-y*R[i]]);}return catm(L.concat(Q));}
-function fighter(s,o){var XC=o.light?XL:XD;var p=fpts(o),H=p.H,sil=o.sil,x=o.light?0:(XW[o.who]||1),g=el('g',{opacity:o.op==null?1:o.op},s);
+function fighter(s,o){var XC=o.light?XL:XD,man=o.who==='x2'&&!o.light,ak=man?1.22:.95,lk0=man?1.1:1;var p=fpts(o),H=p.H,sil=o.sil,x=o.light?0:(XW[o.who]||1),g=el('g',{opacity:o.op==null?1:o.op},s);
   var B=sil?(o.silc||BC.sil):XC.body,D=sil?B:XC.dark,bk=o.back||[],hide=o.hide||[],fd=o.fd||{},cv=(o.curve||0)*H,lw=Math.max(1.4,H*.045);
   function shape(d,w){el('path',{d:d,fill:B,stroke:D,'stroke-width':w==null?lw:w,'stroke-linejoin':'round'},g);}
   function dot(c,r){el('circle',{cx:c[0],cy:c[1],r:r,fill:B},g);}
   function seam(pts,w,bent){if(sil)return;pth(g,'M'+P2(pts[0][0],pts[0][1])+(pts.length>2?(bent?' L':' Q')+P2(pts[1][0],pts[1][1])+(bent?' L':' ')+P2(pts[2][0],pts[2][1]):' L'+P2(pts[1][0],pts[1][1])),{stroke:XC.seam,w:w||Math.max(.8,H*.022),op:.75});}
   function arm(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],aw=H*.27;taper(g,L[0],L[1],aw*z[0],aw*z[1],B,sil);taper(g,L[1],L[2],aw*z[1],aw*z[2],B,sil);dot(L[1],aw*z[1]/2-.6);fist(g,L[2],H*.2*z[3],sil?B:XC.lite,D,o.open&&o.open[k]);return;}
     var hc=md(L[2],L[3],.6);fist(g,hc,H*.155,B,D,o.open&&o.open[k]);
-    shape(sleeve([L[0],md(L[0],L[1],.35),md(L[0],L[1],.75),L[1],md(L[1],L[2],.3),md(L[1],L[2],.75),L[2]],[H*.135,H*.135,H*.112,H*.1,H*.108,H*.085,H*.07]));dot(L[2],H*.066);seam([md(L[0],L[1],.15),L[1],md(L[1],L[2],.9)],0,1);}
+    shape(sleeve([L[0],md(L[0],L[1],.35),md(L[0],L[1],.75),L[1],md(L[1],L[2],.3),md(L[1],L[2],.75),L[2]],[H*.135,H*.135,H*.112,H*.1,H*.108,H*.085,H*.07].map(function(q){return q*ak;})));dot(L[2],H*.066*ak);seam([md(L[0],L[1],.15),L[1],md(L[1],L[2],.9)],0,1);}
   function leg(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],w=H*.36;taper(g,L[0],L[1],w*z[0],w*z[1],B,sil);taper(g,L[1],L[2],w*z[1],w*z[2],B,sil);dot(L[1],w*z[1]/2-.6);el('ellipse',{cx:L[2][0],cy:L[2][1],rx:H*.2*z[3],ry:H*.3*z[3],fill:sil?B:XC.lite,stroke:D,'stroke-width':lw},g);return;}
     footShape(g,L[2],H,fd[k]||(k==='ll'?-1:1),B,D);
-    shape(sleeve([L[0],md(L[0],L[1],.25),md(L[0],L[1],.65),L[1],md(L[1],L[2],.28),md(L[1],L[2],.65),L[2]],[H*.24,H*.255,H*.195,H*.145,H*.16,H*.115,H*.082]));dot(L[2],H*.076);seam([md(L[0],L[1],.2),L[1],md(L[1],L[2],.92)],0,1);}
+    shape(sleeve([L[0],md(L[0],L[1],.25),md(L[0],L[1],.65),L[1],md(L[1],L[2],.28),md(L[1],L[2],.65),L[2]],[H*.24,H*.255,H*.195,H*.145,H*.16,H*.115,H*.082].map(function(q){return q*lk0;})));dot(L[2],H*.076*lk0);seam([md(L[0],L[1],.2),L[1],md(L[1],L[2],.92)],0,1);}
   /* 리본으로 묶은 옆머리(X1)와 바람 실험용 긴 머리카락 */
   var windy=o.hf!=null||o.hl!=null,hcol=sil?B:(o.light?HAIR[o.who]||'#777':'#2b2f45');
   if(windy){var hl=(o.hl||1.9)*H,hf=o.hf||0,r=[p.hd[0],p.hd[1]-H*.25],e=pol(r,hl,hf),m=pol(r,hl*.5,hf*.7),q=pol([0,0],H*.3,hf*.7+90);
@@ -28,13 +28,20 @@ function fighter(s,o){var XC=o.light?XL:XD;var p=fpts(o),H=p.H,sil=o.sil,x=o.lig
   var n0=md(p.ch,p.nk,.45),ax=[p.pel[0]-p.ch[0],p.pel[1]-p.ch[1]],T=Math.hypot(ax[0],ax[1])||1,dn=[ax[0]/T,ax[1]/T],sx=[(p.sR[0]-p.sL[0]),(p.sR[1]-p.sL[1])],S=Math.hypot(sx[0],sx[1])||1;sx=[sx[0]/S,sx[1]/S];var hx=[p.hR[0]-p.hL[0],p.hR[1]-p.hL[1]],Hh=Math.hypot(hx[0],hx[1])||1;hx=[hx[0]/Hh,hx[1]/Hh];
   function at(c,u,a,b){return [c[0]+u[0]*a*H+dn[0]*b*H,c[1]+u[1]*a*H+dn[1]*b*H];}
   var mid=md(p.ch,p.pel,.62),ux=[(sx[0]+hx[0])/2,(sx[1]+hx[1])/2],w0=[mid[0]+cv,mid[1]],rib=md(p.ch,p.pel,.28);rib=[rib[0]+cv*.45,rib[1]];
-  var tor=[at(n0,sx,-.115,0),at(p.sL,sx,.1,-.13),at(p.sL,sx,-.06,-.02),at(p.sL,sx,.03,.26),at(rib,sx,-.52,0),at(w0,ux,-.37,0),at(p.hL,hx,-.18,-.12),at(p.hL,hx,-.23,.2),at(p.pel,hx,-.2,.42),at(p.pel,hx,0,.36),at(p.pel,hx,.2,.42),at(p.hR,hx,.23,.2),at(p.hR,hx,.18,-.12),at(w0,ux,.37,0),at(rib,sx,.52,0),at(p.sR,sx,-.03,.26),at(p.sR,sx,.06,-.02),at(p.sR,sx,-.1,-.13),at(n0,sx,.115,0)];
+  /* 남녀의 몸통: 옆을 볼 때(o.side) 여성은 가슴 앞이 나오고 허리가 들어가며, 남성은 가슴통이 높고 두껍고 허리선이 곧다 */
+  function half(k){var S=k<0?p.sL:p.sR,h=k<0?p.hL:p.hR,fr=o.side&&k===o.side,q;
+    var top=man?[at(S,sx,-k*.1,-.17),at(S,sx,k*.12,-.02),at(S,sx,k*.02,.26)]:[at(S,sx,-k*.1,-.13),at(S,sx,k*.05,-.02),at(S,sx,-k*.03,.24)];
+    if(o.side)q=man?(fr?[at(rib,sx,k*.62,-.16),at(rib,sx,k*.55,.3),at(w0,ux,k*.44,0),at(h,hx,k*.12,-.1),at(h,hx,k*.15,.2)]:[at(rib,sx,k*.58,0),at(w0,ux,k*.42,0),at(h,hx,k*.17,-.1),at(h,hx,k*.22,.2)])
+      :(fr?[at(rib,sx,k*.5,-.2),at(rib,sx,k*.7,.12),at(rib,sx,k*.5,.4),at(w0,ux,k*.31,.05),at(h,hx,k*.13,-.12),at(h,hx,k*.17,.2)]:[at(rib,sx,k*.46,0),at(w0,ux,k*.29,0),at(h,hx,k*.24,-.1),at(h,hx,k*.33,.2)]);
+    else q=man?[at(rib,sx,k*.6,0),at(w0,ux,k*.45,0),at(h,hx,k*.14,-.12),at(h,hx,k*.17,.2)]:[at(rib,sx,k*.48,0),at(w0,ux,k*.33,0),at(h,hx,k*.19,-.12),at(h,hx,k*.25,.2)];
+    return top.concat(q,[at(p.pel,hx,k*.2,.42)]);}
+  var tor=[at(n0,sx,-.115,0)].concat(half(-1),[at(p.pel,hx,0,.36)],half(1).reverse(),[at(n0,sx,.115,0)]);
   shape(catm(tor));
   /* 다리와 이어지는 곳의 선을 살로 덮어 한 덩어리로 */
   ['ll','rl'].forEach(function(k){if(bk.indexOf(k)<0&&hide.indexOf(k)<0&&!(o.wide&&o.wide[k])){var L=p[k];el('path',{d:sleeve([md(p.pel,L[0],.75),L[0],md(L[0],L[1],.14),md(L[0],L[1],.26)],[H*.1,H*.2,H*.215,H*.215]),fill:B},g);}});
   if(!sil){var cw=[w0[0],w0[1]],nb=at(p.ch,sx,0,.02);seam([nb,[cw[0]+(cw[0]-(nb[0]+p.pel[0])/2),cw[1]],at(p.pel,hx,0,.2)]);seam([at(p.hL,hx,-.1,.02),at(p.pel,hx,0,.3),at(p.hR,hx,.1,.02)]);}
   ['la','ra'].forEach(function(k){if(bk.indexOf(k)>=0||hide.indexOf(k)>=0)return;arm(k);if(!(o.wide&&o.wide[k])){var L=p[k],i=k==='la'?1:-1;el('path',{d:sleeve([at(L[0],sx,i*.12,.05),L[0],md(L[0],L[1],.18)],[H*.1,H*.115,H*.118]),fill:B},g);}});
-  shape(sleeve([md(p.ch,p.nk,.1),md(p.ch,p.nk,.9),md(p.nk,p.hd,.5)],[H*.13,H*.105,H*.11]),lw*.8);dot(md(p.ch,p.nk,.05),H*.12);
+  shape(sleeve([md(p.ch,p.nk,.1),md(p.ch,p.nk,.9),md(p.nk,p.hd,.5)],[H*.13*ak,H*.105*ak,H*.11*ak]),lw*.8);dot(md(p.ch,p.nk,.05),H*.12);
   /* 머리 */
   var hg=el('g',{transform:'rotate('+p.ht+' '+p.hd[0]+' '+p.hd[1]+')'},g),c=p.hd,w=H*.78,h=H,lk=(o.look||0)*w*.12,hc2=sil?B:XC.head;
   if(x===3)[-1,1].forEach(function(k){poly(hg,[[c[0]+k*w*.12,c[1]-h*.42],[c[0]+k*w*.46,c[1]-h*.72],[c[0]+k*w*.5,c[1]-h*.18]],hc2,D,lw);});

@@ -6,7 +6,7 @@ function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
 function dega(a,b){return Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI;}
 function ik(a,t,L1,L2,sg){var d=clamp(dist(a,t),Math.abs(L1-L2)+1,L1+L2-.01),b=dega(a,t),A=Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1))*180/Math.PI,a1=b+sg*A,e=pol(a,L1,a1),w=pol(a,d,b);return [a1,dega(e,w)];}
 /* o: who dir(1=오른쪽을 봄) px py(골반) lean sw hw ff rf(앞발·뒷발 발목 [x,y]) fh rh(앞손·뒷손 주먹 자리) */
-function duelist(s,o){var H=o.H||36,d=o.dir,F=d>0?'r':'l',R=d>0?'l':'r',male=o.who==='x2',q={who:o.who,light:!male,H:H,x:o.px,y:o.py,lean:o.lean||0,sh:o.sh||0,hp:o.hp||0,head:o.head||0,sw:o.sw==null?(male?.62:.6):o.sw,hw:o.hw==null?(male?.34:.4):o.hw,look:d*(o.look==null?1.6:o.look),face:o.face||'calm',fd:{ll:o.fdr&&d<0?o.fdr:d,rl:d},back:o.back||[R+'a',R+'l'],open:o.open||null,curve:o.curve||0};
+function duelist(s,o){var H=o.H||36,d=o.dir,F=d>0?'r':'l',R=d>0?'l':'r',male=o.who==='x2',q={who:o.who,light:!male,H:H,x:o.px,y:o.py,lean:o.lean||0,sh:o.sh||0,hp:o.hp||0,head:o.head||0,sw:o.sw==null?(male?.62:.6):o.sw,hw:o.hw==null?(male?.34:.4):o.hw,look:d*(o.look==null?1.6:o.look),face:o.face||'calm',fd:{ll:o.fdr&&d<0?o.fdr:d,rl:d},side:d,back:o.back||[R+'a',R+'l'],open:o.open||null,curve:o.curve||0};
   if(!male){q.hf=o.hf==null?-6*d:o.hf;q.hl=o.hl||2.3;}
   var p0=fpts(q),S={r:'sR',l:'sL'},Hh={r:'hR',l:'hL'};
   function legTo(k,t){q[k+'l']=ik(p0[Hh[k]],t,1.72*H,1.68*H,d*(o.kn||1));}
