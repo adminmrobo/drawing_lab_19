@@ -1,7 +1,7 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 import os,glob
-PAGES=["index.html","01_distance.html","02_attack_line.html","03_moment.html","04_reaction.html","05_grab.html","06_weapon.html","07_clash.html","08_background.html","09_team.html","muscle.html","camera.html","video.html"]
+PAGES=["index.html","01_distance.html","02_attack_line.html","03_moment.html","04_reaction.html","05_grab.html","06_weapon.html","07_clash.html","08_background.html","09_team.html","10_four_cuts.html","11_failure_lab.html","12_practice.html","muscle.html","camera.html","video.html"]
 async def main(shots=False):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])

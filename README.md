@@ -1,4 +1,4 @@
-# 구조 먼저 그리기 연구실 19 · 격투·전투 편 (제작 중)
+# 구조 먼저 그리기 연구실 19 · 격투·전투 편
 
 핵심 질문: **"왜 이 그림은 때리는 척하는 것처럼 보일까?"**
 
@@ -6,8 +6,8 @@
 
 또 하나의 주제는 **남녀의 근육**입니다. 같은 동작에서 어느 근육이 일하는지, 여성과 남성의 몸에서 어떻게 보이는지 견줍니다.
 
-- 페이지: [목차](https://adminmrobo.github.io/drawing_lab_19/) · 1장 거리(`01_distance.html`) · 2장 공격의 길(`02_attack_line.html`) · 3장 순간(`03_moment.html`) · 4장 맞은 몸(`04_reaction.html`) · 5장 잡기(`05_grab.html`) · 6장 무기(`06_weapon.html`) · 7장 맞부딪힘(`07_clash.html`) · 8장 배경의 힘(`08_background.html`) · 9장 여럿(`09_team.html`) · 특별편 근육의 정도 0~100(`muscle.html`) · 촬영편 한 동작 일곱 카메라(`camera.html`) · 동영상편(`video.html`, 영상은 `assets/video`). 10~12장은 준비 중
-- 빌드와 점검: `python3 build/build.py` → `python3 build/check_numbers.py` → 로컬 서버(8765)를 켜고 `python3 build/check_pages.py`
+- 페이지: [목차](https://adminmrobo.github.io/drawing_lab_19/) · 1장 거리(`01_distance.html`) · 2장 공격의 길(`02_attack_line.html`) · 3장 순간(`03_moment.html`) · 4장 맞은 몸(`04_reaction.html`) · 5장 잡기(`05_grab.html`) · 6장 무기(`06_weapon.html`) · 7장 맞부딪힘(`07_clash.html`) · 8장 배경의 힘(`08_background.html`) · 9장 여럿(`09_team.html`) · 10장 네 장면(`10_four_cuts.html`) · 11장 실패 실험실(`11_failure_lab.html`) · 12장 실전 연습장(`12_practice.html`) · 특별편 근육의 정도 0~100(`muscle.html`) · 촬영편 한 동작 일곱 카메라(`camera.html`) · 동영상편(`video.html`, 영상은 `assets/video`).
+- 빌드와 점검: `python3 build/build.py` → `python3 build/check_numbers.py` → 로컬 서버(8765)를 켜고 `python3 build/check_pages.py` → `python3 build/check_booths.py`(연습장 판정)
 - 페르소나 검토: [docs/persona_review.md](docs/persona_review.md)
 - 그림 요청문 첫 묶음 30장(X2 시트 1, 남녀 근육 비교 2, 던지기 1, 화풍 비교 1, 표지 13, 1·2장 본문과 비교 12): [docs/gpt_jobs/jobs_01.jsonl](docs/gpt_jobs/jobs_01.jsonl)
 - 둘째 묶음 30장(부위 확대 5, 근육의 정도 0~100 열네 장, 3·4장 본문 8, 무기 시트 1, 표지 고치기 2): [docs/gpt_jobs/jobs_02.jsonl](docs/gpt_jobs/jobs_02.jsonl)
@@ -21,3 +21,4 @@
 
 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 저작권자 안상선
 - 일곱째·여덟째 묶음 각 30장(촬영편 동작 8 × 카메라 7, 옆모습 다시, 5장 메치기 다시): [07](docs/gpt_jobs/jobs_07.jsonl) · [08](docs/gpt_jobs/jobs_08.jsonl)
+- 열한째 묶음 30장(10장 네 장면, 11장 실패와 고침, 12장 연습장 장면, 채색 완성 그림, 하루의 뛰어 차기 다시): [docs/gpt_jobs/jobs_11.jsonl](docs/gpt_jobs/jobs_11.jsonl) — 그림을 기다리는 중
