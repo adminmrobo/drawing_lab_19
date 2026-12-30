@@ -1,0 +1,16 @@
+첨부한 start.png를 첫 장면, end.png를 마지막 장면으로 고정해서 동영상 1개를 만들어 줘.
+- 방식: 이미지로 동영상 만들기(첫 장면과 마지막 장면 지정)
+- 모델: Kling 4.0 (없으면 Veo 3.1)
+- 길이 5초(Veo면 4초), 가로 16:9
+- 두 그림을 새로 그리거나 고치지 말고 그대로 쓸 것
+- 아래 영어 문장을 바꾸지 말고 프롬프트로 넣을 것
+
+Motion: Sia's fist stays in contact with X2's open palm the whole time. Starting from the floor, her rear leg pushes and slides back, then her hips turn, then her shoulders turn, and her face turns toward X2; the force travels foot, hip, shoulder, fist in that order. X2's palm gives way a little and his arm absorbs the push.
+Timing: one smooth wave from the foot to the fist.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Each person keeps the same face, hair, clothes, body shape and size. Exactly two people, each with two arms and two legs; limbs never merge, melt or swap between bodies.
+A friendly sports sparring match between adults: controlled contact, no blood, no injury. No text, captions or logos.
+Sound: soft pencil scratching, bare feet on a wooden floor, cloth rustle. No music, no speech.
+
+Avoid: camera movement, zoom, cut, extra people, extra arms or legs, merged limbs, changing clothes, changing hair, photorealistic skin, 3D render, color background, text, logo, blood

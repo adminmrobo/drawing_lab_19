@@ -1,0 +1,15 @@
+첨부한 그림 3장을 인물 참고 그림으로 써서 동영상 1개를 만들어 줘.
+- 모델: Kling 4.0 (여러 장면 기능 사용)
+- 길이 15초, 가로 16:9
+- 아래 영어 문장을 바꾸지 말고 프롬프트로 넣을 것
+
+Reference 1 shows Haru (long pink hair, two round buns, one navy streak in the bangs), Sia (long straight black hair) and Moa (long wavy ash-brown hair, one white ribbon over her left ear). Reference 2 shows the Drawing Teacher (chin-length dark navy bob). Reference 3 shows X1 (dark navy silhouette figure, big hot-pink ribbon, side ponytail). Use them for faces, hair and body shapes only.
+All wear the same gym wear: light-gray cropped athletic tank top, dark-gray mid-thigh training shorts, barefoot.
+Style: clean full-color anime, crisp lineart, two-tone cel shading, plain white studio with a soft floor shadow.
+Shot 1 (0-3s): wide shot, the five women stand side by side in this order from left to right: Haru, Sia, Moa, the Drawing Teacher, X1. They roll their shoulders together.
+Shot 2 (3-6s): Haru and Sia. Haru sinks into a front lunge while Sia bends one arm and makes a firm fist with a calm face.
+Shot 3 (6-9s): Moa and X1. Moa bends to the side with one arm over her head while X1 stretches one arm straight back.
+Shot 4 (9-12s): the Drawing Teacher puts her hands on her waist and takes a deep breath, then excitedly pulls a yellow pencil from behind her ear.
+Shot 5 (12-15s): wide shot again, all five step into a guard stance at the same time and hold still.
+All are adults with adult proportions of about 7 heads. Ordinary warm-up exercises, neutral camera at chest height, no close-ups of the body, not sexual. No text or logos.
+Sound: light footsteps, breathing, cloth rustle. No music, no speech.

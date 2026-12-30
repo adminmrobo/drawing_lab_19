@@ -1,0 +1,122 @@
+06번 묶음의 fs_<부위>_soft.png를 첫 장면, fs_<부위>_hard.png를 마지막 장면으로 올립니다.
+같은 자세에서 힘이 들어가는 순간이 영상이 됩니다. 길이는 4~5초입니다.
+
+==============================
+모아 · 목과 어깨   (fs_neck_soft.png → fs_neck_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the shoulders lift and the trapezius and deltoids tighten. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+시아 · 팔   (fs_arm_soft.png → fs_arm_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the fist closes harder, the elbow bends a little more and the biceps rises. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+X1 · 위팔 뒤   (fs_triceps_soft.png → fs_triceps_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the arm locks straight and the triceps forms a horseshoe shape. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+작화선생 · 아래팔과 손   (fs_forearm_soft.png → fs_forearm_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the hands twist the towel tighter and the forearm muscles and wrist tendons stand out. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+시아 · 등   (fs_back_soft.png → fs_back_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the arms stretch higher and the muscles around the shoulder blades slide and tighten. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+모아 · 옆구리   (fs_side_soft.png → fs_side_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then the side bend deepens slightly and the obliques tighten in slanted lines. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+작화선생 · 배   (fs_belly_soft.png → fs_belly_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then she breathes out slowly and the abdominal muscles tighten one after another from top to bottom. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+하루 · 허벅지   (fs_thigh_soft.png → fs_thigh_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then she sinks a little deeper into the lunge and the front thigh tightens above the knee. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+하루 · 종아리   (fs_calf_soft.png → fs_calf_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then she rises higher on her toes and the two heads of the calf separate. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly one person, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
+
+==============================
+다섯 명 모두 · 전신   (fs_all_soft.png → fs_all_hard.png)
+==============================
+Start on the first frame and finish exactly on the last frame.
+Motion: the pose stays almost the same. First a calm breath, then one after another from left to right, each woman tenses her own muscles. The smooth outline slowly gains firm curves, the pencil hatching grows darker along the working muscle, and she holds the tension for a moment.
+Timing: one second relaxed, two seconds tensing, one second hold.
+Locked camera, no zoom, no pan, one continuous shot, no cuts.
+Keep the hand-drawn graphite pencil look on white paper from the first frame to the last: same line thickness, same hatching, same accent colors, plain white background. It moves like a finished pencil animation, not like live action or 3D.
+Exactly five people, same face, hair, clothes and body; natural anatomy, no swelling or morphing of bones.
+An adult athlete in gym wear in a figure-drawing lesson, neutral camera, not sexual. No text or logos.
+Sound: quiet breathing and soft pencil scratching. No music, no speech.
