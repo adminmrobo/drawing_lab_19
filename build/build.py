@@ -163,7 +163,7 @@ def board():
     c = "".join(f'<div>{art(k, JOBS[k]["alt"], "16/9", f"{i}. {w} — {z}")}</div>' for i, (k, z, cm, r, w) in enumerate(SB, 1))
     t = "".join(f"<tr><td>{i}</td><td>{E(w)}</td><td>{E(z)}</td><td>{E(cm)}</td><td>{E(r)}</td></tr>" for i, (k, z, cm, r, w) in enumerate(SB, 1))
     pr = "".join(f'<div class="promptbox"><b>{i}. {E(w)}</b><details><summary>프롬프트 펼치기</summary><pre>{E(JOBS[k]["prompt"])}</pre></details><button type="button" class="btn copy">복사하기</button></div>' for i, (k, z, cm, r, w) in enumerate(SB, 1))
-    return f"""<section class="room" id="board"><div class="wrap"><div class="roomno">10장 · 모아 보기</div><h2>모아와 X2의 한 판, 네 장면</h2><p class="muted">세 단계를 모두 넣은 네 장입니다. 모아는 늘 왼쪽에 있고, 장면마다 크기와 카메라 높이가 다릅니다.</p><div class="four">{c}</div>{talk(SBTALK)}
+    return f"""<section class="room" id="board"><div class="wrap"><div class="roomno">10장 · 모아 보기</div><h2>모아와 X2의 한 판, 네 장면</h2><p class="muted">세 단계를 모두 넣은 네 장입니다. 모아는 늘 왼쪽에 있고, 장면마다 크기와 카메라 높이가 다릅니다.</p><div class="four">{c}</div>{talk(SBTALK)}<p class="res"><b>실제 결과</b> — 좌우, 크기, 카메라 높이는 부탁한 대로입니다. 그런데 <b>모아의 머리 모양이 장면마다 다릅니다.</b> ①은 뒤로 풀어 내렸고 ②~④는 위로 묶었습니다. 하루에게만 있는 한 가닥 솟은 머리도 붙었습니다. ③에서는 앞발을 크게 해 달라고 했는데 뒷발이 크게 나왔습니다.</p>{talk(SBFIX)}<div class="pair"><div>{art("body_moa", "머리를 묶은 모아의 체형 시트", "16/9", "붙였던 시트 — 머리까지 따라왔다")}</div><div>{art("body_moa_nohead", "목 위를 지운 모아의 체형 시트", "16/9", "고친 시트 — 몸만 남겼다")}</div></div><p>붙인 그림에 있는 것은 부탁하지 않아도 따라올 수 있습니다. 따라오면 안 되는 것은 <b>문장으로 막기보다 그림에서 지우는 편</b>이 확실합니다. 고친 시트로 다시 만드는 중입니다. <a href="assets/refs/sheet_body_moa_nohead.webp" download>고친 시트 내려받기</a></p>
 <div class="tbl"><table><thead><tr><th></th><th>장면</th><th>크기</th><th>카메라</th><th>맡은 일</th></tr></thead><tbody>{t}</tbody></table></div>
 <div class="box"><h4>네 장에 똑같이 넣는 문장</h4><div class="promptbox"><pre>One shot of a four-shot sequence; keep the people identical in every shot. SCREEN DIRECTION: Moa is always on the left looking right, the man always on the right looking left.</pre><button type="button" class="btn copy">복사하기</button></div></div>{pr}</div></section>"""
 def page_top(n, title, desc, kick, lead, links):
@@ -181,7 +181,7 @@ def build_fail():
 <section class="room" id="fails"><div class="wrap"><h2>실패 여덟 장</h2><p class="muted">고치기 전과 뒤를 나란히 놓았습니다. 1·2·3·4·6번은 일부러 틀리게 부탁한 그림입니다.</p>"""
     for i, (t, a, b, who, q, w, u, l, en) in enumerate(FAILS, 1):
         s += f"""<div class="failcard" id="f{i}"><h3>{i}. {E(t)}</h3><p><b>물어볼 말</b> — {E(q)}</p><div class="pair"><div>{art(a, JOBS[a]['alt'], '16/9', '고치기 전')}</div><div>{art(b, JOBS[b]['alt'], '16/9', '고친 뒤')}</div></div><p>{E(w)} <a href="{u}">{E(l)}에서 다시 보기</a></p><div class="promptbox"><b>고친 문장</b><pre>{E(en)}</pre><button type="button" class="btn copy">복사하기</button></div></div>"""
-    s += f"""<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4>{talk(F_AI)}<p>AI가 실수를 알아서 고쳐 그리는 일도 있습니다. 틀리게 부탁했는데 멀쩡한 그림이 나올 수도 있으니 받은 그림을 보고 판단합니다.</p></div>
+    s += f"""<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4>{talk(F_AI)}<p>이번에는 일부러 틀리게 부탁한 다섯 장이 모두 부탁한 대로 틀리게 나왔습니다. 하지만 AI가 실수를 알아서 고쳐 그리는 일도 있습니다. 받은 그림을 보고 판단합니다.</p></div>
 <div class="limit"><b>주의할 점</b> — 여덟 가지는 이 편을 만들며 자주 만난 실수를 모은 것입니다. 모든 실수를 담지는 못했습니다. 웃기려고, 또는 꿈처럼 보이려고 일부러 어긋나게 그리는 작품도 있습니다.</div></div></section>
 <section id="sum"><div class="wrap"><h2>11장 정리</h2>{talk(F_JUDGE)}<div class="tbl"><table><thead><tr><th>실패</th><th>먼저 볼 곳</th></tr></thead><tbody>{''.join(f'<tr><td><a href="#f{i}">{E(f[0])}</a></td><td>{E(f[4])}</td></tr>' for i, f in enumerate(FAILS, 1))}</tbody></table></div></div></section>
 <section id="outro"><div class="wrap"><h2>다음으로</h2>{talk(F_OUT)}<div class="next"><a href="{FILES[10]}">← 10장</a><a href="{FILES[12]}">12장 실전 연습장 →</a></div></div></section>"""
@@ -210,7 +210,7 @@ def build_index():
         im = f'<img src="assets/img/cover_{n:02d}.webp" alt="" width="1600" height="900" loading="lazy">'
         inn = f'{im}<span class="n">{n}장 · {E(w)}</span><h3>{E(t)}</h3><p>{E(q)}</p>'
         cards += f'<a class="card c19" href="{FILES[n]}">{inn}</a>' if n in FILES else f'<div class="card c19 soon">{inn}<small>준비 중</small></div>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 만드는 중(12장, 특별편, 촬영편, 동영상편 공개 · 그림 일부 준비 중)</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">그리기와 렌더링 · 열아홉 번째 편 · 12장 + 특별편, 촬영편, 동영상편</span><h1>구조 먼저 그리기 연구실 19<br>격투·전투 편</h1>
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>

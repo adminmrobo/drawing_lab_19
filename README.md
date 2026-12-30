@@ -21,4 +21,5 @@
 
 글 · 안상선 ((주)M-Robo 대표) · 캐릭터 저작권자 안상선
 - 일곱째·여덟째 묶음 각 30장(촬영편 동작 8 × 카메라 7, 옆모습 다시, 5장 메치기 다시): [07](docs/gpt_jobs/jobs_07.jsonl) · [08](docs/gpt_jobs/jobs_08.jsonl)
-- 열한째 묶음 30장(10장 네 장면, 11장 실패와 고침, 12장 연습장 장면, 채색 완성 그림, 하루의 뛰어 차기 다시): [docs/gpt_jobs/jobs_11.jsonl](docs/gpt_jobs/jobs_11.jsonl) — 그림을 기다리는 중
+- 열한째 묶음 30장(10장 네 장면, 11장 실패와 고침, 12장 연습장 장면, 채색 완성 그림, 하루의 뛰어 차기 다시): [docs/gpt_jobs/jobs_11.jsonl](docs/gpt_jobs/jobs_11.jsonl)
+- 열두째 묶음 10장(10장 그림 다시. 모아의 머리를 하나로): [docs/gpt_jobs/jobs_12.jsonl](docs/gpt_jobs/jobs_12.jsonl) — 그림을 기다리는 중 · 11번 검수: [docs/img_check_11.md](docs/img_check_11.md)
