@@ -16,7 +16,7 @@ def build_camera(write, kg, footer, AUTHOR):
     acts = "".join(f'<tr><td>{i}</td><th>{E(WHO[a[1]][0])}</th><td>{E(a[2])}</td><td>{E(KO[a[0]][0])}</td><td>{E(a[4][0])}</td><td>{E(a[5][0])}</td></tr>' for i, a in enumerate(A, 1))
     n = len(D["have"])
     s = head(f"{SERIES} 촬영편 — 한 동작, 일곱 대의 카메라", "여덟 가지 동작을 일곱 카메라로 찍고, 네 장을 골라 한 장면으로 잇습니다.", "og_index.jpg", "camera.html")
-    s += nav([("#cams", "카메라"), ("#acts", "동작"), ("#set", "촬영장"), ("#cut", "장면 잇기"), ("08_background.html#s3", "카메라 높이"), ("index.html", "목차")])
+    s += nav([("#cams", "카메라"), ("#acts", "동작"), ("#set", "촬영장"), ("#learn", "알게 된 것"), ("#cut", "장면 잇기"), ("08_background.html#s3", "카메라 높이"), ("index.html", "목차")])
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">촬영편 · 한 사람씩 · 동작 여덟 가지</span><h1>한 동작, 일곱 대의 카메라</h1><p class="lead">같은 주먹도 발밑에서 찍으면 무섭고, 눈만 크게 찍으면 이야기가 됩니다. 자세는 멈춰 두고 카메라만 옮깁니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("한 사람의 동작 하나를 일곱 곳에서 찍고, 주먹과 표정은 크게 확대합니다.", "좋은 자세를 옆에서만 보여 주면 네 장을 이어도 같은 그림 네 장입니다.", "만화의 한 쪽, 짧은 영상의 장면 나누기, AI 그림에서 카메라만 바꿀 때 씁니다.", ABBR)}
@@ -29,13 +29,24 @@ def build_camera(write, kg, footer, AUTHOR):
 <div class="ctrl"><label>동작 <select id="ca">{opt}</select></label></div><div class="tabs" id="cb"></div>
 <div id="cv"></div><svg id="cm" viewBox="0 0 440 150" role="img" aria-label="카메라의 자리. 왼쪽은 위에서 본 그림, 오른쪽은 옆에서 본 그림"></svg><div class="readout" id="cr" aria-live="polite"></div>
 <div class="promptbox"><b>이 그림을 만드는 프롬프트</b><details><summary>프롬프트 펼치기</summary><pre id="cp"></pre></details><button type="button" class="btn copy">복사하기</button></div></div>
-<p class="hint">만든 그림 {n}장 / 56장. 아직 없는 그림은 '그림 준비 중'으로 보이고, 카메라의 자리와 프롬프트는 지금도 볼 수 있습니다.</p>
+<p class="hint">그림 56장을 모두 만들었습니다. 정면 코앞과 표정 확대를 먼저 눌러 보세요.</p>
 <div class="box"><h4>만드는 차례</h4><ol><li>'옆에서 전신'을 먼저 만듭니다. 이 그림이 기준입니다.</li><li>기준 그림을 맨 앞에 붙이고 <b>"같은 순간, 카메라만 옮긴다"</b>고 적습니다.</li><li>새 그림에서 앞에 나온 손과 발이 기준과 같은 쪽인지 확인합니다. 앞에서 보면 왼쪽과 오른쪽이 뒤바뀌어 보이기 때문에 자주 틀립니다.</li></ol></div></div></section>
+<section class="room" id="learn"><div class="wrap"><h2>56장을 만들어 보고 알게 된 것</h2>
+<h3>확대는 두 가지 일을 한다</h3><div class="four">{"".join(art(f"cam_{a[0]}_{k}", f"{WHO[a[1]][0]}의 {(a[4] if k == 'part' else a[5])[0]}", "16/9", f"{WHO[a[1]][0]} · {(a[4] if k == 'part' else a[5])[0]}") for a, k in ((A[0], "part"), (A[2], "part"), (A[7], "part"), (A[6], "part"), (A[0], "face"), (A[2], "face"), (A[4], "face"), (A[3], "face")))}</div>
+<p>윗줄은 <b>힘이 어디서 끝나는지</b>, 아랫줄은 <b>왜 힘을 쓰는지</b>를 보여 줍니다. 같은 순간인데 하루는 신나고, 모아는 이를 악물고, X2는 말이 없습니다.</p>
+<h3>정면 코앞이 가장 세다</h3><div class="pair"><div>{art("cam_punch_base", "옆에서 본 하루의 곧은 주먹", "16/9", "옆에서 — 자세가 잘 보인다")}</div><div>{art("cam_punch_front", "보는 사람 쪽으로 뻗은 하루의 커다란 주먹", "16/9", "정면 코앞 — 맞을 것 같다")}</div></div>
+<p class="res"><b>실제 결과</b> — 자세도 근육도 그대로인데 느낌은 전혀 다릅니다. 앞에 있는 것이 크게 보인다는 9장 1단계의 원리 하나로 이렇게 됩니다. 주먹이 얼굴보다 커졌는데도 이상하지 않은 까닭은 팔과 몸이 차례로 작아지기 때문입니다.</p>
+<h3>틀린 그림도 있다</h3><div class="pair"><div>{art("cam_hammer_high", "위에서 본 모아. 뒤쪽 그늘에 발이 하나 더 있다", "16/9", "발이 몇 개일까요?")}</div><div>{art("cam_hook_back", "뒤에서 본 X2. 옆모습과 반대로 왼쪽을 향한다", "16/9", "뒤에서 본 X2 — 왼쪽을 향한다")}</div></div>
+<ul><li><b>발이 셋</b> — 위에서 본 모아의 그늘 속에 옅은 발이 하나 더 있습니다. 카메라가 높아지면 다리가 짧게 겹쳐 보여 AI가 자주 헷갈립니다. 발을 세어 봅니다.</li>
+<li><b>방향이 뒤집힘</b> — X2는 옆모습에서 오른쪽을 보고 치는데 뒷모습에서는 왼쪽을 향합니다. 이 두 장을 이으면 X2가 갑자기 돌아선 것처럼 보입니다. 하루, 시아, 모아의 뒷모습은 오른쪽을 지켰습니다.</li>
+<li><b>장식의 자리</b> — 작화선생의 연필과 모아의 리본은 왼쪽 귀에 있어야 합니다. 오른쪽을 보는 옆모습에서는 왼쪽 귀가 가려지는데, AI가 보이는 쪽 귀로 옮겨 그렸습니다. 모아는 앞에서 보면 다시 왼쪽 귀로 돌아갑니다.</li>
+<li><b>하루의 번이 셋</b> — 뒤에서 본 하루의 번이 세 개처럼 보입니다.</li></ul>
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>카메라를 옮긴 그림을 받으면 무엇부터 볼까요?</p><details><summary>답 보기</summary><p>① 손과 발의 수 ② 앞에 나온 손이 기준 그림과 같은 손인가 ③ 화면에서 향하는 쪽이 같은가 ④ 귀걸이, 리본, 연필이 같은 쪽에 있는가. 이 네 가지를 차례로 봅니다. 방향이 뒤집힌 그림은 좌우를 뒤집으면 쓸 수 있지만, 한쪽에만 있는 장식의 자리도 함께 뒤집힙니다.</p></details></div></div></section>
 <section class="room" id="cut"><div class="wrap"><h2>장면 잇기 — 네 장을 골라 이야기로</h2>{talk(T("모아:e15|네 장이면 이길 수 있어요?\\n초파리|멀리서 한 번, 가까이서 한 번. 크기를 섞으면 됩니다.\\n주판|표정 확대 네 장이면 감동 네 배!\\n작화|그건 증명사진이야, 주판봇."))}
 <div class="panel" id="ccut"><div class="ph"><b>실험 촬-2</b><small>네 장면의 카메라를 골라 보세요 · 아래에서 바로 점검합니다</small></div>
 <div class="ctrl"><label>동작 <select id="cc">{opt}</select></label>{"".join(f'<label>{i+1}번 장면 <select class="cs">{camopt(0)}</select></label>' for i in range(4))}</div><div class="four" id="cs4"></div><div class="readout" id="csr" aria-live="polite"></div>
 <div class="tabs"><button type="button" class="btn" data-set="0,6,5,1">예시 1 · 자리 → 표정 → 확대 → 올려다보기</button><button type="button" class="btn" data-set="5,0,6,3">예시 2 · 확대 → 자리 → 표정 → 정면</button></div></div>
-<ol class="solve"><li>첫 장이나 둘째 장에는 온몸이 나오는 그림을 둡니다. 어디서 무엇을 하는지 알아야 확대가 뜻을 가집니다.</li><li>이웃한 두 장은 카메라나 담는 범위를 크게 바꿉니다. 조금만 다르면 실수로 튄 것처럼 보입니다.</li><li>주먹이나 표정의 확대는 한두 장이면 충분합니다.</li></ol>
+<ol class="solve"><li>첫 장이나 둘째 장에는 온몸이 나오는 그림을 둡니다. 어디서 무엇을 하는지 알아야 확대가 뜻을 가집니다.</li><li>이웃한 두 장은 카메라나 담는 범위를 크게 바꿉니다. 조금만 다르면 실수로 튄 것처럼 보입니다.</li><li>주먹이나 표정의 확대는 한두 장이면 충분합니다.</li><li>X2를 고르고 옆 전신 다음에 뒤에서 비스듬히를 놓아 보세요. 향하는 쪽이 뒤집혀 이어지지 않는 예를 볼 수 있습니다.</li></ol>
 <div class="limit"><b>주의할 점</b> — 점검 규칙은 처음 연습할 때 쓰는 길잡이입니다. 일부러 같은 각도를 되풀이해 긴장을 쌓는 장면도 있습니다.</div>
 {quiz("하루의 주먹을 네 장으로 잇습니다. 세 장이 모두 주먹 확대입니다. 무엇을 바꾸면 좋을까요?", ["주먹을 더 크게 그린다", "한 장을 온몸, 한 장을 표정으로 바꾼다", "네 장째도 주먹 확대로 한다"], 1, "어디서 때리는지와 무엇을 느끼는지가 빠져 있습니다.", "실험에서 예시 1을 눌러 보세요.")}</div></section>"""
     js = """<script>(function(){var q=function(i){return document.getElementById(i);},D=JSON.parse(q('cset').dataset.d),c=0;

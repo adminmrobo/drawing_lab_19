@@ -20,17 +20,17 @@ def muscle(t):
 def step(P, i, s):
     why = "".join(f"<li><b>{h}</b> {E(t)}</li>" for h, t in zip(("무엇이 문제인가", "그냥 하면 막히는 곳", "이렇게 푼다"), s["why"]))
     see = "".join(f"<li><b>{E(a)}</b> — {E(b)}</li>" for a, b in s["see"])
-    J = JOBS[s["key"] + "_a"]; q, a = s["ai"]
+    x = s.get('sfx', ''); J = JOBS[s["key"] + "_a" + x]; q, a = s["ai"]
     return f"""<section class="room" id="{s['id']}"><div class="wrap"><div class="roomno">{P['no']}장 · {i}단계</div><h2>{E(s['title'])}</h2><p class="muted">{E(s['sub'])}</p>
 <p><span class="chip">방법: {E(s['how'])}</span><span class="chip">일상: {E(s['day'])}</span></p>
-{art(s['key'] + '_a', s.get('alt', J['alt']), "16/9", s.get('alt', J['alt']))}{clip(P['no'], s['id'])}
+{art(s['key'] + '_a' + x, s.get('alt', J['alt']), "16/9", s.get('alt', J['alt']))}{clip(P['no'], s['id'])}
 <div class="{'pair' if s.get('math') else ''}"><div class="box"><h4>왜 이렇게 하나</h4><ul class="whyl">{why}</ul><div class="easy"><b>쉽게 말하면</b> — {E(s['easy'])}</div></div>{mathbox(s['math']) if s.get('math') else ''}</div>
 <div class="pair"><div class="box"><h4>일상으로 치면</h4><p>{E(s['daily'])}</p></div><div class="box"><h4>그림 현장에서는</h4><p>{E(s['field'])}</p></div></div>
 {talk(s['talk'])}{panel(P['no'], i, s['panel'])}
 <ol class="solve">{''.join(f'<li>{E(x)}</li>' for x in s['solve'])}</ol>
 {muscle(s['muscle'])}
 <div class="box"><h4>위 그림에서 찾아보기</h4><ul>{see}</ul></div>
-<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(q)}</p><details><summary>답 보기</summary><p>{E(a)}</p></details></div>
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4>{art(*s['fail']) if s.get('fail') else ''}<p>{E(q)}</p><details><summary>답 보기</summary><p>{E(a)}</p></details></div>
 <div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>
 {quiz(*s['quiz'])}</div></section>
 """
@@ -40,11 +40,11 @@ def make(P):
     o = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p><b>A</b>는 위 단계의 그림을 실제로 만든 프롬프트이고, <b>B</b>는 원리 하나만 바꾼 비교용입니다.</p><ol><li>새 대화에 참고 그림을 올리고 A를 넣습니다.</li><li>나온 A 그림을 맨 앞에 붙이고 B를 넣습니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol><p class="hint">내려받기: {dl}</p></div>{GUIDE19}"""
     for i, s in enumerate(P["steps"], 1):
-        A, B, b = JOBS[s["key"] + "_a"], JOBS[s["key"] + "_b"], s["B"]
+        x = s.get("sfx", ""); A, B, b = JOBS[s["key"] + "_a" + x], JOBS[s["key"] + "_b" + x], s["B"]
         at = " · ".join(REFKO[r] for r in A["refs"])
         def bx(t, att, j): return f'<div class="promptbox"><b>{E(t)}</b><p class="hint">첨부: {E(att)}</p><details><summary>프롬프트 펼치기</summary><pre>{E(j["prompt"])}</pre></details><button type="button" class="btn copy">복사하기</button></div>'
         o += f"""<div class="failcard" id="make{i}"><h3>실습 {i} · {E(s['title'])}</h3><p>연결된 원리: <a href="#{s['id']}">{i}단계로 가기</a></p>
-<div class="pair"><div>{art(s['key'] + '_a', s.get('alt', A['alt']), '16/9', 'A 결과')}{bx('A — 이 페이지 그림을 만든 프롬프트', at, A)}</div><div>{art(s['key'] + '_b', b['alt'], '16/9', 'B 결과')}{bx('B — ' + b['ko'], 'A 결과 그림 · ' + at, B)}</div></div>
+<div class="pair"><div>{art(s['key'] + '_a' + x, s.get('alt', A['alt']), '16/9', 'A 결과')}{bx('A — 이 페이지 그림을 만든 프롬프트', at, A)}</div><div>{art(s['key'] + '_b' + x, b['alt'], '16/9', 'B 결과')}{bx('B — ' + b['ko'], 'A 결과 그림 · ' + at, B)}</div></div>
 <h4>결과에서 확인할 것</h4><ol>{''.join(f'<li><a href="#{s["id"]}">{E(c)}</a></li>' for c in b['chk'])}</ol><p class="res"><b>실제 결과</b> — {E(b['res'])}</p></div>"""
     return o + "</div></section>"
 def judge(J):
@@ -93,8 +93,11 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 <div class="box"><h4>요청문에 더할 문장</h4><div class="promptbox"><pre>SIDE OUTLINE (most important). The two torsos must have DIFFERENT outlines, not the same outline in two colors.
 Woman: the bust projects clearly, about 9 to 12 cm in front of the ribs just below it (close to half of her head height), softly rounded under the tank top; directly below the bust the front line turns IN to the ribs and a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve.
 Man: a deep, high rib cage with a flat, firm chest; the thickest point is higher, near the armpit; from the chest to the waist the front line is almost straight, the waist is thick, and the hips are narrow and flat.
-Test: filled with solid black, the two silhouettes must still be told apart.</pre><button type="button" class="btn copy">복사하기</button></div><p class="hint">이 문장으로 다시 만드는 그림은 다음 꾸러미에 넣었습니다. 결과가 나오면 이 자리에 나란히 놓습니다.</p></div>
-<div class="pair"><div>{art("side_pair_r", "옆모습의 윤곽이 다른 시아와 X2", "16/9", "다시 만드는 옆모습")}</div><div>{art("z_side_r", "옆구리 확대 — 윤곽이 다른 여성과 X2", "16/9", "다시 만드는 옆구리")}</div></div>
+Test: filled with solid black, the two silhouettes must still be told apart.</pre><button type="button" class="btn copy">복사하기</button></div></div>
+<h3>다시 만든 옆모습</h3>
+<div class="pair"><div>{art("side_pair_r", "옆모습의 윤곽이 다른 시아와 X2", "16/9", "다시 만든 시아와 X2")}</div><div>{art("z_side_r", "옆구리 확대 — 윤곽이 다른 여성과 X2", "16/9", "다시 만든 옆구리")}</div></div>
+{art("side_pair_sil", "두 옆모습을 검은색으로 채운 윤곽. 왼쪽 시아는 S자, 오른쪽 X2는 곧은 줄이다", "16/9", "색을 지운 윤곽 — 이제 한눈에 구분됩니다")}
+<p class="res"><b>실제 결과</b> — 다시 만든 전신 그림에서 재면 여성의 가슴은 그 아래보다 <b>약 5cm</b>, 남성은 <b>약 1.5cm</b> 앞에 있습니다. 목 아래의 윤곽은 <b>75%</b>만 겹칩니다. 색을 지워도 두 사람을 가려낼 수 있습니다. 다만 부탁한 9~12cm에는 못 미쳤습니다. 헐렁한 윗옷이 가슴 아래를 덮어 들어간 자리가 얕아 보이는 탓도 있습니다. 짧은 윗옷을 입은 옆구리 그림에서는 굴곡이 훨씬 또렷합니다.</p>
 <div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭과 <b>옆에서 본 두께</b> → ② 목·어깨·가슴·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
@@ -147,7 +150,7 @@ def build_index():
 <p class="lead"><b>왜 이 그림은 때리는 척하는 것처럼 보일까?</b> 하루, 시아, 모아가 X2와 단체전을 벌입니다. 작화선생이 연필을 들고 거리와 힘의 길, 그리고 남녀의 근육이 하는 일을 짚어 줍니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("두 사람이 겨루는 장면에서 거리, 힘의 길, 순간, 받는 몸을 정하는 방법을 익힙니다.", "혼자 선 포즈는 좋은데 둘이 붙으면 어색해지는 까닭을 알 수 있습니다.", "만화·애니메이션의 격투 장면, 게임의 타격 동작, AI 그림의 검수에 씁니다.", ABBR)}<p class="muted">한 장에 15분쯤 걸립니다. 앞 편을 안 읽어도 됩니다. 혼자 서는 포즈는 <a href="{PREV_SITE}">18 포즈·격투 편</a>에서 다룹니다.</p></div></section>
-<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a><a class="card c19" href="camera.html"><img src="assets/img/b9_1_a.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">촬영편 · 한 사람씩</span><h3>한 동작, 일곱 대의 카메라</h3><p>주먹과 표정을 확대하고 네 장면을 이어 봅니다(그림 준비 중)</p></a><a class="card c19" href="video.html"><img src="assets/img/vs_bow.webp" alt="" width="1280" height="720" loading="lazy"><span class="n">동영상편 · 영상 열 개</span><h3>움직이면 드러나는 실수</h3><p>활이 왜 나타났을까요? 이상한 순간을 찾고 요청문을 고칩니다</p></a></div></div></section>
+<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{cards}<a class="card c19" href="muscle.html"><img src="assets/img/lv_f_075.webp" alt="" width="1200" height="675" loading="lazy"><span class="n">특별편 · 남녀의 근육</span><h3>근육의 정도 0~100</h3><p>막대를 움직이며 선과 문장이 함께 바뀌는 것을 봅니다</p></a><a class="card c19" href="camera.html"><img src="assets/img/cam_punch_front.webp" alt="" width="1672" height="941" loading="lazy"><span class="n">촬영편 · 한 사람씩</span><h3>한 동작, 일곱 대의 카메라</h3><p>주먹과 표정을 확대하고 네 장면을 이어 봅니다</p></a><a class="card c19" href="video.html"><img src="assets/img/vs_bow.webp" alt="" width="1280" height="720" loading="lazy"><span class="n">동영상편 · 영상 열 개</span><h3>움직이면 드러나는 실수</h3><p>활이 왜 나타났을까요? 이상한 순간을 찾고 요청문을 고칩니다</p></a></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1장부터 12장까지 이어지는 순서</h2>{flow()}</div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div><p class="muted">등장인물은 모두 성인입니다. 친선 경기라 다치는 장면은 없습니다.</p></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2><p>격투 동작의 원리는 하야마 준이치(羽山淳一)의 『アニメーターズ・スケッチ 動きのある人物スケッチ集 ―筋肉キャラクター編―』(玄光社, 2018)를 참고했습니다. 우리말로는 "애니메이터의 스케치, 움직임이 있는 인물 스케치집, 근육 캐릭터 편"이라는 뜻입니다. 책의 그림과 문장은 옮기지 않고, 연구실 식구와 직접 움직이는 실험으로 새로 만들었습니다.</p><p>배우는 그림은 연필선으로, 표지는 픽셀아트로 만들었습니다.</p></div></section>"""
