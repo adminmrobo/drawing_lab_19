@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, TEASE1, TEASE2, TEASE3
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
 REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트"}
 GUIDE19 = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th></tr></thead><tbody>
@@ -138,6 +138,35 @@ def build_index():
     write("index.html", s + kg_block("index", list(FILES.values())) + footer())
 LVKO = {0: ("근육의 경계 없음", "팔이 매끈한 관 하나로 보인다", "바깥선은 부드러운 곡선 하나, 안쪽 선은 팔꿈치 주름뿐"), 25: ("살짝 단련", "어깨 아래와 위팔에 옅은 그늘이 하나씩", "빗금을 한 방향으로 옅게"), 50: ("꾸준히 단련", "어깨, 위팔 앞, 위팔 뒤가 구분된다", "그늘을 세 면으로 나누고 바깥선이 완만하게 휜다"), 75: ("뚜렷이 단련", "근육 사이에 골이 생기고 아래팔이 두세 갈래로 보인다", "면마다 빗금의 방향을 바꾸고 바깥선이 울퉁불퉁하다"), 100: ("대회 선수 수준", "근육 다발과 핏줄까지 보인다", "모든 면에 촘촘한 빗금, 깊은 골")}
 ZOOM = [("z_arm", "어깨와 위팔", "팔을 옆으로 뻗어 어깨에서 손목까지 한 줄로", "어깨, 위팔 앞과 뒤, 아래팔이 차례로 이어진다", "남성의 바깥선에 굴곡이 더 많다. 여성은 빗금이 옅다", "deltoid, biceps, triceps and forearm muscles"), ("z_side", "옆구리", "몸을 비틀고 한 팔을 들어 옆구리가 보이게", "갈비 위의 손가락 모양 근육과 비스듬한 배바깥빗근", "비스듬한 빗금으로 비트는 방향을 보인다", "external obliques, the finger-shaped serratus muscle over the ribs"), ("z_thigh", "허벅지와 무릎", "굽힌 앞다리를 옆에서", "무릎 안쪽 위의 물방울 모양과 무릎뼈", "무릎뼈는 비우고 그 위를 진하게", "the quadriceps with the drop shape above the inner knee"), ("z_calf", "종아리와 발목", "발꿈치를 든 다리를 뒤에서 비스듬히", "두 갈래 종아리와 발꿈치로 내려가는 힘줄", "두 갈래의 경계를 길게, 힘줄은 곧은 선으로", "the two heads of the calf muscle, the Achilles tendon")]
+PARTSEL = [("neck", "목과 어깨", "모아", "등세모근의 비탈, 어깨세모근", "목에서 어깨로 이어지는 비탈을 한 번에 긋는다", "비탈이 어깨 끝에서 꺾이고 어깨 근육이 따로 솟는다"),
+ ("arm", "팔", "시아", "위팔두갈래근, 위팔세갈래근", "어깨에서 손목까지 끊기지 않는 곡선", "위팔 앞이 솟고 팔꿈치 앞에서 선이 끊긴다"),
+ ("triceps", "위팔 뒤", "X1", "위팔세갈래근", "뒤쪽 선이 완만하게 휜다", "팔 뒤에 말발굽 모양의 골이 생긴다"),
+ ("forearm", "아래팔과 손", "작화선생", "아래팔 근육, 손목 힘줄", "손목으로 갈수록 고르게 가늘어진다", "수건을 짜는 방향으로 근육과 힘줄이 비틀린다"),
+ ("back", "등", "시아", "넓은등근, 척주세움근", "등뼈의 옅은 골 하나만 남긴다", "어깨뼈 둘레의 면이 나뉘고 등뼈 양옆에 두 줄기가 선다"),
+ ("side", "옆구리", "모아", "배바깥빗근, 앞톱니근", "겨드랑이에서 골반까지 긴 S 곡선", "갈비 위에 손가락 모양 근육과 비스듬한 결"),
+ ("belly", "배", "작화선생", "배곧은근", "가운데 옅은 세로선 하나와 배꼽 둘레의 그늘", "세로선 양옆이 솟고 가로 골이 나타난다"),
+ ("thigh", "허벅지", "하루", "넙다리네갈래근", "골반에서 무릎까지 둥근 곡선 하나", "무릎 위 물방울 모양과 허벅지 바깥의 골"),
+ ("calf", "종아리와 발목", "하루", "장딴지근, 발꿈치힘줄", "무릎 뒤에서 발목까지 부드럽게 가늘어진다", "두 갈래의 경계와 곧은 힘줄"),
+ ("stand", "서 있는 자세", "작화선생", "온몸", "온몸이 S 곡선 하나로 이어진다", "어깨, 배, 허벅지의 면이 저마다 선다"),
+ ("guard", "겨눔 자세", "하루", "어깨, 허벅지 앞, 종아리", "힘을 뺀 가벼운 준비 자세", "바로 튀어 나갈 듯한 긴장"),
+ ("all", "다섯 명 모두", "여성 식구 전원", "저마다 다른 곳", "다섯 사람의 윤곽이 부드럽게 흐른다", "일하는 근육마다 결이 선다")]
+def soft_hard():
+    def em(k): return next(x for x in JOBS[k]["prompt"].split("\n") if x.startswith("EMPHASIS"))
+    so, ha, mi = em("fs_arm_soft"), em("fs_arm_hard"), em("fs_arm_mix")
+    tabs = "".join(f'<button type="button" class="btn pt" data-k="{k}" aria-pressed="{"true" if not i else "false"}">{E(n)}</button>' for i, (k, n, *_r) in enumerate(PARTSEL))
+    bx = "".join(f'<div class="ptb" data-k="{k}"{" hidden" if i else ""}><p><b>{E(n)}</b> · 모델 {E(m)} · {E(mu)}</p><div class="pair"><div>{art(f"fs_{k}_soft", JOBS[f"fs_{k}_soft"]["alt"], "16/9", "부드러움을 강조한 문장")}</div><div>{art(f"fs_{k}_hard", JOBS[f"fs_{k}_hard"]["alt"], "16/9", "근육을 강조한 문장")}</div></div><div class="tbl"><table><thead><tr><th>부드럽게</th><th>단단하게</th></tr></thead><tbody><tr><td>{E(a)}</td><td>{E(b)}</td></tr></tbody></table></div></div>' for i, (k, n, m, mu, a, b) in enumerate(PARTSEL))
+    pb = lambda t, x: f'<div class="promptbox"><b>{t}</b><pre>{E(x)}</pre><button type="button" class="btn copy">복사하기</button></div>'
+    ready = all(has_img(f"fs_{k}_{x}") for k, *_r in PARTSEL for x in ("soft", "hard"))
+    return f"""<section class="room" id="tease"><div class="wrap"><div class="roomno">특별편 · 쉬는 시간</div><h2>"시아, 남자였습니까?"</h2>
+{art("tease_1", JOBS["tease_1"]["alt"])}{talk(TEASE1)}{art("tease_2", JOBS["tease_2"]["alt"])}{talk(TEASE2)}{art("tease_3", JOBS["tease_3"]["alt"])}</div></section>
+<section class="room" id="soft"><div class="wrap"><h2>같은 자세를 부드럽게, 단단하게</h2><p>모델은 여성 식구 전원입니다. 복근까지 보이도록 배가 드러나는 짧은 운동용 탱크톱과 반바지를 똑같이 입었습니다. 자세는 그대로 두고 <b>강조하는 문장 하나</b>만 바꿉니다.</p>
+<div class="panel" id="ptp"><div class="ph"><b>실험 특-3</b><small>부위를 눌러 두 그림을 견줘 보세요</small></div><div class="tabs">{tabs}</div>{bx}</div>{'' if ready else '<p class="hint">그림은 만드는 중입니다. 표와 문장은 먼저 읽어 볼 수 있습니다.</p>'}
+<h3>무엇을 바꿔 적나</h3><div class="tbl"><table><thead><tr><th></th><th>부드러움을 강조</th><th>근육을 강조</th></tr></thead><tbody><tr><th>힘</th><td>뺀다</td><td>끝까지 준다</td></tr><tr><th>윤곽</th><td>길고 끊기지 않는 곡선 하나</td><td>짧고 단단한 곡선 여럿, 만나는 곳에 모서리</td></tr><tr><th>면</th><td>경계 없이 이어진다</td><td>밝은 면과 어두운 면이 나뉜다</td></tr><tr><th>안쪽 선</th><td>거의 없다</td><td>근육 사이의 골을 긋는다</td></tr><tr><th>빗금</th><td>옅고 고르게, 둥근 면을 따라</td><td>진하고 촘촘하게, 근육마다 방향을 바꿔</td></tr></tbody></table></div>
+<div class="pair"><div>{pb("부드러움을 강조하는 문장", so)}</div><div>{pb("근육을 강조하는 문장", ha)}</div></div>
+<h3>둘을 섞으면</h3><p>윤곽은 부드럽게 두고 일하는 근육 하나만 또렷하게 그립니다.</p><div class="pair"><div>{art("fs_arm_mix", JOBS["fs_arm_mix"]["alt"], "16/9", "시아의 팔")}</div><div>{art("fs_side_mix", JOBS["fs_side_mix"]["alt"], "16/9", "모아의 옆구리")}</div></div>{pb("둘을 함께 쓰는 문장", mi)}
+{art("tease_4", JOBS["tease_4"]["alt"])}{talk(TEASE3)}
+<div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 'feminine'이라고만 적었는데 근육이 모두 사라진 그림이 나왔다고 해 봅시다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>'여성스럽게', '남자답게'는 사람마다 떠올리는 것이 달라 AI가 알아서 정합니다. 윤곽, 면, 선, 빗금 가운데 무엇을 어떻게 할지 적습니다. 부드러운 윤곽과 또렷한 근육은 한 그림에 함께 있을 수 있습니다.</p></details></div>
+{quiz("쉬고 있는 선수를 그리려고 합니다. 근육은 있는데 편안해 보이게 하려면?", ["근육을 모두 지운다", "윤곽은 길고 부드럽게, 안쪽 선은 옅게 줄인다", "빗금을 온몸에 진하게 넣는다"], 1, "근육을 없애는 것이 아니라 힘을 뺀 모습으로 바꿉니다.", "표의 '힘'과 '안쪽 선' 줄을 다시 보세요.")}</div></section>"""
 def build_muscle():
     lines = {}
     for v in (0, 25, 75, 100):
@@ -148,7 +177,7 @@ def build_muscle():
     bimgs = lambda s, n, x="": f'<figure class="art lvbox"><div class="lvs bks" style="aspect-ratio:900/844">' + "".join(f'<img src="assets/img/back_{s}_{v:03d}{x}.webp" data-v="{v}" alt="{n} 뒷모습 — 근육의 정도 {v}" width="900" height="844" loading="lazy" decoding="async"{" style=opacity:0" if v else ""}>' for v in LVKO) + f'</div><figcaption>{n}</figcaption></figure>'
     zs = "".join(f'<div class="failcard"><h3>{E(n)}</h3>{art(k, JOBS[k]["alt"], "16/9", JOBS[k]["alt"])}<div class="tbl"><table><tbody><tr><th>구도</th><td>{E(a)}</td></tr><tr><th>묘사</th><td>{E(b)}</td></tr><tr><th>선</th><td>{E(c)}</td></tr><tr><th>프롬프트</th><td><code>{E(d)}</code></td></tr></tbody></table></div></div>' for k, n, a, b, c, d in ZOOM)
     s = head(f"{SERIES} 특별편 — 근육의 정도 0부터 100까지", "막대를 움직이면 팔의 근육과 프롬프트 문장이 함께 바뀝니다. 숫자만 적은 결과와도 견줍니다.", "og_index.jpg", "muscle.html")
-    s += nav([("#level", "0~100"), ("#back", "뒷모습"), ("#num", "숫자만 적으면"), ("#zoom", "부위 확대"), ("01_distance.html#mf", "체형 이야기"), ("index.html", "목차")])
+    s += nav([("#level", "0~100"), ("#back", "뒷모습"), ("#soft", "부드럽게·단단하게"), ("#num", "숫자만 적으면"), ("#zoom", "부위 확대"), ("01_distance.html#mf", "체형 이야기"), ("index.html", "목차")])
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">특별편 · 남녀의 근육</span><h1>근육의 정도 0부터 100까지</h1><p class="lead">"근육을 더 넣어 줘"라는 말은 사람마다 다르게 듣습니다. 0에서 100까지 숫자를 정하고, 숫자마다 눈에 보이는 것을 적어 봅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("근육의 정도를 숫자로 정하고, 숫자마다 보이는 결과를 문장으로 적습니다.", "정도를 말로만 부탁하면 그릴 때마다 달라집니다.", "같은 인물을 여러 장 그릴 때, 성장하는 인물을 그릴 때, AI 그림의 정도를 맞출 때 씁니다.", ABBR)}</div></section>
@@ -162,6 +191,7 @@ def build_muscle():
 <div class="panel" id="bkp"><div class="ph"><b>실험 특-2</b><small>두 사람의 어깨 폭이 얼마나 달라지는지 보세요</small></div><div class="tri">{bimgs("f", "시아 — 고치기 전")}{bimgs("f", "시아 — 고친 뒤", "_r")}{bimgs("m", "X2")}</div><div class="ctrl"><label>근육의 정도 <input type="range" id="bkr" min="0" max="100" step="1" value="0"></label></div><div class="readout" aria-live="polite" id="bkd"></div></div>
 <p class="res"><b>실제 결과</b> — X2는 숫자를 올릴수록 빗금이 늘고 100에서 어깨가 <b>9%</b> 넓어졌습니다. 시아는 0부터 이미 근육질이고 100까지 어깨 폭이 <b>1%</b>만 달라졌습니다. 오히려 0보다 25가 더 매끈합니다. 앞 단계의 체형 그림에 근육이 들어 있어서 0으로 지워지지 않은 것입니다.</p>
 <p class="res"><b>고친 뒤</b> — 가운데 시아는 어깨 폭이 처음부터 끝까지 그대로이고, 선은 100에서야 <b>28%</b>쯤 진해졌습니다. 몸집을 지키는 데는 성공했지만 0·25·50·75는 눈으로 가려내기 어렵습니다. 몸을 지키려는 문장이 강해서 근육의 차이까지 눌린 셈입니다. <a href="01_distance.html#mf">시아를 되찾은 과정 보기</a></p></div></section>
+{soft_hard()}
 <section class="room" id="num"><div class="wrap"><h2>숫자만 적으면 어떻게 될까</h2><p>설명을 모두 빼고 '근육의 정도를 25(또는 75)로'라고만 적은 결과입니다.</p>
 <h3>25</h3><div class="pair">{art("num_f_025", JOBS["num_f_025"]["alt"], "16/9", "숫자만 적은 25")}{art("lv_f_025", JOBS["lv_f_025"]["alt"], "16/9", "보이는 결과까지 적은 25")}</div>
 <h3>75</h3><div class="pair">{art("num_f_075", JOBS["num_f_075"]["alt"], "16/9", "숫자만 적은 75")}{art("lv_f_075", JOBS["lv_f_075"]["alt"], "16/9", "보이는 결과까지 적은 75")}</div>
@@ -170,7 +200,7 @@ def build_muscle():
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>근육을 100으로 올렸더니 팔이 해부도처럼 보입니다. 어떻게 할까요?</p><details><summary>답 보기</summary><p>골과 핏줄이 피부 위로 다 드러난 상태입니다. 'a thin soft layer of skin covers the muscle, grooves stay shallow'를 더하거나 숫자를 85쯤으로 낮추고 보이는 결과를 다시 적습니다.</p></details></div></div></section>
 <section class="room" id="zoom"><div class="wrap"><h2>부위를 확대해 네 가지로 나눠 보기</h2><p>한 그림을 구도, 묘사, 선, 프롬프트로 나눠 적으면 마음에 안 드는 하나만 고칠 수 있습니다. 등은 <a href="01_distance.html#mf">체형 이야기</a>에 있습니다.</p>{zs}
 <p class="res"><b>실제 결과</b> — 네 부위 모두 근육의 자리는 남녀가 같게, 빗금은 남성이 더 진하게 나왔습니다. 그런데 몸의 폭과 윤곽은 거의 같습니다. 색과 빗금을 바꾸기 전에 체형부터 적어야 한다는 것을 이 그림들에서 배웠습니다.</p></div></section>"""
-    js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;p.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();var q=document.getElementById('bkp'),z=document.getElementById('bkr'),F=[426,427,428,432,430],M=[539,534,543,548,589],G=[349,348,349,349,348];function gb(){var v=+z.value,a=Math.floor(v/25),t=(v-a*25)/25,n=Math.round(v/25);q.querySelectorAll('.bks img').forEach(function(i){var k=+i.dataset.v/25;i.style.opacity=k===a?1:k===a+1?t:0;});var f=function(A){var d=(A[n]/A[0]-1)*100;return Math.abs(d)<.5?'그대로':(d>0?'+':'−')+Math.abs(d).toFixed(0)+'%';};document.getElementById('bkd').innerHTML='<b>'+v+'</b>'+(t?' — 두 그림을 겹친 모습':' — 실제로 만든 그림')+'<br>근육 0과 견준 어깨 폭(가까운 그림에서 잰 값): 시아(고치기 전) <b>'+f(F)+'</b> · 시아(고친 뒤) <b>'+f(G)+'</b> · X2 <b>'+f(M)+'</b>';}z.addEventListener('input',gb);gb();})();</script>"""
+    js = """<script>(function(){var p=document.getElementById('lvp'),D=JSON.parse(p.dataset.lv),r=document.getElementById('lvr');function go(){var v=+r.value,a=Math.floor(v/25)*25,t=(v-a)/25,n=Math.round(v/25)*25;p.querySelectorAll('.lvs img').forEach(function(i){var k=+i.dataset.v;i.style.opacity=k===a?1:k===a+25?t:0;});document.getElementById('lvn').textContent=v+' — '+D[n].ko[0]+(t?' 쪽 (두 그림을 겹친 모습)':' (실제로 만든 그림)');document.getElementById('lvd').textContent='보이는 것: '+D[n].ko[1]+'. 선: '+D[n].ko[2]+'.';document.getElementById('lvt').textContent='Muscle level '+v+' out of 100: '+D[n].en+'.';}r.addEventListener('input',go);go();var q=document.getElementById('bkp'),z=document.getElementById('bkr'),F=[426,427,428,432,430],M=[539,534,543,548,589],G=[349,348,349,349,348];function gb(){var v=+z.value,a=Math.floor(v/25),t=(v-a*25)/25,n=Math.round(v/25);q.querySelectorAll('.bks img').forEach(function(i){var k=+i.dataset.v/25;i.style.opacity=k===a?1:k===a+1?t:0;});var f=function(A){var d=(A[n]/A[0]-1)*100;return Math.abs(d)<.5?'그대로':(d>0?'+':'−')+Math.abs(d).toFixed(0)+'%';};document.getElementById('bkd').innerHTML='<b>'+v+'</b>'+(t?' — 두 그림을 겹친 모습':' — 실제로 만든 그림')+'<br>근육 0과 견준 어깨 폭(가까운 그림에서 잰 값): 시아(고치기 전) <b>'+f(F)+'</b> · 시아(고친 뒤) <b>'+f(G)+'</b> · X2 <b>'+f(M)+'</b>';}z.addEventListener('input',gb);gb();document.querySelectorAll('.pt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pt').forEach(function(c){c.setAttribute('aria-pressed',c===b);});document.querySelectorAll('.ptb').forEach(function(x){x.hidden=x.dataset.k!==b.dataset.k;});});});})();</script>"""
     write("muscle.html", s + kg_block("muscle", [FILES[1]]) + footer().replace("</body>", js + "</body>"))
 CSS = """
 /* 19편 추가 */
@@ -182,6 +212,7 @@ CSS = """
 .lvs{position:relative;aspect-ratio:16/9}.lvs img{position:absolute;inset:0;width:100%;height:100%}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.four .art{margin:0}@media(max-width:760px){.four{grid-template-columns:1fr 1fr}}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tri .art{margin:0}@media(max-width:600px){.tri{gap:6px}.tri figcaption{font-size:12px;padding:6px}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.pt[aria-pressed="true"]{background:var(--teal,#0f8a7e);color:#fff}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}
 """
