@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 19 · 격투·전투 편 — 페이지 빌드"""
 from parts19 import *
 from parts19 import _K
-from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, MFTALK6, MF2CTRL, TEASE1, TEASE2, TEASE3
+from content19 import PARTS, T, MFTALK, MFCTRL, MFTALK2, MFTALK3, MFTALK4, MFTALK5, MFTALK6, MFTALK7, MF2CTRL, TEASE1, TEASE2, TEASE3
 REFDL = [("haru_shorts_sheet.png", "하루"), ("sia_shorts_sheet.png", "시아"), ("moa_shorts_sheet.png", "모아"), ("x2_male.png", "X2"), ("style_front.png", "연필선 화풍")]
 REFKO = {"out:shape_m_front": "X2 체형 그림(03번 묶음)", "refs/x2_male.png": "X2 기준 그림", "refs/moa_shorts_sheet.png": "모아 반바지 시트", "refs/style_front.png": "연필선 화풍 그림", "out:ref_x2_male": "X2 기준 그림", "refs/haru_shorts_sheet.png": "하루 반바지 시트", "refs/sia_shorts_sheet.png": "시아 반바지 시트", "refs/x2_shape_front.png": "X2 체형 그림", "refs/weapons.png": "연습용 무기 그림", "refs/style_color.png": "채색 화풍 그림", "out:b7_2_a": "7장 2단계 A 그림", "refs/group_women.png": "하루·시아·모아 전신", "out:ref_team_b": "X1·X2·작화선생 전신"}
 EXTRA = {6: [("weapons.webp", "연습용 무기")], 7: [("weapons.webp", "연습용 무기"), ("style_color.webp", "채색 화풍")], 9: [("group_women.webp", "하루·시아·모아 전신"), ("team_b.webp", "상대 팀 전신")]}
@@ -94,10 +94,18 @@ MF = f"""<section class="room" id="mf"><div class="wrap"><div class="roomno">1�
 Woman: the bust projects clearly, about 9 to 12 cm in front of the ribs just below it (close to half of her head height), softly rounded under the tank top; directly below the bust the front line turns IN to the ribs and a slim waist, and the back line curves in at the waist and out again at the hips, one flowing S-curve.
 Man: a deep, high rib cage with a flat, firm chest; the thickest point is higher, near the armpit; from the chest to the waist the front line is almost straight, the waist is thick, and the hips are narrow and flat.
 Test: filled with solid black, the two silhouettes must still be told apart.</pre><button type="button" class="btn copy">복사하기</button></div></div>
-<h3>다시 만든 옆모습</h3>
-<div class="pair"><div>{art("side_pair_r", "옆모습의 윤곽이 다른 시아와 X2", "16/9", "다시 만든 시아와 X2")}</div><div>{art("z_side_r", "옆구리 확대 — 윤곽이 다른 여성과 X2", "16/9", "다시 만든 옆구리")}</div></div>
-{art("side_pair_sil", "두 옆모습을 검은색으로 채운 윤곽. 왼쪽 시아는 S자, 오른쪽 X2는 곧은 줄이다", "16/9", "색을 지운 윤곽 — 이제 한눈에 구분됩니다")}
-<p class="res"><b>실제 결과</b> — 다시 만든 전신 그림에서 재면 여성의 가슴은 그 아래보다 <b>약 5cm</b>, 남성은 <b>약 1.5cm</b> 앞에 있습니다. 목 아래의 윤곽은 <b>75%</b>만 겹칩니다. 색을 지워도 두 사람을 가려낼 수 있습니다. 다만 부탁한 9~12cm에는 못 미쳤습니다. 헐렁한 윗옷이 가슴 아래를 덮어 들어간 자리가 얕아 보이는 탓도 있습니다. 짧은 윗옷을 입은 옆구리 그림에서는 굴곡이 훨씬 또렷합니다.</p>
+<h3>다시 만든 옆모습</h3>{art("side_pair_12", "옆으로 선 시아와 X2. 두 사람의 앞쪽 윤곽이 뚜렷이 다르다", "16/9", "완성 — 윤곽 안내 그림을 붙여 만든 시아와 X2")}
+{art("side_pair_sil", "두 옆모습을 검은색으로 채운 윤곽. 왼쪽 시아는 S자, 오른쪽 X2는 곧은 줄이다", "16/9", "색을 지운 윤곽 — 목 아래는 67%만 겹칩니다")}
+<div class="pair"><div>{art("z_side", "윤곽이 거의 같은 처음 옆구리 그림", "16/9", "처음")}</div><div>{art("z_side_12", "가슴과 허리의 굴곡이 다른 여성과 X2의 옆구리", "16/9", "고친 뒤")}</div></div>
+<h3>AI는 센티미터를 재지 못한다</h3>
+{talk(MFTALK7)}
+<div class="four">{art("side_pair_text", "숫자만 적어 만든 시아와 X2의 옆모습", "16/9", "① 숫자만 적음")}{art("outline_12", "12cm로 재어 그린 납작한 윤곽 안내 그림", "16/9", "② 붙인 윤곽 안내(12cm)")}{art("side_pair_09", "9cm 윤곽 안내를 붙여 만든 옆모습", "16/9", "③ 9cm 안내로 만든 그림")}{art("side_pair_12", "12cm 윤곽 안내를 붙여 만든 옆모습", "16/9", "④ 12cm 안내로 만든 그림")}</div>
+<div class="tbl"><table><thead><tr><th>부탁한 방법</th><th>부탁한 값</th><th>그림에서 잰 값</th></tr></thead><tbody><tr><td>① 문장에 숫자만</td><td>9~12cm</td><td>4.7cm</td></tr><tr><td>③ 9cm로 그린 윤곽 그림</td><td>9cm</td><td>6.5cm</td></tr><tr><td>④ 12cm로 그린 윤곽 그림</td><td>12cm</td><td><b>9.5cm</b></td></tr><tr><td>X2(남성) 세 그림</td><td>거의 곧게</td><td>1.2~2.3cm</td></tr></tbody></table></div>
+<p class="res"><b>실제 결과</b> — 숫자만 적으면 절반쯤에 그쳤습니다. 윤곽 그림을 붙이면 훨씬 가까워지지만, 그래도 부탁한 값의 <b>72~79%</b>만 나왔습니다. 그래서 9~10cm가 필요하면 안내 그림은 12cm로 그립니다. 한 장씩 만들어 잰 것이라 다시 만들면 조금씩 달라질 수 있습니다.</p>
+<div class="box"><h4>윤곽 안내 그림을 쓰는 법</h4><ol><li>원하는 자세의 그림을 한 장 만들고 검은색으로 채웁니다.</li><li>고치고 싶은 곳의 윤곽만 지우개와 붓으로 바꿉니다. 원하는 것보다 <b>조금 크게</b> 고칩니다.</li><li>맨 앞에 붙이고 "안내 그림의 윤곽을 따라 그리고, 시트와 다르면 안내 그림을 따른다"고 적습니다.</li></ol><p class="hint">내려받기: <a href="assets/refs/outline_09.webp" download>9cm 윤곽 안내</a> · <a href="assets/refs/outline_12.webp" download>12cm 윤곽 안내</a></p>
+<div class="promptbox"><pre>OUTLINE GUIDE (most important): the first attached picture is a flat silhouette guide. TRACE it: same size, same position, same front and back contour for both people. Where the guide and the character sheet disagree about body shape, THE GUIDE WINS. The guide shows shape only: replace its flat colors with a finished drawing.</pre><button type="button" class="btn copy">복사하기</button></div></div>
+{art("side_lineup_09", "옆으로 나란히 선 하루, 시아, 모아, 작화선생", "16/9", "같은 안내 그림으로 만든 여성 식구 네 사람")}
+<p class="res"><b>실제 결과</b> — 네 사람 모두 6.6~7.1cm로 고르게 나왔습니다. 안내 그림이 하나라 몸의 윤곽도 똑같습니다. 바로 위 '세 번째 문제'는 그대로 남았습니다. 저마다의 몸을 주려면 안내 그림도 사람 수만큼 그려야 합니다.</p>
 <div class="muscle"><b>그리는 차례</b><p>① 성별 평균이 아니라 <b>그 사람의 시트에서 잰</b> 뼈대의 폭과 <b>옆에서 본 두께</b> → ② 목·어깨·가슴·허리·골반의 윤곽 → ③ 근육의 정도 0~100 → ④ 빗금. 앞의 것이 정해지기 전에 빗금을 넣지 않습니다.</p></div>
 <div class="box"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 '근육 100'이라고 남녀에게 똑같이 적었습니다. 무엇부터 확인할까요?</p><details><summary>답 보기</summary><p>그림을 검은색 하나로 채워 윤곽만 봅니다. 구분되지 않으면 체형을 먼저 적습니다. 여성은 'shoulders about 1.27 times as wide as the hips, waist clearly the narrowest place', 남성은 'shoulders about 1.47 times as wide as the hips, almost straight side line from waist to thigh'처럼 씁니다.</p></details></div>
 <p><a href="muscle.html"><b>특별편 — 근육의 정도 0부터 100까지 움직여 보기 →</b></a></p>
