@@ -1,0 +1,402 @@
+{
+ "작화선생": {
+  "en": "Drawing Teacher",
+  "zh": "作画老师",
+  "ja": "作画先生",
+  "uz": "Rasm ustozi",
+  "ru": "учительница рисования",
+  "vi": "cô giáo vẽ"
+ },
+ "포즈·격투 편": {
+  "en": "Poses and Fighting",
+  "zh": "姿势与格斗篇",
+  "ja": "ポーズ・格闘編",
+  "uz": "Poza va jang",
+  "ru": "Позы и бой",
+  "vi": "Tư thế và đối kháng"
+ },
+ "격투·전투 편": {
+  "en": "Fighting and Combat",
+  "zh": "格斗与战斗篇",
+  "ja": "格闘・戦闘編",
+  "uz": "Jang va kurash",
+  "ru": "Бой и сражение",
+  "vi": "Đối kháng và chiến đấu"
+ },
+ "구도와 프롬프트": {
+  "en": "Composition and Prompts",
+  "zh": "构图与提示词",
+  "ja": "構図とプロンプト",
+  "uz": "Kompozitsiya va promptlar",
+  "ru": "Композиция и промпты",
+  "vi": "Bố cục và câu lệnh"
+ },
+ "촬영편": {
+  "en": "Camera Chapter",
+  "zh": "拍摄篇",
+  "ja": "撮影編",
+  "uz": "Suratga olish bobi",
+  "ru": "Глава о съёмке",
+  "vi": "Chương quay phim"
+ },
+ "특별편": {
+  "en": "Special Chapter",
+  "zh": "特别篇",
+  "ja": "特別編",
+  "uz": "Maxsus bob",
+  "ru": "Спецглава",
+  "vi": "Chương đặc biệt"
+ },
+ "동영상편": {
+  "en": "Video Chapter",
+  "zh": "视频篇",
+  "ja": "動画編",
+  "uz": "Video bobi",
+  "ru": "Глава о видео",
+  "vi": "Chương video"
+ },
+ "콘트라포스토": {
+  "en": "contrapposto",
+  "zh": "对立式平衡",
+  "ja": "コントラポスト",
+  "uz": "kontraposto",
+  "ru": "контрапост",
+  "vi": "contrapposto"
+ },
+ "S자": {
+  "en": "S-curve",
+  "zh": "S形",
+  "ja": "S字",
+  "uz": "S shakli",
+  "ru": "S-линия",
+  "vi": "chữ S"
+ },
+ "과장 원근": {
+  "en": "exaggerated perspective",
+  "zh": "夸张透视",
+  "ja": "誇張パース",
+  "uz": "boʻrttirilgan perspektiva",
+  "ru": "утрированная перспектива",
+  "vi": "phối cảnh cường điệu"
+ },
+ "실루엣": {
+  "en": "silhouette",
+  "zh": "剪影",
+  "ja": "シルエット",
+  "uz": "siluet",
+  "ru": "силуэт",
+  "vi": "bóng dáng"
+ },
+ "윤곽": {
+  "en": "outline",
+  "zh": "轮廓",
+  "ja": "輪郭",
+  "uz": "kontur",
+  "ru": "контур",
+  "vi": "đường viền"
+ },
+ "무게중심": {
+  "en": "center of gravity",
+  "zh": "重心",
+  "ja": "重心",
+  "uz": "ogʻirlik markazi",
+  "ru": "центр тяжести",
+  "vi": "trọng tâm"
+ },
+ "필살기": {
+  "en": "finishing move",
+  "zh": "绝招",
+  "ja": "必殺技",
+  "uz": "hal qiluvchi zarba",
+  "ru": "коронный удар",
+  "vi": "tuyệt chiêu"
+ },
+ "효과선": {
+  "en": "effect lines",
+  "zh": "效果线",
+  "ja": "効果線",
+  "uz": "effekt chiziqlari",
+  "ru": "линии эффекта",
+  "vi": "đường hiệu ứng"
+ },
+ "맞부딪힘": {
+  "en": "clash",
+  "zh": "交锋",
+  "ja": "激突",
+  "uz": "toʻqnashuv",
+  "ru": "столкновение",
+  "vi": "va chạm"
+ },
+ "맞은 몸": {
+  "en": "the body that was hit",
+  "zh": "被击中的身体",
+  "ja": "打たれた体",
+  "uz": "zarba yegan tana",
+  "ru": "тело после удара",
+  "vi": "cơ thể trúng đòn"
+ },
+ "공격의 길": {
+  "en": "path of attack",
+  "zh": "攻击路线",
+  "ja": "攻撃の道",
+  "uz": "hujum yoʻli",
+  "ru": "путь удара",
+  "vi": "đường tấn công"
+ },
+ "근육의 정도": {
+  "en": "muscle level",
+  "zh": "肌肉程度",
+  "ja": "筋肉の度合い",
+  "uz": "mushak darajasi",
+  "ru": "степень мускулатуры",
+  "vi": "mức độ cơ bắp"
+ },
+ "연필선": {
+  "en": "pencil line",
+  "zh": "铅笔线",
+  "ja": "鉛筆線",
+  "uz": "qalam chizigʻi",
+  "ru": "карандашная линия",
+  "vi": "nét chì"
+ },
+ "요청문": {
+  "en": "request text",
+  "zh": "请求文",
+  "ja": "依頼文",
+  "uz": "soʻrov matni",
+  "ru": "текст запроса",
+  "vi": "câu yêu cầu"
+ },
+ "한글 프롬프트": {
+  "en": "Korean prompt",
+  "zh": "韩语提示词",
+  "ja": "韓国語プロンプト",
+  "uz": "koreyscha prompt",
+  "ru": "корейский промпт",
+  "vi": "câu lệnh tiếng Hàn"
+ },
+ "뼈대": {
+  "en": "skeleton",
+  "zh": "骨架",
+  "ja": "骨組み",
+  "uz": "skelet",
+  "ru": "скелет",
+  "vi": "khung xương"
+ },
+ "관절점": {
+  "en": "joint points",
+  "zh": "关节点",
+  "ja": "関節点",
+  "uz": "boʻgʻim nuqtalari",
+  "ru": "точки суставов",
+  "vi": "điểm khớp"
+ },
+ "포즈 구조도": {
+  "en": "pose structure chart",
+  "zh": "姿势结构图",
+  "ja": "ポーズ構造図",
+  "uz": "poza tuzilish sxemasi",
+  "ru": "схема строения позы",
+  "vi": "sơ đồ cấu trúc tư thế"
+ },
+ "구도 구조도": {
+  "en": "composition structure chart",
+  "zh": "构图结构图",
+  "ja": "構図の構造図",
+  "uz": "kompozitsiya tuzilish sxemasi",
+  "ru": "схема строения композиции",
+  "vi": "sơ đồ cấu trúc bố cục"
+ },
+ "겹쳐 보기": {
+  "en": "overlay view",
+  "zh": "叠加查看",
+  "ja": "重ねて見る",
+  "uz": "ustma-ust koʻrish",
+  "ru": "просмотр наложением",
+  "vi": "xem chồng lớp"
+ },
+ "돌려 보기": {
+  "en": "turn and view",
+  "zh": "旋转查看",
+  "ja": "回して見る",
+  "uz": "aylantirib koʻrish",
+  "ru": "повернуть и посмотреть",
+  "vi": "xoay để xem"
+ },
+ "그림 모아 보기": {
+  "en": "image gallery",
+  "zh": "图片合集",
+  "ja": "絵のまとめ",
+  "uz": "rasmlar toʻplami",
+  "ru": "галерея картинок",
+  "vi": "bộ sưu tập hình"
+ },
+ "열 가지로 나눠 읽기": {
+  "en": "reading in ten parts",
+  "zh": "分十项解读",
+  "ja": "十の要素に分けて読む",
+  "uz": "oʻn qismga boʻlib oʻqish",
+  "ru": "разбор по десяти пунктам",
+  "vi": "đọc theo mười phần"
+ },
+ "나눠 적기": {
+  "en": "writing it in parts",
+  "zh": "分项书写",
+  "ja": "分けて書く",
+  "uz": "boʻlib yozish",
+  "ru": "запись по частям",
+  "vi": "viết tách từng phần"
+ },
+ "담는 범위": {
+  "en": "framing",
+  "zh": "取景范围",
+  "ja": "写す範囲",
+  "uz": "kadr koʻlami",
+  "ru": "план кадра",
+  "vi": "cỡ khung"
+ },
+ "눈높이": {
+  "en": "eye level",
+  "zh": "视平线高度",
+  "ja": "目の高さ",
+  "uz": "koʻz balandligi",
+  "ru": "уровень глаз",
+  "vi": "ngang tầm mắt"
+ },
+ "내려다보기": {
+  "en": "looking down",
+  "zh": "俯视",
+  "ja": "見下ろす",
+  "uz": "yuqoridan pastga",
+  "ru": "сверху вниз",
+  "vi": "nhìn từ trên"
+ },
+ "올려다보기": {
+  "en": "looking up",
+  "zh": "仰视",
+  "ja": "見上げる",
+  "uz": "pastdan yuqoriga",
+  "ru": "снизу вверх",
+  "vi": "nhìn từ dưới"
+ },
+ "비스듬히": {
+  "en": "three-quarter",
+  "zh": "斜侧",
+  "ja": "斜め",
+  "uz": "yarim burilgan",
+  "ru": "вполоборота",
+  "vi": "chéo"
+ },
+ "옆 회전": {
+  "en": "Side turn",
+  "zh": "水平旋转",
+  "ja": "横回転",
+  "uz": "Yonga aylanish",
+  "ru": "Поворот вбок",
+  "vi": "Xoay ngang"
+ },
+ "위아래": {
+  "en": "Up/down",
+  "zh": "上下",
+  "ja": "上下",
+  "uz": "Yuqori/past",
+  "ru": "Вверх/вниз",
+  "vi": "Lên/xuống"
+ },
+ "하나씩 조절하기": {
+  "en": "Adjust one by one",
+  "zh": "逐项调整",
+  "ja": "一つずつ調節する",
+  "uz": "Birma-bir sozlash",
+  "ru": "Настроить по отдельности",
+  "vi": "Chỉnh từng phần"
+ },
+ "옷 조작판": {
+  "en": "Clothes panel",
+  "zh": "服装面板",
+  "ja": "服の操作パネル",
+  "uz": "kiyim paneli",
+  "ru": "панель одежды",
+  "vi": "bảng trang phục"
+ },
+ "해 볼 것": {
+  "en": "Try this",
+  "zh": "试一试",
+  "ja": "やってみること",
+  "uz": "Sinab koʻring",
+  "ru": "Попробуйте",
+  "vi": "Hãy thử"
+ },
+ "겨눔": {
+  "en": "Guard stance",
+  "zh": "戒备",
+  "ja": "構え",
+  "uz": "Himoya holati",
+  "ru": "Стойка",
+  "vi": "Thế thủ"
+ },
+ "정권 지르기": {
+  "en": "Straight punch",
+  "zh": "正拳",
+  "ja": "正拳突き",
+  "uz": "Toʻgʻri musht",
+  "ru": "Прямой удар",
+  "vi": "Đấm thẳng"
+ },
+ "옆차기": {
+  "en": "Side kick",
+  "zh": "侧踢",
+  "ja": "横蹴り",
+  "uz": "Yon tepki",
+  "ru": "Боковой удар ногой",
+  "vi": "Đá ngang"
+ },
+ "올려치기": {
+  "en": "Uppercut",
+  "zh": "上勾拳",
+  "ja": "アッパー",
+  "uz": "Pastdan zarba",
+  "ru": "Апперкот",
+  "vi": "Đấm móc lên"
+ },
+ "당기기": {
+  "en": "Winding up",
+  "zh": "蓄力后拉",
+  "ja": "引きしぼる",
+  "uz": "Orqaga tortish",
+  "ru": "Замах",
+  "vi": "Lấy đà"
+ },
+ "타이즈": {
+  "en": "bodysuit",
+  "zh": "连体紧身衣",
+  "ja": "全身タイツ",
+  "uz": "yaxlit triko",
+  "ru": "трико",
+  "vi": "đồ bó liền thân"
+ },
+ "몬스터": {
+  "en": "monster",
+  "zh": "怪物",
+  "ja": "モンスター",
+  "uz": "maxluq",
+  "ru": "монстр",
+  "vi": "quái vật"
+ },
+ "네 개의 문": {
+  "en": "Four Doors",
+  "zh": "四扇门",
+  "ja": "四つの扉",
+  "uz": "Toʻrt eshik",
+  "ru": "Четыре двери",
+  "vi": "Bốn cánh cửa"
+ },
+ "요약표와 수업 안내": {
+  "en": "Summary tables and class guide",
+  "zh": "总结表与授课指南",
+  "ja": "まとめ表と授業案内",
+  "uz": "Xulosa jadvallari va dars qoʻllanmasi",
+  "ru": "Сводные таблицы и план занятий",
+  "vi": "Bảng tóm tắt và hướng dẫn lớp học"
+ }
+}

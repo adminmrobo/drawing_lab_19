@@ -308,6 +308,7 @@ CSS = """
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.pt[aria-pressed="true"]{background:var(--teal,#0f8a7e);color:#fff}
 .promptbox summary{cursor:pointer;padding:6px 0}.whyl{padding-left:18px}
 @media(max-width:600px){.panel{margin-left:-8px;margin-right:-8px}}
+.ctrl label{max-width:100%;flex-wrap:wrap}.ctrl select,.ctrl button{max-width:100%}.ctrl select{min-width:0}
 """
 if __name__ == "__main__":
     base = open(os.path.join(ROOT, "assets", "lab.css"), encoding="utf-8").read().split("\n/* 19편 추가 */")[0]

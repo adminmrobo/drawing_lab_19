@@ -1,0 +1,302 @@
+{
+ "projectDir": "..",
+ "pages": [
+  "index.html",
+  "0*_*.html",
+  "1*_*.html",
+  "camera.html",
+  "muscle.html",
+  "structure.html",
+  "video.html",
+  "_js_*_src.html"
+ ],
+ "distDir": "dist",
+ "layout": "suffix",
+ "langs": [
+  "en",
+  "zh",
+  "ja",
+  "ru",
+  "uz",
+  "vi"
+ ],
+ "runner": "agent",
+ "bundleChars": 30000,
+ "bundleMaxTokens": 20000,
+ "tokensPerChar": 0.9,
+ "inlineRules": true,
+ "hintMaxLen": 20,
+ "hintChars": 30,
+ "metaFields": [
+  "title",
+  "series",
+  "suggestedCitation",
+  "todo"
+ ],
+ "dataBlocks": {
+  "kg": "kg-raw",
+  "meta": "page-meta"
+ },
+ "skipJsonIds": [
+  "kg-ld",
+  "refs-csl"
+ ],
+ "skipStrings": [
+  "한국어"
+ ],
+ "skipCallArgs": [],
+ "skipVars": [],
+ "codeTypes": [
+  "text/plain"
+ ],
+ "codeRunTimeout": 120,
+ "switcher": true,
+ "autoRedirect": true,
+ "hreflang": true,
+ "htmlLang": {
+  "zh": "zh-CN"
+ },
+ "langStorageKey": "drawing_lab_19_lang",
+ "menuSelect": true,
+ "banner": true,
+ "switcherHosts": [
+  [
+   "nav.top .logo",
+   "after"
+  ],
+  [
+   "#langSw",
+   "append"
+  ],
+  [
+   "nav.top .brand",
+   "after"
+  ],
+  [
+   "nav .in",
+   "append"
+  ],
+  [
+   "nav",
+   "append"
+  ]
+ ],
+ "switcherExistsMarkers": [
+  "i18n:switcher",
+  "s.id='langSel'"
+ ],
+ "fontSelector": "body,button,input,select,textarea",
+ "fontVars": [],
+ "cssVarFallback": {
+  "vi": {
+   "--px": "\"IBM Plex Sans\""
+  }
+ },
+ "fonts": {
+  "en": {
+   "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap",
+   "stack": "\"IBM Plex Sans\",\"IBM Plex Sans KR\",system-ui,sans-serif"
+  },
+  "ru": {
+   "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap",
+   "stack": "\"IBM Plex Sans\",system-ui,sans-serif"
+  },
+  "uz": {
+   "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap",
+   "stack": "\"IBM Plex Sans\",system-ui,sans-serif"
+  },
+  "vi": {
+   "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap",
+   "stack": "\"IBM Plex Sans\",system-ui,sans-serif"
+  },
+  "zh": {
+   "css": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap",
+   "stack": "\"Noto Sans SC\",system-ui,sans-serif"
+  },
+  "ja": {
+   "css": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap",
+   "stack": "\"Noto Sans JP\",system-ui,sans-serif"
+  }
+ },
+ "postReplace": {
+  "en": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"IBM Plex Sans\",\"IBM Plex Sans KR\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.en.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.en.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.en.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.en.html\""
+   ]
+  ],
+  "ru": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"IBM Plex Sans\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.ru.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.ru.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.ru.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.ru.html\""
+   ]
+  ],
+  "uz": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"IBM Plex Sans\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.uz.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.uz.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.uz.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.uz.html\""
+   ]
+  ],
+  "vi": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"IBM Plex Sans\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.vi.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.vi.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.vi.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.vi.html\""
+   ]
+  ],
+  "zh": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"Noto Sans SC\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.zh.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.zh.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.zh.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.zh.html\""
+   ]
+  ],
+  "ja": [
+   [
+    "var FONT='\"IBM Plex Sans KR\",",
+    "var FONT='\"Noto Sans JP\","
+   ],
+   [
+    "assets/panels.js\"",
+    "assets/panels.ja.js\""
+   ],
+   [
+    "drawing_lab_engine_part01/#s=",
+    "drawing_lab_engine_part01/index.ja.html#s="
+   ],
+   [
+    "drawing_lab_engine_part01/collection.html",
+    "drawing_lab_engine_part01/collection.ja.html"
+   ],
+   [
+    "drawing_lab_engine_part01/\"",
+    "drawing_lab_engine_part01/index.ja.html\""
+   ]
+  ]
+ },
+ "postReplaceRegex": {},
+ "ccDeed": {
+  "en": "deed.en",
+  "zh": "deed.zh-hans",
+  "ja": "deed.ja",
+  "uz": "deed.en",
+  "ru": "deed.ru",
+  "vi": "deed.vi"
+ },
+ "models": {
+  "en": "haiku",
+  "zh": "haiku",
+  "ja": "haiku",
+  "ru": "sonnet",
+  "uz": "sonnet",
+  "vi": "sonnet",
+  "retry": "한 단계 위"
+ },
+ "apiModels": {
+  "haiku": "",
+  "sonnet": "",
+  "opus": ""
+ },
+ "apiMaxTokens": 32000,
+ "apiBatch": true,
+ "readme": "README.md",
+ "readmeLangSection": true,
+ "readmeIndex": "index.html",
+ "siteUrl": "https://adminmrobo.github.io/drawing_lab_19/",
+ "attrs": [
+  "alt",
+  "aria-label",
+  "placeholder",
+  "title",
+  "content",
+  "data-tip",
+  "data-sample"
+ ],
+ "jsonAttrs": [
+  "data-q",
+  "data-fx",
+  "data-rl",
+  "data-spec",
+  "data-d",
+  "data-lv",
+  "data-v"
+ ]
+}

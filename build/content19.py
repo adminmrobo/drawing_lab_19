@@ -5,7 +5,7 @@ DEF = {"teacher": "e07", "haru": "e01", "sia": "e01", "moa": "e01", "x1": "e01",
 KO = {"작화": "teacher", "하루": "haru", "시아": "sia", "모아": "moa", "박사": "doctor", "주판": "jupanbot", "초파리": "fruitfly", "X1": "x1", "X2": "x2", "X3": "x3"}
 def T(txt):
     out = []
-    for l in txt.strip().split("\n"):
+    for l in txt.strip().replace("\\n", "\n").split("\n"):
         w, t = l.split("|", 1); w, _, e = w.partition(":"); k = KO[w]; out.append((k, e or DEF[k], t))
     return out
 MUS = CB("m", "일하는 근육 보기", True)
