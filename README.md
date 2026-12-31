@@ -234,7 +234,7 @@ Yana bir mavzu — **erkak va ayol mushaklari**. Bir xil harakatda qaysi mushak 
 - Rasm soʻrov matnlarining birinchi toʻplami, 30 ta (X2 varagʻi 1, erkak va ayol mushaklari taqqosi 2, uloqtirish 1, uslub taqqosi 1, muqova 13, 1·2-bob matni va taqqoslar 12): [docs/gpt_jobs/jobs_01.jsonl](docs/gpt_jobs/jobs_01.jsonl)
 - Ikkinchi toʻplam, 30 ta (qismlarni yaqinlashtirish 5, mushak darajasi 0~100 oʻn toʻrtta, 3·4-bob matni 8, qurol varagʻi 1, muqovani tuzatish 2): [docs/gpt_jobs/jobs_02.jsonl](docs/gpt_jobs/jobs_02.jsonl)
 - Uchinchi toʻplam, 30 ta (gavda asos varagʻi 4, yonma-yon 3, orqa koʻrinish mushak 0~100 oʻnta, bir xil son — har xil tana 2, qismlarni yaqinlashtirish 3, hikoya sahnasi 2, 4·5-bob matni 6): [docs/gpt_jobs/jobs_03.jsonl](docs/gpt_jobs/jobs_03.jsonl)
-- Toʻrtinchi toʻplam, 30 ta (Siyani qutqarish: sababni ajratish 4, tuzatilgan gavda va mushak 0~100, har oila aʼzosiga har xil gavda, hikoya sahnasi 3): [docs/gpt_jobs/jobs_04.jsonl](docs/gpt_jobs/jobs_04.jsonl)
+- Toʻrtinchi toʻplam, 30 ta (Siani qutqarish: sababni ajratish 4, tuzatilgan gavda va mushak 0~100, har oila aʼzosiga har xil gavda, hikoya sahnasi 3): [docs/gpt_jobs/jobs_04.jsonl](docs/gpt_jobs/jobs_04.jsonl)
 - Beshinchi toʻplam, 30 ta (hikoya sahnalari qayta, 5~9-bob matni): [docs/gpt_jobs/jobs_05.jsonl](docs/gpt_jobs/jobs_05.jsonl)
 - Oltinchi toʻplam, 30 ta (mushak va yumshoqlik. Modellar barcha ayol oila aʼzolari, kalta mayka va shortik): [docs/gpt_jobs/jobs_06.jsonl](docs/gpt_jobs/jobs_06.jsonl)
 - Video ishlari soʻrov matnlari (Genspark, Google Flow): [docs/video_jobs](docs/video_jobs) · 02-toʻplam 24 ta (toʻrt sahna 5 tasi bilan) [docs/video_jobs_02](docs/video_jobs_02) · 02-toʻplamning 22 ta natijasi tekshiruvi [docs/video_check_02.md](docs/video_check_02.md)
